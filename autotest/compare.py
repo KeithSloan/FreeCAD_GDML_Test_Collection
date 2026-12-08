@@ -5,6 +5,12 @@ committed baselines (FC_COGs/*.txt, FC_exported_gdml/*.gdml).
 
 Writes <run_dir>/report.md (for people) and <run_dir>/report.json (for agents).
 Pure standard library; runs with any Python 3.8+.
+
+A "FreeCAD-side change" is a file whose COG (volume, centre of mass, inertia)
+differs between two versions while the exported GDML is numerically the same:
+GDML wrote the same geometry, so the change is in FreeCAD's own shape or its
+mass properties (or in the COG script), not in the export. Every pair of
+versions is checked, and these are listed first in the report.
 """
 import glob
 import json
@@ -20,6 +26,8 @@ VOL_REL_TOL = 1e-3      # volume, relative
 CM_REL_TOL = 1e-3       # centre of mass, relative to |cm| ...
 CM_ABS_TOL = 0.02       # ... or this many mm (output is printed to 2 dp)
 INERTIA_REL_TOL = 1e-2  # printed to 4 significant figures, may be Monte Carlo
+GDML_ABS_TOL = 1e-6     # numeric attributes count as equal within this ...
+GDML_REL_TOL = 1e-9     # ... or this relative difference (float noise)
 
 COG_RE = re.compile(
     r'^(?P<name>.+?)\s+Volume:\s*(?P<vol>[-\d.eE+]+)\s*(?P<vunit>mm\^3|cm\^3|m\^3)\s*-->\s*'
@@ -116,6 +124,48 @@ def diffSummary(a, b):
     return out
 
 
+def _num(v):
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def gdmlNumericDiff(pathA, pathB):
+    """Compare two GDML files element by element, numbers within tolerance.
+
+    Returns (same, info): same is True when every element, attribute and text
+    matches (numbers within GDML_ABS_TOL / GDML_REL_TOL); info is the largest
+    numeric difference found (float) when same, else the first difference (str).
+    """
+    try:
+        ia = list(ET.parse(pathA).getroot().iter())
+        ib = list(ET.parse(pathB).getroot().iter())
+    except Exception as e:
+        return False, f"parse error: {str(e)[:120]}"
+    if len(ia) != len(ib):
+        return False, f"{len(ia)} vs {len(ib)} elements"
+    maxd = 0.0
+    for ea, eb in zip(ia, ib):
+        if ea.tag != eb.tag:
+            return False, f"<{ea.tag}> vs <{eb.tag}>"
+        if set(ea.attrib) != set(eb.attrib):
+            return False, f"<{ea.tag}> attributes differ"
+        pairs = [(k, ea.attrib[k], eb.attrib[k]) for k in ea.attrib]
+        pairs.append(("text", (ea.text or "").strip(), (eb.text or "").strip()))
+        for k, va, vb in pairs:
+            if va == vb:
+                continue
+            fa, fb = _num(va), _num(vb)
+            if fa is None or fb is None:
+                return False, f"<{ea.tag} {k}> '{va[:40]}' vs '{vb[:40]}'"
+            d = abs(fa - fb)
+            if d > max(GDML_ABS_TOL, GDML_REL_TOL * max(abs(fa), abs(fb))):
+                return False, f"<{ea.tag} {k}> {va} vs {vb}"
+            maxd = max(maxd, d)
+    return True, maxd
+
+
 def loadVersion(vdir):
     recs = {}
     with open(os.path.join(vdir, "results.jsonl"), encoding="utf-8") as f:
@@ -195,7 +245,7 @@ def main(runDir):
         entry = {"kind": kind, "file": name, "by_version": {}, "flags": []}
         baseCog, baseGdml = baselineFor(name) if kind == "fc" else (None, None)
         baseSum = gdmlSummary(baseGdml) if baseGdml else None
-        cogs, sums = {}, {}
+        cogs, sums, gfull = {}, {}, {}
         for lab, v in versions.items():
             r = v["recs"].get(key)
             if r is None:
@@ -218,7 +268,8 @@ def main(runDir):
                     e["cog_vs_baseline"] = compareCOG(baseCog, cogs[lab])
             gpath = r.get("export", {}).get("path") or r.get("roundtrip", {}).get("path")
             if gpath and r.get("export", r.get("roundtrip", {})).get("ok"):
-                sums[lab] = gdmlSummary(os.path.join(v["dir"], gpath))
+                gfull[lab] = os.path.join(v["dir"], gpath)
+                sums[lab] = gdmlSummary(gfull[lab])
                 if baseSum is not None:
                     e["gdml_vs_baseline"] = diffSummary(baseSum, sums[lab])
                 g4 = v["g4"].get(os.path.basename(gpath))
@@ -262,6 +313,19 @@ def main(runDir):
                     if d:
                         entry["flags"].append(f"GDML structure differs {first} vs {lab}")
                         entry["by_version"][lab]["gdml_vs_" + first] = d
+        both = [lab for lab in labels if lab in cogs and lab in gfull]
+        changes = []
+        for i, a in enumerate(both):
+            for b in both[i + 1:]:
+                d = compareCOG(cogs[a], cogs[b])
+                if not d:
+                    continue
+                same, info = gdmlNumericDiff(gfull[a], gfull[b])
+                if same:
+                    changes.append({"from": a, "to": b, "cog": d, "gdml_max_diff": info})
+                    entry["flags"].append(f"FREECAD-SIDE CHANGE {a} -> {b}: COG differs, exported GDML the same")
+        if changes:
+            entry["freecad_side"] = changes
         report["files"][key] = entry
 
     with open(os.path.join(runDir, "report.json"), "w", encoding="utf-8") as f:
@@ -287,7 +351,21 @@ def renderMarkdown(rep, labels):
     attention = [(k, e) for k, e in rep["files"].items()
                  if e["flags"] or any(not v["status"].startswith("OK") for v in e["by_version"].values())]
     regress = [(k, e) for k, e in attention if any(f.startswith("REGRESSION") for f in e["flags"])]
-    L.append(f"\n**{len(rep['files'])} files tested, {len(attention)} need attention, {len(regress)} regressions vs baseline.**\n")
+    fcside = [(k, e) for k, e in rep["files"].items() if e.get("freecad_side")]
+    L.append(f"\n**{len(rep['files'])} files tested, {len(attention)} need attention, "
+             f"{len(regress)} regressions vs baseline, {len(fcside)} with FreeCAD-side changes between versions.**\n")
+
+    if fcside:
+        L.append("## FreeCAD-side changes\n")
+        L.append("COG changed between versions while the exported GDML is numerically the same, "
+                 "so the change is in FreeCAD (its shape or mass properties) or the COG script, "
+                 "not in GDML's export.\n")
+        for k, e in fcside:
+            for c in e["freecad_side"]:
+                more = f" (+{len(c['cog']) - 4} more)" if len(c["cog"]) > 4 else ""
+                L.append(f"- **{e['file']}** {c['from']} → {c['to']}: " + "; ".join(c["cog"][:4]) + more
+                         + f" — largest GDML number difference {c['gdml_max_diff']:.1g}")
+        L.append("")
 
     L.append("## Status by file\n")
     L.append("| file | " + " | ".join(labels) + " |")

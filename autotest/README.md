@@ -97,6 +97,14 @@ COG tolerances (in `compare.py`): volume 0.1 %, centre of mass 0.1 % or
 GDML exports are compared structurally — solid types and counts, facets,
 materials, volumes, assemblies, physvols — not as text.
 
+**FreeCAD-side changes** are listed first: files whose COG differs between two
+versions (every pair is checked) while the exported GDML is numerically the
+same (numbers within 1e-6 absolute or 1e-9 relative). GDML wrote the same
+geometry, so the change is in FreeCAD's shape or mass properties, or in the
+COG script. These do not change a file's status and the Geant4 status can stay
+the same, so without this check they are easy to miss (e.g.
+`extrudedParabola-2` on FreeCAD 26.3, where OCC 8 computes the volume 4 % low).
+
 ## Geant4 stage
 
 `AT_GEANT4=1` (or `autotest/run_geant4.sh <run_dir>` afterwards) loads every
