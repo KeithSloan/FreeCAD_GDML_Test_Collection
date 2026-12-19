@@ -420,6 +420,23 @@ def testFCFile(fcPath, cogMod):
                 "ok": ok, "error": None if ok else "export produced no file",
                 "log": exportLog(path)}
 
+    def stExport2():
+        # same document exported again in the same session: must give the
+        # same bytes (GDML export 2.3 fixed state left over from the 1st)
+        part = ctx["part"]
+        first = os.path.join(OUT, "exported_gdml", f"{stem}-{part.Label}.gdml")
+        path = os.path.join(OUT, "exported_gdml_2nd", f"{stem}-{part.Label}.gdml")
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        if os.path.exists(path):
+            os.remove(path)
+        select(part)
+        exportGDML.export([part], path)
+        ok = nonEmpty(path) and nonEmpty(first)
+        same = ok and open(first, "rb").read() == open(path, "rb").read()
+        return {"path": os.path.relpath(path, OUT), "same": same, "ok": same,
+                "error": None if same else ("2nd export differs from the 1st"
+                                            if ok else "2nd export produced no file")}
+
     def stCOG():
         part = ctx["part"]
         path = os.path.join(OUT, "cogs", f"{stem}.txt")
@@ -433,7 +450,9 @@ def testFCFile(fcPath, cogMod):
     try:
         okOpen = runStage(rec, "open", stOpen)
         if okOpen and "export" in STAGES:
-            runStage(rec, "export", stExport)
+            okExport = runStage(rec, "export", stExport)
+            if okExport and "export2" in STAGES:
+                runStage(rec, "export2", stExport2)
         if okOpen and "cog" in STAGES:
             runStage(rec, "cog", stCOG)
     finally:
@@ -442,7 +461,7 @@ def testFCFile(fcPath, cogMod):
 
     rec["dialogs"] = list(_state["dialogs"])
     rec["console_errors"] = consoleErrors(fileMark)
-    rec["status"] = summarise(rec, ["open", "export", "cog"])
+    rec["status"] = summarise(rec, ["open", "export", "export2", "cog"])
     appendResult(rec)
     log(f"{name}: {rec['status']}")
 

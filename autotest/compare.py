@@ -162,7 +162,7 @@ def firstErrorLine(rec):
     if rec.get("status") == "CONSOLE_ERRORS" and rec.get("console_errors"):
         n = len(rec["console_errors"])
         return f"[console] {rec['console_errors'][0][:200]}" + (f" (+{n - 1} more)" if n > 1 else "")
-    for st in ("open", "export", "cog", "import", "roundtrip"):
+    for st in ("open", "export", "export2", "cog", "import", "roundtrip"):
         e = rec.get(st, {}).get("error")
         if e:
             lines = [l for l in e.strip().splitlines() if l.strip()]

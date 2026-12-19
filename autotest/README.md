@@ -36,10 +36,31 @@ dialog, so files come out `OK_WITH_DIALOGS`. `AT_ALLOW_RUNNING_FREECAD=1`
 overrides this. The Geant4 stage (`run_geant4.sh`) does not start FreeCAD
 and can run with it open.
 
+## Export without the GUI (GDML export 2.3+)
+
+`run_headless.sh` exports every `FC_test_files/*.FCStd` with `freecadcmd`
+(no windows, so other FreeCADs may stay open), twice per file and all files
+in one process, so each export also follows the others - the "second export
+in a session" case:
+
+```sh
+autotest/run_headless.sh fc-1.1.4                                   # headless only
+autotest/run_headless.sh fc-1.1.4 autotest_results/<gui run>        # and compare with a GUI run
+```
+
+`autotest_results/headless-<timestamp>/report.md` lists per file: whether the
+2nd export equalled the 1st, any `solidref`/`volumeref`/boolean operand the
+file does not define, and, with a GUI run, whether the headless export is the
+same as the GUI one (`same`, `colours only`, or `DIFFERENT` with the first
+differing line). `AT_VIEWDATA=0` skips `FreeCADGui.setupWithoutGUI()` (then
+no colours are exported). Like the GUI runner it recomputes each file after
+opening it.
+
 ## Why the GUI, not freecadcmd
 
-`exportGDML.export()` takes the world volume from `FreeCADGui.Selection`, and
-`calcCenterOfMass.py` walks the GUI document tree. So each version is launched
+Before GDML export 2.3, `exportGDML.export()` took the world volume from
+`FreeCADGui.Selection`; `calcCenterOfMass.py` still walks the GUI document
+tree. So each version is launched
 as `FreeCAD autotest/gdml_autotest_runner.py`. The runner:
 
 - defers its work until the GUI event loop is running;
@@ -63,7 +84,7 @@ was on is recorded as `CRASH`/`TIMEOUT` and FreeCAD is relaunched for the rest.
 | `AT_STAGE_TIMEOUT` | 900 | seconds before a stuck stage is killed |
 | `AT_STARTUP_TIMEOUT` | 300 | seconds for FreeCAD to start the runner |
 | `AT_MAX_RESTARTS` | 25 | relaunches per version after crashes |
-| `AT_STAGES` | `open,export,cog,import` | stages to run |
+| `AT_STAGES` | `open,export,cog,import` | stages to run; add `export2` to export each file a 2nd time in the same session and require the same bytes |
 | `AT_ONLY` | | glob(s) restricting file names, comma-separated |
 | `AT_GEANT4` | 0 | `1` = also load every export with `load_gdml_color` |
 | `AT_VERSIONS_CONF` | `autotest/versions.conf` | alternative version list |
