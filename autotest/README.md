@@ -3,7 +3,12 @@
 Runs every file in `FC_test_files/` and `test_gdml_files/` through each FreeCAD
 listed in `versions.conf`, unattended, and writes a comparison report.
 
+What to run for a new workbench release, an exporter change, a new FreeCAD or
+a new Geant4: [CHECKLISTS.md](CHECKLISTS.md).
+
 Per FreeCAD file: **open → recompute → export GDML → centre-of-mass / inertia**
+(the shapes as saved in the file; the files are re-saved with each new FreeCAD
+on its own `test_FC_<ver>` branch - `AT_STAGES=open,resave`)
 Per GDML file: **import → recompute → re-export (round trip)**
 
 The report compares every version against the others **and** against the
@@ -36,10 +41,31 @@ dialog, so files come out `OK_WITH_DIALOGS`. `AT_ALLOW_RUNNING_FREECAD=1`
 overrides this. The Geant4 stage (`run_geant4.sh`) does not start FreeCAD
 and can run with it open.
 
+## Export without the GUI (GDML export 2.3+)
+
+`run_headless.sh` exports every `FC_test_files/*.FCStd` with `freecadcmd`
+(no windows, so other FreeCADs may stay open), twice per file and all files
+in one process, so each export also follows the others - the "second export
+in a session" case:
+
+```sh
+autotest/run_headless.sh fc-1.1.4                                   # headless only
+autotest/run_headless.sh fc-1.1.4 autotest_results/<gui run>        # and compare with a GUI run
+```
+
+`autotest_results/headless-<timestamp>/report.md` lists per file: whether the
+2nd export equalled the 1st, any `solidref`/`volumeref`/boolean operand the
+file does not define, and, with a GUI run, whether the headless export is the
+same as the GUI one (`same`, `colours only`, or `DIFFERENT` with the first
+differing line). Colours and mesh deviation come from the view data saved in
+each `.FCStd`; `AT_VIEWDATA=0` ignores it (no colours, Part's default
+deviation). Like the GUI runner it recomputes each file after opening it.
+
 ## Why the GUI, not freecadcmd
 
-`exportGDML.export()` takes the world volume from `FreeCADGui.Selection`, and
-`calcCenterOfMass.py` walks the GUI document tree. So each version is launched
+Before GDML export 2.3, `exportGDML.export()` took the world volume from
+`FreeCADGui.Selection`; `calcCenterOfMass.py` still walks the GUI document
+tree. So each version is launched
 as `FreeCAD autotest/gdml_autotest_runner.py`. The runner:
 
 - defers its work until the GUI event loop is running;
@@ -63,8 +89,9 @@ was on is recorded as `CRASH`/`TIMEOUT` and FreeCAD is relaunched for the rest.
 | `AT_STAGE_TIMEOUT` | 900 | seconds before a stuck stage is killed |
 | `AT_STARTUP_TIMEOUT` | 300 | seconds for FreeCAD to start the runner |
 | `AT_MAX_RESTARTS` | 25 | relaunches per version after crashes |
-| `AT_STAGES` | `open,export,cog,import` | stages to run |
+| `AT_STAGES` | `open,export,cog,import` | stages to run; add `export2` to export each file a 2nd time in the same session and require the same bytes; `open,resave` rebuilds every object and saves each FC file in place (see CHECKLISTS.md, new FreeCAD version) |
 | `AT_ONLY` | | glob(s) restricting file names, comma-separated |
+| `AT_REBUILD` | 0 | `1` = rebuild every object on open; by default files are tested with the shapes saved in them |
 | `AT_GEANT4` | 0 | `1` = also load every export with `load_gdml_color` |
 | `AT_VERSIONS_CONF` | `autotest/versions.conf` | alternative version list |
 | `AT_HEADLESS_X` | 0 | Linux only: run under `xvfb-run` |
@@ -113,8 +140,22 @@ exported GDML with `load_gdml_color -printCM -m=batch.mac`, records
 flags any that Geant4 rejects. Source the Geant4 environment first so
 `load_gdml_color` is on `PATH`.
 
-Comparing Geant4's centre of mass with FreeCAD's needs
-`filter_load_gdml_CM.awk`, which `geant4COG.sh` uses but is not in the repo.
+`autotest/geant4_cog.py <run_dir>` compares Geant4's volume, centre of mass
+and inertia with FreeCAD's (`cogs/`, from `calcCenterOfMass.py`) and writes
+`geant4_cog.md`.  Geant4's figures are Monte Carlo: `load_gdml_color` throws
+points until 10^6 are inside each volume (at most 2x10^7 thrown, or 60 s per
+volume - `MH_MC_MAX_SECONDS` changes it) and prints
+the standard errors on each line (`MC: hits ... cm+-(...) mm V+-... %`).  A
+difference counts only when it is beyond the tolerance and beyond
+`--sigmas` (default 4) standard errors.  Both sides add a daughter's volume
+to its mother's (nothing is subtracted), so they stay comparable.
+
+After pulling changes to `MH_G4_Example/MH_G01`, rebuild the checker the
+run uses - `run.log` names it (`run_geant4: .../load_gdml_color`).  The runner
+takes `load_gdml_color` from `PATH`, else `MH_G01/build-conda`, else
+`MH_G01/build` (`AT_G4_BIN` overrides), e.g.
+`cd MH_G4_Example/MH_G01/build-conda && make`.  A rebuilt checker prints
+`CM Monte Carlo: ... points inside each volume` at the top of each output.
 
 ## Scheduling overnight
 

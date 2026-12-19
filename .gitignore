@@ -8,3 +8,10 @@ __pycache__/
 autotest_results*.log
 # local conda Geant4 build of load_gdml_color (see GDML TESTING.md)
 MH_G4_Example/MH_G01/build-conda/
+
+# FreeCAD backup files (FCBak: FreeCAD 1.x and later; FCStd1, FCStd2...: older)
+*.FCBak
+*.FCStd[0-9]
+*.FCStd[0-9][0-9]
+# macOS folder metadata
+.DS_Store

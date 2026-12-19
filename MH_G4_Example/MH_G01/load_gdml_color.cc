@@ -130,9 +130,10 @@ void usage()
 		  << setw(30) << "\t" << "The CM and a moments are culculated using Monte Carlo\n"
 		  << setw(30) << "\t" << "The moments of inertia are calculated about the CM of each object\n"
 		  << setw(30) << "\t" <<"and parallel to the World x, y and z axes\n"
-		  << setw(30) << "\t-logNsim=[3|4|5|6|7|8]" << "log10(Nsim) of number of simulations in CM Monte Carlo\n"
-		  << setw(30) << "\t" << "=3 ==> 1000 simulations, =4 ==>10000 simulations, etc.\n"
-		  << setw(30) << "\t" << "default=6 (1000,000) simulations per volume.\n";
+		  << setw(30) << "\t-logNsim=[3|4|5|6|7|8]" << "log10(Nsim): Monte Carlo points wanted inside each volume\n"
+		  << setw(30) << "\t" << "=3 ==> 1000 points, =4 ==> 10000 points, etc.  Points are thrown\n"
+		  << setw(30) << "\t" << "until Nsim are inside, or 20 x Nsim have been thrown.\n"
+		  << setw(30) << "\t" << "default=6 (1000,000) points per volume.\n";
    G4cout << G4endl;
 }
 
@@ -353,10 +354,11 @@ int main(int argc,char **argv)
 	   }
 	   else {
 		 G4cout << "logNsim outside allowed range ([3,8], inclusive)\n"
-				<< "default of 1000,000 simulatios used" << endl;
+				<< "default of 1000,000 points used" << endl;
 	   }
 	 }
-	 G4cout << "using " << nsim << " Simulations per volume for CM MC" << endl;
+	 G4cout << "CM Monte Carlo: " << nsim << " points inside each volume (at most "
+			<< 20L * nsim << " thrown)" << endl;
    }
 
    MomentsEstimator::nsim = nsim;

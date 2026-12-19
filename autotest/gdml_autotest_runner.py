@@ -11,7 +11,10 @@
 # *     AT_TC        root of FreeCAD_GDML_Test_Collection (required)        *
 # *     AT_FC_SRC    FC files dir     (default $AT_TC/FC_test_files)        *
 # *     AT_GDML_SRC  GDML files dir   (default $AT_TC/test_gdml_files)      *
-# *     AT_STAGES    comma list: open,export,cog,import (default all)       *
+# *     AT_STAGES    comma list: open,export,cog,import (default all);      *
+# *                  resave = rebuild and save each FC file in place        *
+# *     AT_REBUILD   1 = rebuild every object on open (default: tested as   *
+# *                  saved; resave implies it)                              *
 # *     AT_ONLY      optional glob(s), comma-separated, e.g. "Loft*,Sweep*" *
 # *                                                                         *
 # *   Results: $AT_OUT/results.jsonl (one JSON line per file), env.json,    *
@@ -42,6 +45,10 @@ TC = os.environ.get("AT_TC", "")
 FC_SRC = os.environ.get("AT_FC_SRC") or os.path.join(TC, "FC_test_files")
 GDML_SRC = os.environ.get("AT_GDML_SRC") or os.path.join(TC, "test_gdml_files")
 STAGES = set(s.strip() for s in os.environ.get("AT_STAGES", "open,export,cog,import").split(",") if s.strip())
+# Rebuild every object on open, or test the shapes as saved in each file.
+# The test files are re-saved with each new FreeCAD on its own test_FC_<ver>
+# branch (stage resave), so a normal run tests them as saved.
+REBUILD = os.environ.get("AT_REBUILD", "0") == "1" or "resave" in STAGES
 ONLY = os.environ.get("AT_ONLY", "")
 CONSOLE_LOG = os.environ.get("AT_CONSOLE_LOG", "")
 # By default each FreeCAD process tests ONE file and exits; run_versions.sh
@@ -390,7 +397,16 @@ def testFCFile(fcPath, cogMod):
         processEvents()
         ctx["doc"] = doc
         before = invalidObjects(doc)
-        nRecomputed = doc.recompute()
+        if REBUILD:
+            # recompute() only recomputes objects marked as changed - none in
+            # a freshly opened file - and its force argument only overrides
+            # the document's "skip recompute" setting, so mark every object
+            # as changed first (gdml-2.2.18b/d: 'recomputed': 0 for 55 of 80).
+            for o in doc.Objects:
+                o.touch()
+            nRecomputed = doc.recompute(None, True, True)
+        else:
+            nRecomputed = doc.recompute()
         processEvents()
         after = invalidObjects(doc)
         part = rootPart(doc)
@@ -403,10 +419,24 @@ def testFCFile(fcPath, cogMod):
             "invalid_before_recompute": before,
             "invalid_after_recompute": after,
             "recomputed": nRecomputed,
+            "rebuilt": REBUILD,
             "root_part": part.Label if part else None,
             "ok": part is not None,
             "error": None if part else "no root App::Part found",
         }
+
+    def stResave():
+        # Save the rebuilt file in place (run on a test_FC_<ver> branch: git
+        # keeps the old files).  Not saved if the rebuild left invalid objects.
+        doc = ctx["doc"]
+        bad = invalidObjects(doc)
+        if bad:
+            return {"ok": False, "saved": False,
+                    "error": f"{len(bad)} invalid object(s) after rebuild - not saved: {bad[:5]}"}
+        doc.save()
+        processEvents()
+        return {"ok": True, "saved": True, "path": fcPath,
+                "program_version": doc.getProgramVersion() if hasattr(doc, "getProgramVersion") else None}
 
     def stExport():
         part = ctx["part"]
@@ -420,6 +450,23 @@ def testFCFile(fcPath, cogMod):
                 "ok": ok, "error": None if ok else "export produced no file",
                 "log": exportLog(path)}
 
+    def stExport2():
+        # same document exported again in the same session: must give the
+        # same bytes (GDML export 2.3 fixed state left over from the 1st)
+        part = ctx["part"]
+        first = os.path.join(OUT, "exported_gdml", f"{stem}-{part.Label}.gdml")
+        path = os.path.join(OUT, "exported_gdml_2nd", f"{stem}-{part.Label}.gdml")
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        if os.path.exists(path):
+            os.remove(path)
+        select(part)
+        exportGDML.export([part], path)
+        ok = nonEmpty(path) and nonEmpty(first)
+        same = ok and open(first, "rb").read() == open(path, "rb").read()
+        return {"path": os.path.relpath(path, OUT), "same": same, "ok": same,
+                "error": None if same else ("2nd export differs from the 1st"
+                                            if ok else "2nd export produced no file")}
+
     def stCOG():
         part = ctx["part"]
         path = os.path.join(OUT, "cogs", f"{stem}.txt")
@@ -432,8 +479,12 @@ def testFCFile(fcPath, cogMod):
 
     try:
         okOpen = runStage(rec, "open", stOpen)
+        if okOpen and "resave" in STAGES:
+            runStage(rec, "resave", stResave)
         if okOpen and "export" in STAGES:
-            runStage(rec, "export", stExport)
+            okExport = runStage(rec, "export", stExport)
+            if okExport and "export2" in STAGES:
+                runStage(rec, "export2", stExport2)
         if okOpen and "cog" in STAGES:
             runStage(rec, "cog", stCOG)
     finally:
@@ -442,7 +493,7 @@ def testFCFile(fcPath, cogMod):
 
     rec["dialogs"] = list(_state["dialogs"])
     rec["console_errors"] = consoleErrors(fileMark)
-    rec["status"] = summarise(rec, ["open", "export", "cog"])
+    rec["status"] = summarise(rec, ["open", "resave", "export", "export2", "cog"])
     appendResult(rec)
     log(f"{name}: {rec['status']}")
 
