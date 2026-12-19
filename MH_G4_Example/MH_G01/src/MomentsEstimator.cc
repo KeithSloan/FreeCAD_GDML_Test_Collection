@@ -10,11 +10,14 @@
 #include <algorithm>
 #include <cfloat>
 #include <cmath>
+#include <chrono>
+#include <cstdlib>
 
 using namespace CLHEP;
 
 int MomentsEstimator::nsim = 1000000;
 long MomentsEstimator::maxTrials = 0;
+double MomentsEstimator::maxSeconds = 60;
 
 // Box to sample.  For a G4ReflectedSolid (a reflected placement, e.g. the
 // GDML mirror tests) BoundingLimits() gave a box with no point of the solid
@@ -91,9 +94,26 @@ Moments MomentsEstimator::estimate()
   double sx = 0, sy = 0, sz = 0;
   double sxx = 0, syy = 0, szz = 0, sxy = 0, sxz = 0, syz = 0;
 
+  // Time limit per solid: a large tessellated solid (Target-Unmeshed) is
+  // slow to test, and 20 x nsim throws overran the runner's 600 s per file.
+  // MH_MC_MAX_SECONDS overrides it; the standard errors show what was reached.
+  double seconds = maxSeconds;
+  if (const char* env = std::getenv("MH_MC_MAX_SECONDS")) {
+	seconds = std::atof(env);
+  }
+  auto start = std::chrono::steady_clock::now();
+  bool outOfTime = false;
+
   long numIn = 0;
   long trials = 0;
   while (numIn < wanted && trials < cap) {
+	if (seconds > 0 && (trials & 0xFFF) == 0 && trials > 0) {
+	  std::chrono::duration<double> spent = std::chrono::steady_clock::now() - start;
+	  if (spent.count() > seconds) {
+		outOfTime = true;
+		break;
+	  }
+	}
 	trials++;
 	double x = RandFlat::shoot(pmin.x(), pmax.x());
 	double y = RandFlat::shoot(pmin.y(), pmax.y());
@@ -156,7 +176,8 @@ Moments MomentsEstimator::estimate()
   if (numIn < wanted) {
     G4cout << "NOTE: " << f_solid->GetName() << " fills " << 100*frac
            << " % of its box: " << numIn << " Monte Carlo points inside after "
-           << trials << " throws" << G4endl;
+           << trials << " throws"
+           << (outOfTime ? " (time limit reached)" : "") << G4endl;
   }
 
   return moments;

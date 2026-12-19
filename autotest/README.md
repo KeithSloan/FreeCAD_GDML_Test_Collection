@@ -132,7 +132,8 @@ flags any that Geant4 rejects. Source the Geant4 environment first so
 `autotest/geant4_cog.py <run_dir>` compares Geant4's volume, centre of mass
 and inertia with FreeCAD's (`cogs/`, from `calcCenterOfMass.py`) and writes
 `geant4_cog.md`.  Geant4's figures are Monte Carlo: `load_gdml_color` throws
-points until 10^6 are inside each volume (at most 2x10^7 thrown) and prints
+points until 10^6 are inside each volume (at most 2x10^7 thrown, or 60 s per
+volume - `MH_MC_MAX_SECONDS` changes it) and prints
 the standard errors on each line (`MC: hits ... cm+-(...) mm V+-... %`).  A
 difference counts only when it is beyond the tolerance and beyond
 `--sigmas` (default 4) standard errors.  Both sides add a daughter's volume

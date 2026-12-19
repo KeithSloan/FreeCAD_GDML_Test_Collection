@@ -390,10 +390,14 @@ def testFCFile(fcPath, cogMod):
         processEvents()
         ctx["doc"] = doc
         before = invalidObjects(doc)
-        # force: rebuild every object with this FreeCAD.  A plain recompute()
-        # only touches objects marked as changed - none in a freshly opened
-        # file - so the shapes tested were the ones saved by whichever
-        # FreeCAD last saved the file (gdml-2.2.18b: 'recomputed': 0).
+        # Rebuild every object with this FreeCAD.  recompute() only recomputes
+        # objects marked as changed - none in a freshly opened file - so the
+        # shapes tested were the ones saved by whichever FreeCAD last saved
+        # the file (gdml-2.2.18b/d: 'recomputed': 0 for 55 of 80 files).  Its
+        # force argument only overrides the document's "skip recompute"
+        # setting, so mark every object as changed first.
+        for o in doc.Objects:
+            o.touch()
         nRecomputed = doc.recompute(None, True, True)
         processEvents()
         after = invalidObjects(doc)
