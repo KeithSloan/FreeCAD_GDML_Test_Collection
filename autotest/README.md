@@ -3,6 +3,9 @@
 Runs every file in `FC_test_files/` and `test_gdml_files/` through each FreeCAD
 listed in `versions.conf`, unattended, and writes a comparison report.
 
+What to run for a new workbench release, an exporter change, a new FreeCAD or
+a new Geant4: [CHECKLISTS.md](CHECKLISTS.md).
+
 Per FreeCAD file: **open → recompute → export GDML → centre-of-mass / inertia**
 Per GDML file: **import → recompute → re-export (round trip)**
 
