@@ -90,15 +90,17 @@ Do all three runs on each FreeCAD in `versions.conf`.
       only` or float noise).
 - [ ] One file by hand: `GDML_IN=<file>.FCStd GDML_OUT=/tmp/x.gdml freecadcmd ~/Workbenches/GDML/CommandLine/fcstd2gdml.py`
 
-**Known differences (December 2026; check whether they still apply)**
+**Known differences (FreeCAD 26.3, GDML 2.2.18, December 2026; check whether they still apply)**
 
 | File | Run | Why |
 |---|---|---|
-| revolveTester-7 | C vs A | colour only: the GUI recolours a boolean on recompute (file saved by FreeCAD 0.21) |
 | extrudedParabola-2 | B, C vs A | float noise (~1e-14 mm) |
 | Sweep | Geant4 COG | tessellated at 0.5 mm deflection: about 1 % less volume |
-| arrayTest-6_scaled, arrayTest-7_scaled | Geant4 COG | FreeCAD scales a Draft Clone with Scale (sx,1,1) uniformly by the cube root of sx; the GDML follows the Scale property |
-| COG_Expanded_simple_array | Geant4 | overlap warning from a duplicate element in the model itself |
+| COG_Expanded_simple_array | A (`OK_WITH_WARNINGS`) | border surface ScintWrap01 left out: its volumes have `exportFlag` False |
+| PathArray, array-of-array-of-solid, assembly.gdml | A (`OK_WITH_WARNINGS`) | the model extends outside its world volume; Geant4 reports an overlap |
+| PathArray2 | A (`OK_WITH_WARNINGS`) | the Draft circle is not a solid, so it is not exported |
+| revolveTester-7 | C vs A | before the 26.3 re-save only: colour - the GUI recolours a boolean on recompute (file saved by FreeCAD 0.21) |
+| arrayTest-6_scaled, arrayTest-7_scaled | Geant4 COG | before GDML 2.2.18 only: FreeCAD scaled the clone of a torus uniformly ([FreeCAD #35168](https://github.com/FreeCAD/FreeCAD/issues/35168)); GDMLTorus now avoids it |
 
 ---
 
@@ -113,8 +115,9 @@ Do all three runs on each FreeCAD in `versions.conf`.
       need it.
 - [ ] Gmsh: the `gmsh` module imports in this FreeCAD's Python, built for the
       same Python version (FreeCAD Python console: `import gmsh; print(gmsh.__version__)`).
-- [ ] Copy the updated `calcCenterOfMass.py` into this version's macro folder
-      (`~/Library/Application Support/FreeCAD/v<ver>/Macro` unless set otherwise).
+- [ ] Only for the old `GDMLCOGcalcDirectory` route: copy `calcCenterOfMass.py`
+      into this version's macro folder (`FreeCAD.getUserMacroDir(True)`). The
+      harness uses the test collection's copy.
 - [ ] Test repo branch created: `test_FC_<ver>`, and checked out.
 
 **Re-save the test files with this FreeCAD** (on `test_FC_<ver>`, so git keeps
@@ -139,10 +142,18 @@ the old files and every change can be audited or undone)
       FreeCAD change (geometry, Draft, OCC) or a workbench bug to fix.
 - [ ] Re-check the FreeCAD / OpenCASCADE problems found so far; if one is
       fixed, update the known list:
-  - [ ] Draft Clone non-uniform Scale (arrayTest-6_scaled, -7_scaled).
+  - [ ] Non-uniform scale of a torus whose tube section runs -180..180
+        ([FreeCAD #35168](https://github.com/FreeCAD/FreeCAD/issues/35168)):
+        `Part.makeTorus(10, 5, App.Vector(), App.Vector(0, 0, 1), -180, 180, 360)`
+        scaled by (2.5, 1, 1) with `transformShape(m, False, True)` comes out
+        1.357 x on every axis. GDMLTorus builds 0..360 to avoid it; once fixed,
+        that workaround can go.
   - [ ] Part::MultiCommon = first shape ∩ union of the others (MultiCommon).
   - [ ] OpenCASCADE volume of an extruded parabola (extrudedParabola-2: the
         COG script warns "using the mesh").
+- [ ] When every difference is explained, make run A the new baseline on
+      `test_FC_<ver>` (top-level README, "Refreshing the baselines"); a new
+      `compare.py` run should then flag only the known warnings.
 - [ ] `TESTING.md`: add the version to the table and a results section.
 
 ---
