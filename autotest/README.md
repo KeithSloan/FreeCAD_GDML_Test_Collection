@@ -135,8 +135,12 @@ difference counts only when it is beyond the tolerance and beyond
 `--sigmas` (default 4) standard errors.  Both sides add a daughter's volume
 to its mother's (nothing is subtracted), so they stay comparable.
 
-After pulling changes to `MH_G4_Example/MH_G01`, rebuild the checker:
-`cd MH_G4_Example/MH_G01/build && make`.
+After pulling changes to `MH_G4_Example/MH_G01`, rebuild the checker the
+run uses - `run.log` names it (`run_geant4: .../load_gdml_color`).  The runner
+takes `load_gdml_color` from `PATH`, else `MH_G01/build-conda`, else
+`MH_G01/build` (`AT_G4_BIN` overrides), e.g.
+`cd MH_G4_Example/MH_G01/build-conda && make`.  A rebuilt checker prints
+`CM Monte Carlo: ... points inside each volume` at the top of each output.
 
 ## Scheduling overnight
 
