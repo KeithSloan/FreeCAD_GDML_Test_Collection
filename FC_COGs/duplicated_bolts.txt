@@ -1,7 +1,7 @@
-Bolt                 Volume:     2.39 cm^3 --> center of "mass": (  -0.00,  -0.00, -25.20) mm, moments of inetria: ( 2.596,  2.596, 0.01689) x10^1 cm^5
-Bolt001              Volume:     2.39 cm^3 --> center of "mass": (  15.00,   6.52, -24.35) mm, moments of inetria: ( 2.596,  2.962, 0.7284) x10^1 cm^5
-Bolt002              Volume:     2.39 cm^3 --> center of "mass": (  -0.00,  -0.00, -25.20) mm, moments of inetria: ( 2.596,  2.596, 0.01689) x10^1 cm^5
-Bolt003              Volume:     2.39 cm^3 --> center of "mass": (  30.00,  12.60, -21.83) mm, moments of inetria: ( 2.596,  4.106,  2.817) x10^1 cm^5
-Bolt004              Volume:     2.39 cm^3 --> center of "mass": (  45.00,  17.82, -17.82) mm, moments of inetria: ( 2.596,  6.155,  6.155) x10^1 cm^5
+Bolt                 Volume:     2.47 cm^3 --> center of "mass": (  -0.00,   0.00, -25.39) mm, moments of inetria: ( 2.700,  2.700, 0.01782) x10^1 cm^5
+Bolt001              Volume:     2.47 cm^3 --> center of "mass": (  15.00,   6.57, -24.53) mm, moments of inetria: ( 2.700,  3.075, 0.7522) x10^1 cm^5
+Bolt002              Volume:     2.47 cm^3 --> center of "mass": (  -0.00,   0.00, -25.39) mm, moments of inetria: ( 2.700,  2.700, 0.01782) x10^1 cm^5
+Bolt003              Volume:     2.47 cm^3 --> center of "mass": (  30.00,  12.70, -21.99) mm, moments of inetria: ( 2.700,  4.248,  2.907) x10^1 cm^5
+Bolt004              Volume:     2.47 cm^3 --> center of "mass": (  45.00,  17.95, -17.95) mm, moments of inetria: ( 2.700,  6.351,  6.351) x10^1 cm^5
 
-Total                Volume:    11.97 cm^3 --> center of "mass": (  18.00,   7.39, -22.88) mm, moments of inetria: ( 1.298,  1.841, 0.9734) x10^2 cm^5
+Total                Volume:    12.33 cm^3 --> center of "mass": (  18.00,   7.44, -23.05) mm, moments of inetria: ( 1.350,  1.907,  1.005) x10^2 cm^5

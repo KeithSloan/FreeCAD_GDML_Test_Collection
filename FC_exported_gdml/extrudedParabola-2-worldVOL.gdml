@@ -4,57 +4,22 @@
     <position name="center" x="0" y="0" z="0" unit="mm"/>
     <rotation name="identity" x="0" y="0" z="0"/>
   </define>
-  <materials>
-    <element name="O_element" Z="8" formula="O">
-      <atom value="15.999"/>
-    </element>
-    <element name="Ni_element" Z="28" formula="Ni">
-      <atom value="58.6934"/>
-    </element>
-    <element name="Cr_element" Z="24" formula="Cr">
-      <atom value="51.9961"/>
-    </element>
-    <element name="C_element" Z="6" formula="C">
-      <atom value="12.011"/>
-    </element>
-    <element name="Ar_element" Z="18" formula="Ar">
-      <atom value="39.95"/>
-    </element>
-    <element name="N_element" Z="7" formula="N">
-      <atom value="14.007"/>
-    </element>
-    <element name="Fe_element" Z="26" formula="Fe">
-      <atom value="55.845"/>
-    </element>
-    <material name="G4_STAINLESS-STEEL" formula="G4_STAINLESS-STEEL">
-      <D unit="g/cm3" value="8.0"/>
-      <composite n="74" ref="Fe_element"/>
-      <composite n="18" ref="Cr_element"/>
-      <composite n="8" ref="Ni_element"/>
-    </material>
-    <material name="G4_AIR" formula="G4_AIR">
-      <D unit="g/cm3" value="0.00120479"/>
-      <fraction n="0.000124" ref="C_element"/>
-      <fraction n="0.755268" ref="N_element"/>
-      <fraction n="0.231781" ref="O_element"/>
-      <fraction n="0.012827" ref="Ar_element"/>
-    </material>
-  </materials>
+  <materials/>
   <solids>
     <box name="WorldBox" x="200.0" y="200.0" z="200.0" lunit="mm"/>
     <xtru name="Extrude00" lunit="mm">
-      <twoDimVertex x="2.4491800000083686" y="2.466183999998295"/>
-      <twoDimVertex x="8.722547405375199" y="-0.1376890960470618"/>
-      <twoDimVertex x="14.493891159121063" y="-3.410213949529334"/>
-      <twoDimVertex x="19.20976411181112" y="-7.07056321523465"/>
-      <twoDimVertex x="23.012104718413145" y="-11.130979204037722"/>
-      <twoDimVertex x="25.987553111500347" y="-15.624952726455884"/>
-      <twoDimVertex x="28.18070997067883" y="-20.615044330041247"/>
-      <twoDimVertex x="29.590399770414773" y="-26.18886978144773"/>
-      <twoDimVertex x="30.169234728483325" y="-32.45400704965361"/>
-      <twoDimVertex x="29.826032485072037" y="-39.53299990901867"/>
-      <twoDimVertex x="28.10206123793715" y="-48.92633400000041"/>
-      <twoDimVertex x="19.969666074302168" y="-18.053334125800667"/>
+      <twoDimVertex x="2.4491800000083614" y="2.4661839999982913"/>
+      <twoDimVertex x="8.764716915894795" y="-0.047774144468159946"/>
+      <twoDimVertex x="14.535491063541414" y="-3.347636664429323"/>
+      <twoDimVertex x="19.26050898027536" y="-7.014815689030508"/>
+      <twoDimVertex x="23.071661255078652" y="-11.08390449130573"/>
+      <twoDimVertex x="26.05469182323821" y="-15.588357663502117"/>
+      <twoDimVertex x="28.253534394429728" y="-20.59010223055659"/>
+      <twoDimVertex x="29.666707411294215" y="-26.175878310223556"/>
+      <twoDimVertex x="30.24694772505249" y="-32.45242281127943"/>
+      <twoDimVertex x="29.968105994715145" y="-39.554067372796624"/>
+      <twoDimVertex x="28.10206123793715" y="-48.926334000000416"/>
+      <twoDimVertex x="19.969666074302168" y="-18.05333412580067"/>
       <section zOrder="0" zPosition="0.0" xOffset="0" yOffset="0" scalingFactor="1"/>
       <section zOrder="1" zPosition="10.0" xOffset="0" yOffset="0" scalingFactor="1"/>
     </xtru>

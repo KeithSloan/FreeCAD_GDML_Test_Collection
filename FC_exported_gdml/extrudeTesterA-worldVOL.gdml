@@ -1,0 +1,500 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<gdml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://service-spi.web.cern.ch/service-spi/app/releases/GDML/schema/gdml.xsd">
+  <define>
+    <position name="center" x="0" y="0" z="0" unit="mm"/>
+    <rotation name="identity" x="0" y="0" z="0"/>
+    <position name="Extrude0052_bool1_pos" unit="mm" x="0.0" y="0.0" z="-0.09999999999999964"/>
+    <rotation name="Extrude0052_bool1_rot" unit="deg" x="0" y="0" z="0"/>
+    <position name="Extrude0052_bool2_pos" unit="mm" x="0.0" y="0.0" z="0.0"/>
+    <rotation name="Extrude0052_bool2_rot" unit="deg" x="0" y="0" z="0"/>
+    <position name="X3tubes2_bool1_pos" unit="mm" x="0.0" y="0.0" z="-0.09999999999999964"/>
+    <rotation name="X3tubes2_bool1_rot" unit="deg" x="0" y="0" z="0"/>
+    <position name="X3tubes2_bool2_pos" unit="mm" x="0.0" y="0.0" z="0.0"/>
+    <rotation name="X3tubes2_bool2_rot" unit="deg" x="0" y="0" z="0"/>
+    <position name="generalTree6_bool2_pos" unit="mm" x="-3.3489990000000063" y="3.348998999999992" z="-0.09999999999999964"/>
+    <rotation name="generalTree6_bool2_rot" unit="deg" x="0" y="0" z="0"/>
+    <position name="generalTree6_bool4_pos" unit="mm" x="-3.3489990000000063" y="3.348998999999992" z="0.0"/>
+    <rotation name="generalTree6_bool4_rot" unit="deg" x="0" y="0" z="0"/>
+    <position name="generalTree6_bool3_pos" unit="mm" x="3.5004959999999983" y="-21.74691" z="-0.09999999999999964"/>
+    <rotation name="generalTree6_bool3_rot" unit="deg" x="0" y="0" z="0"/>
+    <position name="generalTree6_bool1_pos" unit="mm" x="68.76625899999999" y="7.36780499999999" z="0.0"/>
+    <rotation name="generalTree6_bool1_rot" unit="deg" x="0" y="0" z="0"/>
+    <position name="generalTree6_bool5_pos" unit="mm" x="-125.552818" y="-97.48922" z="-5.1"/>
+    <rotation name="generalTree6_bool5_rot" unit="deg" x="0" y="0" z="0"/>
+    <position name="generalTree6_bool6_pos" unit="mm" x="63.553505" y="3.1875" z="-0.09999999999999964"/>
+    <rotation name="generalTree6_bool6_rot" unit="deg" x="0" y="0" z="0"/>
+  </define>
+  <materials/>
+  <solids>
+    <box name="WorldBox" x="500.0" y="500.0" z="500.0" lunit="mm"/>
+    <xtru name="TwoArcsSubtraction00" lunit="mm">
+      <twoDimVertex x="47.92013437838385" y="-126.29750852619256"/>
+      <twoDimVertex x="50.40790409377975" y="-110.54647391050038"/>
+      <twoDimVertex x="48.07738544792871" y="-94.83806903313335"/>
+      <twoDimVertex x="40.975839385560356" y="-80.63407859121853"/>
+      <twoDimVertex x="29.80799788507889" y="-69.34405568734137"/>
+      <twoDimVertex x="15.682117510057743" y="-62.08838172963493"/>
+      <twoDimVertex x="5.912488702788143e-14" y="-59.587083796423194"/>
+      <twoDimVertex x="-15.68211751005763" y="-62.08838172963488"/>
+      <twoDimVertex x="-29.807997885078827" y="-69.34405568734132"/>
+      <twoDimVertex x="-40.97583938556034" y="-80.6340785912185"/>
+      <twoDimVertex x="-48.07738544792872" y="-94.83806903313337"/>
+      <twoDimVertex x="-50.407904093779756" y="-110.54647391050042"/>
+      <twoDimVertex x="-47.92013437838382" y="-126.29750852619264"/>
+      <twoDimVertex x="-39.99848207359167" y="-139.99999579521366"/>
+      <twoDimVertex x="-44.7428135082209" y="-126.82155302931173"/>
+      <twoDimVertex x="-44.48727726110891" y="-112.71451467952885"/>
+      <twoDimVertex x="-40.0826484989103" y="-99.37047204189145"/>
+      <twoDimVertex x="-31.78327300150959" y="-88.03095729032397"/>
+      <twoDimVertex x="-20.395583647801892" y="-79.79780724727699"/>
+      <twoDimVertex x="-7.026098285105977" y="-75.47101980339535"/>
+      <twoDimVertex x="7.026098285105817" y="-75.47101980339532"/>
+      <twoDimVertex x="20.395583647801743" y="-79.79780724727692"/>
+      <twoDimVertex x="31.783273001509475" y="-88.03095729032384"/>
+      <twoDimVertex x="40.08264849891023" y="-99.3704720418913"/>
+      <twoDimVertex x="44.487277261108886" y="-112.71451467952869"/>
+      <twoDimVertex x="44.74281350822092" y="-126.82155302931156"/>
+      <twoDimVertex x="39.9984820735918" y="-139.99999579521344"/>
+      <section zOrder="0" zPosition="0.0" xOffset="0" yOffset="0" scalingFactor="1"/>
+      <section zOrder="1" zPosition="10.0" xOffset="0" yOffset="0" scalingFactor="1"/>
+    </xtru>
+    <xtru name="cuttingArc00" lunit="mm">
+      <twoDimVertex x="-157.848862" y="-78.262001"/>
+      <twoDimVertex x="-142.128418" y="-88.864159"/>
+      <twoDimVertex x="-132.80581493361873" y="-76.79962733311191"/>
+      <twoDimVertex x="-134.791974192128" y="-78.43442377921166"/>
+      <twoDimVertex x="-137.21422677800467" y="-79.34547787477888"/>
+      <twoDimVertex x="-139.78353464100925" y="-79.57243952674239"/>
+      <twoDimVertex x="-142.3140822330434" y="-79.07325682390768"/>
+      <twoDimVertex x="-144.60473436336508" y="-77.88760624122662"/>
+      <twoDimVertex x="-146.4734234215463" y="-76.10972669238399"/>
+      <twoDimVertex x="-147.77162063407658" y="-73.880929150269"/>
+      <twoDimVertex x="-148.39614155787922" y="-71.37836484498294"/>
+      <twoDimVertex x="-148.32605224818224" y="-68.7913946782624"/>
+      <twoDimVertex x="-147.42948759770712" y="-66.3802621958258"/>
+      <section zOrder="0" zPosition="0.0" xOffset="0" yOffset="0" scalingFactor="1"/>
+      <section zOrder="1" zPosition="10.0" xOffset="0" yOffset="0" scalingFactor="1"/>
+    </xtru>
+    <xtru name="TearDrop00" lunit="mm">
+      <twoDimVertex x="-153.110968" y="-50.067017"/>
+      <twoDimVertex x="-130.44733771536113" y="-43.66683244631721"/>
+      <twoDimVertex x="-127.21405269426026" y="-41.635277252980465"/>
+      <twoDimVertex x="-124.91610694636128" y="-38.54933053918509"/>
+      <twoDimVertex x="-123.6590748706421" y="-34.929957310982964"/>
+      <twoDimVertex x="-123.5977211366096" y="-31.09900078242074"/>
+      <twoDimVertex x="-124.73820792846615" y="-27.44123068548819"/>
+      <twoDimVertex x="-126.96598818884664" y="-24.324022428750716"/>
+      <twoDimVertex x="-130.05731038015782" y="-22.06045901812571"/>
+      <twoDimVertex x="-133.70169141490527" y="-20.877885943011044"/>
+      <twoDimVertex x="-137.53310064159155" y="-20.895077280266577"/>
+      <twoDimVertex x="-141.1667228605911" y="-22.110306383771658"/>
+      <twoDimVertex x="-144.27895231212455" y="-24.372528658809863"/>
+      <twoDimVertex x="-146.34764167493668" y="-27.582181732186598"/>
+      <section zOrder="0" zPosition="0.0" xOffset="0" yOffset="0" scalingFactor="1"/>
+      <section zOrder="1" zPosition="10.0" xOffset="0" yOffset="0" scalingFactor="1"/>
+    </xtru>
+    <xtru name="ellipseSection00" lunit="mm">
+      <twoDimVertex x="149.35743399999998" y="2.238828000000005"/>
+      <twoDimVertex x="146.76476874382618" y="3.9470748540555944"/>
+      <twoDimVertex x="143.53001821030122" y="4.713373902964572"/>
+      <twoDimVertex x="139.82019774715346" y="4.622726237159363"/>
+      <twoDimVertex x="135.72055082490496" y="3.5373338829357013"/>
+      <twoDimVertex x="131.4292075167824" y="1.386571482214225"/>
+      <twoDimVertex x="127.23622634429111" y="-1.7991976902687448"/>
+      <twoDimVertex x="124.44668299999998" y="-4.816759000000015"/>
+      <section zOrder="0" zPosition="0.0" xOffset="0" yOffset="0" scalingFactor="1"/>
+      <section zOrder="1" zPosition="10.0" xOffset="0" yOffset="0" scalingFactor="1"/>
+    </xtru>
+    <xtru name="ArcSection00100" lunit="mm">
+      <twoDimVertex x="159.17064970732469" y="-100.8262505352122"/>
+      <twoDimVertex x="159.86393564733092" y="-105.41500626092592"/>
+      <twoDimVertex x="161.89167840216575" y="-109.61523943149845"/>
+      <twoDimVertex x="164.87791590204708" y="-113.18114621195241"/>
+      <twoDimVertex x="168.67434596746543" y="-115.86823093911913"/>
+      <twoDimVertex x="173.03023889776384" y="-117.49902901134053"/>
+      <twoDimVertex x="177.65791608127617" y="-117.96583674240765"/>
+      <twoDimVertex x="182.25174931072215" y="-117.23782449483006"/>
+      <twoDimVertex x="186.5393328624794" y="-115.40197955212285"/>
+      <twoDimVertex x="190.07571700000003" y="-112.3967654604526"/>
+      <section zOrder="0" zPosition="0.0" xOffset="0" yOffset="0" scalingFactor="1"/>
+      <section zOrder="1" zPosition="10.0" xOffset="0" yOffset="0" scalingFactor="1"/>
+    </xtru>
+    <xtru name="ArcSection00" lunit="mm">
+      <twoDimVertex x="183.60559000000003" y="-81.25031518209671"/>
+      <twoDimVertex x="191.64762771529087" y="-80.66396584714407"/>
+      <twoDimVertex x="198.9821162806044" y="-77.16723343212955"/>
+      <twoDimVertex x="204.88757977878433" y="-71.63649077925746"/>
+      <twoDimVertex x="208.75132085201705" y="-64.52768508915386"/>
+      <twoDimVertex x="210.1803224347759" y="-56.56391915229289"/>
+      <twoDimVertex x="209.02922747594272" y="-48.55526172321132"/>
+      <twoDimVertex x="205.41512455735798" y="-41.31634788793799"/>
+      <twoDimVertex x="199.7056377243838" y="-35.58351494734672"/>
+      <twoDimVertex x="192.48153202266565" y="-31.93990269697788"/>
+      <twoDimVertex x="184.47763847998988" y="-30.75613685098132"/>
+      <twoDimVertex x="176.50810760316014" y="-32.15262925120829"/>
+      <twoDimVertex x="169.3835945524134" y="-35.98732965806851"/>
+      <twoDimVertex x="163.82879986006776" y="-41.87017500250203"/>
+      <twoDimVertex x="160.40875339438048" y="-49.202766331164376"/>
+      <twoDimVertex x="159.3662600975822" y="-57.26099615061347"/>
+      <twoDimVertex x="161.30987699999997" y="-65.08662899999992"/>
+      <section zOrder="0" zPosition="0.0" xOffset="0" yOffset="0" scalingFactor="1"/>
+      <section zOrder="1" zPosition="10.0" xOffset="0" yOffset="0" scalingFactor="1"/>
+    </xtru>
+    <tube name="circle00" rmax="16.4" z="10.0" startphi="0" deltaphi="360" aunit="deg" lunit="mm"/>
+    <xtru name="TwoArcsUnion00" lunit="mm">
+      <twoDimVertex x="102.99996737792978" y="38.56281009307138"/>
+      <twoDimVertex x="99.59444068544067" y="46.256222426011476"/>
+      <twoDimVertex x="94.07372660991147" y="52.559287173893495"/>
+      <twoDimVertex x="86.87207418363711" y="56.84217305269948"/>
+      <twoDimVertex x="78.6979533206485" y="58.683546789069624"/>
+      <twoDimVertex x="70.3555015108295" y="57.902261360697565"/>
+      <twoDimVertex x="62.665415972910914" y="54.575176519694224"/>
+      <twoDimVertex x="56.384216727223425" y="49.029597635960464"/>
+      <twoDimVertex x="52.129823165900966" y="41.81107669707576"/>
+      <twoDimVertex x="50.32076560146558" y="33.62974307423053"/>
+      <twoDimVertex x="51.13501191979811" y="25.2904438199274"/>
+      <twoDimVertex x="54.49245980756772" y="17.61356601702795"/>
+      <twoDimVertex x="60.00769587433483" y="11.25995472062956"/>
+      <twoDimVertex x="67.37638977503107" y="7.329679446771326"/>
+      <twoDimVertex x="69.26365165352085" y="0.46909454607942624"/>
+      <twoDimVertex x="73.44455925527917" y="-5.349805872990952"/>
+      <twoDimVertex x="79.10647325493353" y="-9.695753922919176"/>
+      <twoDimVertex x="85.81241166399927" y="-12.14011982146501"/>
+      <twoDimVertex x="92.94291338732596" y="-12.457105256133588"/>
+      <twoDimVertex x="99.83929829141691" y="-10.61742869576126"/>
+      <twoDimVertex x="105.86451278516076" y="-6.791030272107994"/>
+      <twoDimVertex x="110.46197764859848" y="-1.3313735593088782"/>
+      <twoDimVertex x="113.20700204124003" y="5.257205625611023"/>
+      <twoDimVertex x="113.84601432064657" y="12.366087246437507"/>
+      <twoDimVertex x="112.31998572420966" y="19.338588326753932"/>
+      <twoDimVertex x="108.8310607109543" y="25.596942160900667"/>
+      <twoDimVertex x="103.42403999999996" y="30.22225400000002"/>
+      <section zOrder="0" zPosition="0.0" xOffset="0" yOffset="0" scalingFactor="1"/>
+      <section zOrder="1" zPosition="10.0" xOffset="0" yOffset="0" scalingFactor="1"/>
+    </xtru>
+    <xtru name="triangle00" lunit="mm">
+      <twoDimVertex x="-70.0" y="-80.0"/>
+      <twoDimVertex x="-70.0" y="-50.0"/>
+      <twoDimVertex x="-100.0" y="-80.0"/>
+      <section zOrder="0" zPosition="0.0" xOffset="0" yOffset="0" scalingFactor="1"/>
+      <section zOrder="1" zPosition="10.0" xOffset="0" yOffset="0" scalingFactor="1"/>
+    </xtru>
+    <tube name="Extrude0052_bool0" rmax="30.0" z="10.0" startphi="0" deltaphi="360" aunit="deg" lunit="mm"/>
+    <tube name="Extrude0052_bool1" rmax="20.0" z="10.0" startphi="0" deltaphi="360" aunit="deg" lunit="mm"/>
+    <scaledSolid name="Extrude0052_bool1_s">
+      <solidref ref="Extrude0052_bool1"/>
+      <scale name="Extrude0052_bool1_ss" x="1" y="1" z="1.1"/>
+    </scaledSolid>
+    <subtraction name="Extrude0052_bool1_bool">
+      <first ref="Extrude0052_bool0"/>
+      <second ref="Extrude0052_bool1_s"/>
+      <positionref ref="Extrude0052_bool1_pos"/>
+      <rotationref ref="Extrude0052_bool1_rot"/>
+    </subtraction>
+    <tube name="Extrude0052_bool2" rmax="8.0" z="10.0" startphi="0" deltaphi="360" aunit="deg" lunit="mm"/>
+    <union name="Extrude0052_bool2_bool">
+      <first ref="Extrude0052_bool1_bool"/>
+      <second ref="Extrude0052_bool2"/>
+      <positionref ref="Extrude0052_bool2_pos"/>
+      <rotationref ref="Extrude0052_bool2_rot"/>
+    </union>
+    <tube name="X3tubes2_bool0" rmax="30.0" z="10.0" startphi="0" deltaphi="360" aunit="deg" lunit="mm"/>
+    <tube name="X3tubes2_bool1" rmax="20.0" z="10.0" startphi="0" deltaphi="360" aunit="deg" lunit="mm"/>
+    <scaledSolid name="X3tubes2_bool1_s">
+      <solidref ref="X3tubes2_bool1"/>
+      <scale name="X3tubes2_bool1_ss" x="1" y="1" z="1.1"/>
+    </scaledSolid>
+    <subtraction name="X3tubes2_bool1_bool">
+      <first ref="X3tubes2_bool0"/>
+      <second ref="X3tubes2_bool1_s"/>
+      <positionref ref="X3tubes2_bool1_pos"/>
+      <rotationref ref="X3tubes2_bool1_rot"/>
+    </subtraction>
+    <tube name="X3tubes2_bool2" rmax="8.0" z="10.0" startphi="0" deltaphi="360" aunit="deg" lunit="mm"/>
+    <union name="X3tubes2_bool2_bool">
+      <first ref="X3tubes2_bool1_bool"/>
+      <second ref="X3tubes2_bool2"/>
+      <positionref ref="X3tubes2_bool2_pos"/>
+      <rotationref ref="X3tubes2_bool2_rot"/>
+    </union>
+    <xtru name="EllipseSection00" lunit="mm">
+      <twoDimVertex x="106.06074900000002" y="-30.915227470210144"/>
+      <twoDimVertex x="99.64059510622143" y="-24.95625839306773"/>
+      <twoDimVertex x="92.07131315862186" y="-20.949851002425845"/>
+      <twoDimVertex x="84.39463001586039" y="-18.94872920840518"/>
+      <twoDimVertex x="77.26047418238528" y="-19.04073544704101"/>
+      <twoDimVertex x="71.17185280424506" y="-21.01373226333265"/>
+      <twoDimVertex x="66.41135005014173" y="-24.564862618746883"/>
+      <twoDimVertex x="63.12956233799281" y="-29.42420273810044"/>
+      <twoDimVertex x="61.46439620745103" y="-35.3767715040799"/>
+      <twoDimVertex x="61.562884272781346" y="-42.18967917084767"/>
+      <twoDimVertex x="63.388211999999996" y="-48.287247999999984"/>
+      <section zOrder="0" zPosition="0.0" xOffset="0" yOffset="0" scalingFactor="1"/>
+      <section zOrder="1" zPosition="10.0" xOffset="0" yOffset="0" scalingFactor="1"/>
+    </xtru>
+    <eltube name="ellipse00" dx="24.99999999999999" dy="18.75" dz="10.0" lunit="mm"/>
+    <xtru name="ellipseSection00100" lunit="mm">
+      <twoDimVertex x="-108.03546700000001" y="6.056332745842331"/>
+      <twoDimVertex x="-106.86423618155825" y="11.160511659535219"/>
+      <twoDimVertex x="-107.84401718402846" y="14.929464838441273"/>
+      <twoDimVertex x="-110.11981318142594" y="17.3486546233205"/>
+      <twoDimVertex x="-113.64106988178501" y="18.58096065504746"/>
+      <twoDimVertex x="-118.56598386593758" y="18.45675886155569"/>
+      <twoDimVertex x="-124.89068909647291" y="16.568635258665353"/>
+      <twoDimVertex x="-132.1022728519724" y="12.646865744683105"/>
+      <twoDimVertex x="-139.13389009476643" y="6.939503056866373"/>
+      <twoDimVertex x="-144.72026659456807" y="0.31946720069670065"/>
+      <twoDimVertex x="-147.094702" y="-4.13016633652593"/>
+      <section zOrder="0" zPosition="0.0" xOffset="0" yOffset="0" scalingFactor="1"/>
+      <section zOrder="1" zPosition="10.0" xOffset="0" yOffset="0" scalingFactor="1"/>
+    </xtru>
+    <tube name="generalTree6_bool0" rmax="35.948758" z="10.0" startphi="0" deltaphi="360" aunit="deg" lunit="mm"/>
+    <tube name="generalTree6_bool2" rmax="10.321112" z="10.0" startphi="0" deltaphi="360" aunit="deg" lunit="mm"/>
+    <scaledSolid name="generalTree6_bool2_s">
+      <solidref ref="generalTree6_bool2"/>
+      <scale name="generalTree6_bool2_ss" x="1" y="1" z="1.1"/>
+    </scaledSolid>
+    <subtraction name="generalTree6_bool2_bool">
+      <first ref="generalTree6_bool0"/>
+      <second ref="generalTree6_bool2_s"/>
+      <positionref ref="generalTree6_bool2_pos"/>
+      <rotationref ref="generalTree6_bool2_rot"/>
+    </subtraction>
+    <tube name="generalTree6_bool4" rmax="3.611889" z="10.0" startphi="0" deltaphi="360" aunit="deg" lunit="mm"/>
+    <union name="generalTree6_bool4_bool">
+      <first ref="generalTree6_bool2_bool"/>
+      <second ref="generalTree6_bool4"/>
+      <positionref ref="generalTree6_bool4_pos"/>
+      <rotationref ref="generalTree6_bool4_rot"/>
+    </union>
+    <tube name="generalTree6_bool3" rmax="5.263356" z="10.0" startphi="0" deltaphi="360" aunit="deg" lunit="mm"/>
+    <scaledSolid name="generalTree6_bool3_s">
+      <solidref ref="generalTree6_bool3"/>
+      <scale name="generalTree6_bool3_ss" x="1" y="1" z="1.1"/>
+    </scaledSolid>
+    <subtraction name="generalTree6_bool3_bool">
+      <first ref="generalTree6_bool4_bool"/>
+      <second ref="generalTree6_bool3_s"/>
+      <positionref ref="generalTree6_bool3_pos"/>
+      <rotationref ref="generalTree6_bool3_rot"/>
+    </subtraction>
+    <tube name="generalTree6_bool1" rmax="19.765112" z="10.0" startphi="0" deltaphi="360" aunit="deg" lunit="mm"/>
+    <union name="generalTree6_bool1_bool">
+      <first ref="generalTree6_bool3_bool"/>
+      <second ref="generalTree6_bool1"/>
+      <positionref ref="generalTree6_bool1_pos"/>
+      <rotationref ref="generalTree6_bool1_rot"/>
+    </union>
+    <xtru name="generalTree6_bool5" lunit="mm">
+      <twoDimVertex x="197.006439" y="117.717773"/>
+      <twoDimVertex x="203.013947" y="111.04277"/>
+      <twoDimVertex x="192.333923" y="111.04277"/>
+      <section zOrder="0" zPosition="0.0" xOffset="0" yOffset="0" scalingFactor="1"/>
+      <section zOrder="1" zPosition="10.0" xOffset="0" yOffset="0" scalingFactor="1"/>
+    </xtru>
+    <scaledSolid name="generalTree6_bool5_s">
+      <solidref ref="generalTree6_bool5"/>
+      <scale name="generalTree6_bool5_ss" x="1" y="1" z="1.1"/>
+    </scaledSolid>
+    <subtraction name="generalTree6_bool5_bool">
+      <first ref="generalTree6_bool1_bool"/>
+      <second ref="generalTree6_bool5_s"/>
+      <positionref ref="generalTree6_bool5_pos"/>
+      <rotationref ref="generalTree6_bool5_rot"/>
+    </subtraction>
+    <tube name="generalTree6_bool6" rmax="1.392138" z="10.0" startphi="0" deltaphi="360" aunit="deg" lunit="mm"/>
+    <scaledSolid name="generalTree6_bool6_s">
+      <solidref ref="generalTree6_bool6"/>
+      <scale name="generalTree6_bool6_ss" x="1" y="1" z="1.1"/>
+    </scaledSolid>
+    <subtraction name="generalTree6_bool6_bool">
+      <first ref="generalTree6_bool5_bool"/>
+      <second ref="generalTree6_bool6_s"/>
+      <positionref ref="generalTree6_bool6_pos"/>
+      <rotationref ref="generalTree6_bool6_rot"/>
+    </subtraction>
+    <xtru name="triangle00100" lunit="mm">
+      <twoDimVertex x="-70.0" y="-120.0"/>
+      <twoDimVertex x="-100.0" y="-120.0"/>
+      <twoDimVertex x="-70.0" y="-100.0"/>
+      <section zOrder="0" zPosition="0.0" xOffset="0" yOffset="0" scalingFactor="1"/>
+      <section zOrder="1" zPosition="10.0" xOffset="0" yOffset="0" scalingFactor="1"/>
+    </xtru>
+  </solids>
+  <structure>
+    <volume name="Part004">
+      <materialref ref="G4_STAINLESS-STEEL"/>
+      <solidref ref="TwoArcsSubtraction00"/>
+      <auxiliary auxtype="Color" auxvalue="#ffdca800"/>
+    </volume>
+    <volume name="Part">
+      <materialref ref="G4_STAINLESS-STEEL"/>
+      <solidref ref="cuttingArc00"/>
+      <auxiliary auxtype="Color" auxvalue="#ffdca800"/>
+    </volume>
+    <volume name="Part005">
+      <materialref ref="G4_STAINLESS-STEEL"/>
+      <solidref ref="TearDrop00"/>
+      <auxiliary auxtype="Color" auxvalue="#ffdca800"/>
+    </volume>
+    <volume name="Part006">
+      <materialref ref="G4_STAINLESS-STEEL"/>
+      <solidref ref="ellipseSection00"/>
+      <auxiliary auxtype="Color" auxvalue="#ffdca800"/>
+    </volume>
+    <volume name="Part007">
+      <materialref ref="G4_STAINLESS-STEEL"/>
+      <solidref ref="ArcSection00100"/>
+      <auxiliary auxtype="Color" auxvalue="#ffdca800"/>
+    </volume>
+    <volume name="Part008">
+      <materialref ref="G4_STAINLESS-STEEL"/>
+      <solidref ref="ArcSection00"/>
+      <auxiliary auxtype="Color" auxvalue="#ffdca800"/>
+    </volume>
+    <volume name="Part009">
+      <materialref ref="G4_STAINLESS-STEEL"/>
+      <solidref ref="circle00"/>
+      <auxiliary auxtype="Color" auxvalue="#ffdca800"/>
+    </volume>
+    <volume name="Part010">
+      <materialref ref="G4_STAINLESS-STEEL"/>
+      <solidref ref="TwoArcsUnion00"/>
+      <auxiliary auxtype="Color" auxvalue="#ffdca800"/>
+    </volume>
+    <volume name="Part011">
+      <materialref ref="G4_STAINLESS-STEEL"/>
+      <solidref ref="triangle00"/>
+      <auxiliary auxtype="Color" auxvalue="#ffdca800"/>
+    </volume>
+    <volume name="LV_Extrude005">
+      <materialref ref="G4_STAINLESS-STEEL"/>
+      <solidref ref="Extrude0052_bool2_bool"/>
+      <auxiliary auxtype="Color" auxvalue="#ffdca800"/>
+    </volume>
+    <volume name="LV_S3tubes">
+      <materialref ref="G4_STAINLESS-STEEL"/>
+      <solidref ref="X3tubes2_bool2_bool"/>
+      <auxiliary auxtype="Color" auxvalue="#ffdca800"/>
+    </volume>
+    <assembly name="Part012">
+      <physvol name="av_1_impr_1_LV_Extrude005_pv_0">
+        <volumeref ref="LV_Extrude005"/>
+        <position name="P-Extrude0052" unit="mm" x="-107.07661399999999" y="42.184921000000024" z="5.0"/>
+        <rotation name="R-Extrude0051" unit="deg" z="-89.99999999999999"/>
+      </physvol>
+      <physvol name="av_1_impr_1_LV_S3tubes_pv_1">
+        <volumeref ref="LV_S3tubes"/>
+        <position name="P-3tubes3" unit="mm" x="42.184921" y="107.076614" z="5.0"/>
+        <rotationref ref="identity"/>
+      </physvol>
+    </assembly>
+    <volume name="Part013">
+      <materialref ref="G4_STAINLESS-STEEL"/>
+      <solidref ref="EllipseSection00"/>
+      <auxiliary auxtype="Color" auxvalue="#ffdca800"/>
+    </volume>
+    <volume name="Part014">
+      <materialref ref="G4_STAINLESS-STEEL"/>
+      <solidref ref="ellipse00"/>
+      <auxiliary auxtype="Color" auxvalue="#ffdca800"/>
+    </volume>
+    <volume name="Part015">
+      <materialref ref="G4_STAINLESS-STEEL"/>
+      <solidref ref="ellipseSection00100"/>
+      <auxiliary auxtype="Color" auxvalue="#ffdca800"/>
+    </volume>
+    <volume name="Part016">
+      <materialref ref="G4_STAINLESS-STEEL"/>
+      <solidref ref="generalTree6_bool6_bool"/>
+      <auxiliary auxtype="Color" auxvalue="#ffdca800"/>
+    </volume>
+    <volume name="Part017">
+      <materialref ref="G4_STAINLESS-STEEL"/>
+      <solidref ref="triangle00100"/>
+      <auxiliary auxtype="Color" auxvalue="#ffdca800"/>
+    </volume>
+    <volume name="worldVOL">
+      <materialref ref="G4_AIR"/>
+      <solidref ref="WorldBox"/>
+      <physvol name="PV_Part004">
+        <volumeref ref="Part004"/>
+        <positionref ref="center"/>
+        <rotationref ref="identity"/>
+      </physvol>
+      <physvol name="PV_Part">
+        <volumeref ref="Part"/>
+        <positionref ref="center"/>
+        <rotationref ref="identity"/>
+      </physvol>
+      <physvol name="PV_Part005">
+        <volumeref ref="Part005"/>
+        <positionref ref="center"/>
+        <rotationref ref="identity"/>
+      </physvol>
+      <physvol name="PV_Part006">
+        <volumeref ref="Part006"/>
+        <positionref ref="center"/>
+        <rotationref ref="identity"/>
+      </physvol>
+      <physvol name="PV_Part007">
+        <volumeref ref="Part007"/>
+        <positionref ref="center"/>
+        <rotationref ref="identity"/>
+      </physvol>
+      <physvol name="PV_Part008">
+        <volumeref ref="Part008"/>
+        <positionref ref="center"/>
+        <rotationref ref="identity"/>
+      </physvol>
+      <physvol name="PV_Part009">
+        <volumeref ref="Part009"/>
+        <position name="P-Part0091" unit="mm" x="96.310204" y="-76.728928" z="5.0"/>
+        <rotationref ref="identity"/>
+      </physvol>
+      <physvol name="PV_Part010">
+        <volumeref ref="Part010"/>
+        <positionref ref="center"/>
+        <rotationref ref="identity"/>
+      </physvol>
+      <physvol name="PV_Part011">
+        <volumeref ref="Part011"/>
+        <positionref ref="center"/>
+        <rotationref ref="identity"/>
+      </physvol>
+      <physvol name="PV_Part012">
+        <volumeref ref="Part012"/>
+        <positionref ref="center"/>
+        <rotationref ref="identity"/>
+      </physvol>
+      <physvol name="PV_Part013">
+        <volumeref ref="Part013"/>
+        <positionref ref="center"/>
+        <rotationref ref="identity"/>
+      </physvol>
+      <physvol name="PV_Part014">
+        <volumeref ref="Part014"/>
+        <position name="P-Part0144" unit="mm" x="-73.759816" y="-5.455731999999998" z="10.0"/>
+        <rotation name="R-Part0142" unit="deg" z="30.00000000000003"/>
+      </physvol>
+      <physvol name="PV_Part015">
+        <volumeref ref="Part015"/>
+        <position name="P-Part0155" unit="mm" x="120.0"/>
+        <rotationref ref="identity"/>
+      </physvol>
+      <physvol name="PV_Part016">
+        <volumeref ref="Part016"/>
+        <position name="P-Part0166" unit="mm" x="125.552818" y="97.48922" z="5.0"/>
+        <rotationref ref="identity"/>
+      </physvol>
+      <physvol name="PV_Part017">
+        <volumeref ref="Part017"/>
+        <positionref ref="center"/>
+        <rotationref ref="identity"/>
+      </physvol>
+    </volume>
+  </structure>
+  <setup name="Default" version="1.0">
+    <world ref="worldVOL"/>
+  </setup>
+</gdml>
