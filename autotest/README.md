@@ -12,7 +12,9 @@ on its own `test_FC_<ver>` branch - `AT_STAGES=open,resave`)
 Per GDML file: **import → recompute → re-export (round trip)**
 
 The report compares every version against the others **and** against the
-committed baselines in `FC_COGs/` and `FC_exported_gdml/`.
+committed baselines in `FC_COGs/` and `FC_exported_gdml/` (each export with
+the baseline file of the same name). How to make a checked run the new
+baseline: the top-level [README](../README.md#refreshing-the-baselines).
 
 ## Quick start (macOS)
 
@@ -25,11 +27,16 @@ autotest/check_setup.sh --link     # symlink <Mod>/GDML -> ~/Workbenches/GDML wh
 
 # 2. Run (FreeCAD windows will open and close; leave them alone)
 autotest/run_versions.sh                     # every version in versions.conf
-autotest/run_versions.sh fc-26.3rc2          # one version
+autotest/run_versions.sh fc-26.3             # one version
 AT_ONLY='Loft*' autotest/run_versions.sh     # a subset of files
+AT_RUN_ID=gdml-2.2.18 AT_GEANT4=1 autotest/run_versions.sh fc-26.3   # named run, with Geant4
 
-# 3. Read autotest_results/<timestamp>/report.md
+# 3. Read autotest_results/<run id>/report.md (and geant4_cog.md)
 ```
+
+Environment variables go before the command (after it they are ignored).
+Give each run a new `AT_RUN_ID`: an existing id resumes that run and skips
+the files it already recorded.
 
 Before the first run, open each new FreeCAD once by hand and dismiss any
 first-run / Gatekeeper dialogs.
@@ -49,8 +56,8 @@ in one process, so each export also follows the others - the "second export
 in a session" case:
 
 ```sh
-autotest/run_headless.sh fc-1.1.4                                   # headless only
-autotest/run_headless.sh fc-1.1.4 autotest_results/<gui run>        # and compare with a GUI run
+autotest/run_headless.sh fc-26.3                                    # headless only
+autotest/run_headless.sh fc-26.3 autotest_results/<gui run>         # and compare with a GUI run
 ```
 
 `autotest_results/headless-<timestamp>/report.md` lists per file: whether the
@@ -91,6 +98,7 @@ was on is recorded as `CRASH`/`TIMEOUT` and FreeCAD is relaunched for the rest.
 | `AT_MAX_RESTARTS` | 25 | relaunches per version after crashes |
 | `AT_STAGES` | `open,export,cog,import` | stages to run; add `export2` to export each file a 2nd time in the same session and require the same bytes; `open,resave` rebuilds every object and saves each FC file in place (see CHECKLISTS.md, new FreeCAD version) |
 | `AT_ONLY` | | glob(s) restricting file names, comma-separated |
+| `AT_SHARED_SESSION` | 0 | `1` = all files in one FreeCAD session (faster; by default each file gets a fresh FreeCAD, so results can't depend on the files opened before it) |
 | `AT_REBUILD` | 0 | `1` = rebuild every object on open; by default files are tested with the shapes saved in them |
 | `AT_GEANT4` | 0 | `1` = also load every export with `load_gdml_color` |
 | `AT_VERSIONS_CONF` | `autotest/versions.conf` | alternative version list |
@@ -137,8 +145,12 @@ the same, so without this check they are easy to miss (e.g.
 `AT_GEANT4=1` (or `autotest/run_geant4.sh <run_dir>` afterwards) loads every
 exported GDML with `load_gdml_color -printCM -m=batch.mac`, records
 `OK / FAILED / ABORT / TIMEOUT` per file in `geant4.jsonl`, and the report
-flags any that Geant4 rejects. Source the Geant4 environment first so
-`load_gdml_color` is on `PATH`.
+flags any that Geant4 rejects. The runner activates the conda Geant4 in
+`~/miniconda3/envs/g4` for Geant4's data paths unless Geant4's environment is
+already set. `run_geant4.sh` options: `AT_G4_BIN` (checker to use),
+`AT_G4_CONDA` (another conda env), `AT_G4_ENV` (a `geant4.sh` to source
+instead), `AT_G4_TIMEOUT` (seconds per file, 600), `AT_G4_JOBS` (files at
+once, 4).
 
 `autotest/geant4_cog.py <run_dir>` compares Geant4's volume, centre of mass
 and inertia with FreeCAD's (`cogs/`, from `calcCenterOfMass.py`) and writes
