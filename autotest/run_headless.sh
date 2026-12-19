@@ -10,7 +10,7 @@
 #                compare with; its <label>/exported_gdml are the GUI exports
 #
 # Environment (optional): AT_RESULTS, AT_RUN_ID (default headless-<timestamp>),
-#   AT_ONLY, AT_VIEWDATA=0 (no FreeCADGui.setupWithoutGUI: no colours),
+#   AT_ONLY, AT_VIEWDATA=0 (ignore colours/deviation saved in the files),
 #   AT_MAX_RESTARTS (default 25), AT_FILE_TIMEOUT (secs per file, default 900)
 # freecadcmd does not open windows, so other FreeCADs may stay open.
 set -u

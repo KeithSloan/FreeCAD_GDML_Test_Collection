@@ -131,15 +131,14 @@ def main():
         os.makedirs(os.path.join(OUT, d), exist_ok=True)
 
     import FreeCAD
-    if VIEWDATA:
-        # view providers without a window: the colours and mesh deviation
-        # saved in each file are loaded, as in the GUI
-        import FreeCADGui
-        FreeCADGui.setupWithoutGUI()
     import freecad.gdml.exportGDML as exportGDML
     if not hasattr(exportGDML, "exportWorld"):
         raise RuntimeError("this GDML workbench has no exportWorld "
                            "(needs GDML export 2.3)")
+    # colours and mesh deviation are read from each saved file, as the GUI
+    # would show them; AT_VIEWDATA=0 ignores them
+    if hasattr(exportGDML, "_useSavedViewData"):
+        exportGDML._useSavedViewData = VIEWDATA
 
     env = {"freecad": ".".join(FreeCAD.Version()[:3]), "python": sys.version.split()[0],
            "view_data": VIEWDATA, "gdml": os.path.dirname(exportGDML.__file__)}

@@ -52,9 +52,9 @@ autotest/run_headless.sh fc-1.1.4 autotest_results/<gui run>        # and compar
 2nd export equalled the 1st, any `solidref`/`volumeref`/boolean operand the
 file does not define, and, with a GUI run, whether the headless export is the
 same as the GUI one (`same`, `colours only`, or `DIFFERENT` with the first
-differing line). `AT_VIEWDATA=0` skips `FreeCADGui.setupWithoutGUI()` (then
-no colours are exported). Like the GUI runner it recomputes each file after
-opening it.
+differing line). Colours and mesh deviation come from the view data saved in
+each `.FCStd`; `AT_VIEWDATA=0` ignores it (no colours, Part's default
+deviation). Like the GUI runner it recomputes each file after opening it.
 
 ## Why the GUI, not freecadcmd
 
