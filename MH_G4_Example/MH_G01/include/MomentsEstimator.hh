@@ -7,7 +7,8 @@
 class MomentsEstimator
 {
 public:
-  static int nsim;
+  static int nsim;        // Monte Carlo points wanted inside each solid
+  static long maxTrials;  // most points thrown per solid (0: 20 x nsim)
   static MomentsEstimator getEstimator(G4VSolid*);
 
   inline MomentsEstimator(G4VSolid *solid) {f_solid = solid; };

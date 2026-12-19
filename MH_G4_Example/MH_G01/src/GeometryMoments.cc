@@ -39,7 +39,9 @@ using namespace CLHEP;
 
 void prettyPrint(G4String name, double volume,
 				 G4ThreeVector cm0, InertiaMatrix M0,
-				 G4String entityType) {
+				 G4String entityType,
+				 const Moments* stats = nullptr) {
+  double volume0 = volume;
   G4cout << std::setprecision(2);
 
   G4String cmunit = "mm";
@@ -132,6 +134,21 @@ void prettyPrint(G4String name, double volume,
   if (entityType != "") {
 	G4cout << " Entity type: " << entityType;
   }
+  if (stats != nullptr) {
+	// Monte Carlo standard errors, read by autotest/geant4_cog.py
+	char mc[256];
+	G4ThreeVector e = stats->cmErr / CLHEP::mm;
+	double vrel = volume0 > 0 ? 100.0 * stats->volErr / volume0 : 0;
+	if (stats->hits >= 0) {
+	  snprintf(mc, sizeof mc, " MC: hits %ld/%ld cm+-(%.3g,%.3g,%.3g) mm V+-%.3g %%",
+			   stats->hits, stats->trials, e.x(), e.y(), e.z(), vrel);
+	}
+	else {
+	  snprintf(mc, sizeof mc, " MC: cm+-(%.3g,%.3g,%.3g) mm V+-%.3g %%",
+			   e.x(), e.y(), e.z(), vrel);
+	}
+	G4cout << mc;
+  }
   G4cout << endl;
 }
 
@@ -206,56 +223,72 @@ void printGeometryTree()
 
 }
 
-void getWorldMoments(G4VPhysicalVolume* pv, Moments& mom, G4AffineTransform parentTransform) {
-  G4ThreeVector translation = pv->GetTranslation();
-  G4RotationMatrix* rotation = pv->GetObjectRotation();
+// World placement of a volume: x_world = rot * x_local + trans.
+struct WorldPlacement {
+  G4RotationMatrix rot;
+  G4ThreeVector trans;
+};
 
-  G4AffineTransform thistransform(rotation, translation);
-  auto transform = parentTransform*thistransform;
-  
-  G4ThreeVector cm0 = mom.cm;
-  if (transform.IsRotated()) {
-	// Rotate matrix of inertia
-	G4RotationMatrix  R = transform.NetRotation();
-	cm0 = R * mom.cm;
-	mom.M = mom.M.rotated(R);	
-  }
-
-  cm0 += transform.NetTranslation();
-  mom.cm = cm0;
-  mom.M = mom.inertiaAboutOrigin();
-
+// Placement of pv's frame in the world, given its mother's.  A physical
+// volume maps a point x of its own frame to R*x + t in its mother's frame
+// (R = GetObjectRotationValue(), t = GetTranslation()), so a daughter of a
+// rotated mother is at Rm*(Rd*x + td) + tm.  The earlier G4AffineTransform
+// product applied the two in the wrong order and passed only the mother's
+// own transform down, so a daughter's offset was not turned with a rotated
+// mother (polarArray-of-Part: tubes inside rotated boxes several mm out) and
+// grandmothers were dropped.
+static WorldPlacement placeIn(const WorldPlacement& mother, G4VPhysicalVolume* pv)
+{
+  WorldPlacement w;
+  w.rot = mother.rot * pv->GetObjectRotationValue();
+  w.trans = mother.rot * pv->GetTranslation() + mother.trans;
+  return w;
 }
 
-std::vector<Moments> getMoments(G4VPhysicalVolume *pv, G4AffineTransform parentTransform) {
+void getWorldMoments(const WorldPlacement& place, Moments& mom) {
+  G4RotationMatrix R = place.rot;
+  if (!R.isIdentity()) {
+	mom.cm = R * mom.cm;
+	mom.M = mom.M.rotated(R);
+	// standard errors of the rotated coordinates (errors independent)
+	G4ThreeVector e = mom.cmErr;
+	G4ThreeVector ew;
+	for (int i = 0; i < 3; i++) {
+	  double v = 0;
+	  for (int j = 0; j < 3; j++) {
+		v += R[i][j] * R[i][j] * e[j] * e[j];
+	  }
+	  ew[i] = std::sqrt(v);
+	}
+	mom.cmErr = ew;
+  }
+  mom.cm += place.trans;
+  mom.M = mom.inertiaAboutOrigin();
+}
+
+std::vector<Moments> getMoments(G4VPhysicalVolume *pv, const WorldPlacement& place) {
 
   std::vector<Moments> moments;
-  
+
   G4LogicalVolume* lv0 = pv->GetLogicalVolume();
   G4LogicalVolume* lvmother = pv->GetMotherLogical();
 
   if (lvmother != nullptr) {
 	G4VSolid* solid = lv0->GetSolid();
-	// auto MCEstimator = MomentsEstimator(solid);
 	auto MCEstimator = MomentsEstimator::getEstimator(solid);
 	Moments mom0 = MCEstimator.estimate();
-	getWorldMoments(pv, mom0, parentTransform);
-  
-	prettyPrint(pv->GetName(), mom0.Volume, mom0.cm, mom0.M, solid->GetEntityType()); 
+	getWorldMoments(place, mom0);
+
+	prettyPrint(pv->GetName(), mom0.Volume, mom0.cm, mom0.M, solid->GetEntityType(), &mom0);
 	moments.push_back(mom0);
   }
-  
-  G4ThreeVector translation = pv->GetTranslation();
-  G4RotationMatrix* rotation = pv->GetObjectRotation();
-
-  G4AffineTransform thistransform(rotation, translation);
 
   for(size_t i=0; i < lv0->GetNoDaughters(); i++) {
 	G4VPhysicalVolume *pvd = lv0->GetDaughter(i);
-	auto daugherMoments = getMoments(pvd, thistransform);
-	moments.insert(moments.end(), daugherMoments.begin(), daugherMoments.end());
+	auto daughterMoments = getMoments(pvd, placeIn(place, pvd));
+	moments.insert(moments.end(), daughterMoments.begin(), daughterMoments.end());
   }
-  
+
   return moments;
 }
 
@@ -295,9 +328,9 @@ void printGeometryMoments()
   
   G4PhysicalVolumeStore *pvs = G4PhysicalVolumeStore::GetInstance();
   G4VPhysicalVolume *worldVol = getWorldVolume();
-  G4AffineTransform worldTransform(G4RotationMatrix(0, 0, 0), G4ThreeVector(0, 0, 0));
+  WorldPlacement worldPlace;   // identity: the world volume defines the frame
 
-  std::vector<Moments> moms = getMoments(worldVol, worldTransform);
+  std::vector<Moments> moms = getMoments(worldVol, worldPlace);
   
   double totVol = 0;
   G4ThreeVector cm = G4ThreeVector(0, 0, 0);  // center of gravity
@@ -311,7 +344,29 @@ void printGeometryMoments()
   }
   
   G4cout << endl;
-  prettyPrint("Total ", totVol, cm/totVol, II, "");
+  if (totVol <= 0) {
+    // e.g. a world volume with no daughters
+    G4cout << "WARNING: no placed volumes with a volume - no total" << endl;
+  }
+  else {
+    G4ThreeVector cmTot = cm/totVol;
+    // standard errors of the total: cm = sum(V_k c_k)/sum(V_k)
+    Moments tot = {totVol, cmTot, II};
+    G4ThreeVector var(0, 0, 0);
+    double volVar = 0;
+    for (size_t i=0; i < moms.size(); i++) {
+      const Moments& m = moms[i];
+      double w = m.Volume / totVol;
+      for (int j = 0; j < 3; j++) {
+        double dv = (m.cm[j] - cmTot[j]) * m.volErr / totVol;
+        var[j] += w*w * m.cmErr[j]*m.cmErr[j] + dv*dv;
+      }
+      volVar += m.volErr * m.volErr;
+    }
+    tot.cmErr = G4ThreeVector(std::sqrt(var.x()), std::sqrt(var.y()), std::sqrt(var.z()));
+    tot.volErr = std::sqrt(volVar);
+    prettyPrint("Total ", totVol, cmTot, II, "", &tot);
+  }
   G4cout << "***** geometry moments ****" << endl;
 }
 

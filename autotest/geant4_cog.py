@@ -14,8 +14,11 @@ compares the "Total" lines:
   inertia  each diagonal term (about the origin), relative to the largest
                                          <= --inertia-tol  (default 2 %)
 
-Geant4's figures are Monte Carlo estimates (10^6 points per volume by default),
-so small differences are expected; the tolerances allow for that.
+Geant4's figures are Monte Carlo estimates (10^6 points inside each volume by
+default).  When the Geant4 line carries the checker's standard errors
+("MC: ... cm+-(sx,sy,sz) mm V+-e %"), a tolerance is never tighter than
+--sigmas standard errors, so a sparse solid's statistical scatter is not
+reported as a difference.
 
 Per-volume lines are paired by name where both sides print the same name;
 those pairs are reported for information but do not decide the status.
@@ -47,6 +50,10 @@ LINE = re.compile(
     r"(?:\s+Entity type:\s*(?P<etype>\S+))?",
     re.IGNORECASE)
 
+# Monte Carlo standard errors appended by load_gdml_color (GeometryMoments.cc)
+MCERR = re.compile(r"MC:.*?cm\+-\(\s*(" + NUM + r")\s*,\s*(" + NUM + r")\s*,\s*(" + NUM + r")\s*\)\s*mm"
+                   r"(?:\s*V\+-\s*(" + NUM + r")\s*%)?")
+
 LEN = {"mm": 1.0, "cm": 10.0, "m": 1000.0}
 VOL = {"mm^3": 1.0, "cm^3": 1e3, "m^3": 1e9}
 INER = {"mm^5": 1.0, "cm^5": 1e5}
@@ -74,7 +81,12 @@ def parse_line(line):
         return {"name": g["name"], "bad": True}
     # resolution of the printed centre of mass (half a unit in the last digit)
     res = max(0.5 * 10 ** -_decimals(g[c]) for c in ("x", "y", "z")) * lu
+    mc = MCERR.search(line)
+    cm_err = [float(mc.group(i)) for i in (1, 2, 3)] if mc else None
+    vol_err = float(mc.group(4)) / 100 if mc and mc.group(4) else 0.0
     return {
+        "cm_err": cm_err,          # mm, Monte Carlo standard error per axis
+        "vol_err_rel": vol_err,    # relative standard error of the volume
         "name": g["name"],
         "volume": vals[0] * VOL[g["vu"].lower()],
         "cm": [vals[1] * lu, vals[2] * lu, vals[3] * lu],
@@ -108,7 +120,7 @@ def total(entries):
     return None
 
 
-def compare(fc, g4, vol_tol, cm_tol, in_tol):
+def compare(fc, g4, vol_tol, cm_tol, in_tol, sigmas=4.0):
     """Compare two parsed entries -> (ok, details dict)."""
     d = {}
     problems = []
@@ -118,6 +130,10 @@ def compare(fc, g4, vol_tol, cm_tol, in_tol):
     d["volume_fc_mm3"] = fc["volume"]
     d["volume_g4_mm3"] = g4["volume"]
     d["volume_rel"] = dv
+    sv = g4.get("vol_err_rel") or 0.0
+    vol_tol = max(vol_tol, sigmas * sv)
+    in_tol = max(in_tol, sigmas * sv)    # the inertia scales with the volume
+    d["volume_tol"] = vol_tol
     if dv > vol_tol:
         problems.append(f"volume {fmt(fc['volume'])} vs {fmt(g4['volume'])} mm^3 ({100*dv:.2f} %)")
     # radius of gyration about the centre of mass, from the trace about the
@@ -128,6 +144,10 @@ def compare(fc, g4, vol_tol, cm_tol, in_tol):
     rg = math.sqrt(r2) if r2 > 0 else (V ** (1 / 3) if V > 0 else 1.0)
     dcm = math.dist(fc["cm"], g4["cm"])
     tol = max(cm_tol * rg, fc["cm_res"] + g4["cm_res"])
+    if g4.get("cm_err"):
+        d["cm_err_g4_mm"] = g4["cm_err"]
+        tol = max(tol, sigmas * math.sqrt(sum(e * e for e in g4["cm_err"]))
+                  + fc["cm_res"] + g4["cm_res"])
     d["cm_fc_mm"] = fc["cm"]
     d["cm_g4_mm"] = g4["cm"]
     d["cm_dist_mm"] = dcm
@@ -158,6 +178,8 @@ def main():
     ap.add_argument("--vol-tol", type=float, default=0.01)
     ap.add_argument("--cm-tol", type=float, default=0.01)
     ap.add_argument("--inertia-tol", type=float, default=0.02)
+    ap.add_argument("--sigmas", type=float, default=4.0,
+                    help="Monte Carlo standard errors a difference may be before it counts (default 4)")
     a = ap.parse_args()
 
     md = ["# FreeCAD vs Geant4 centre of mass", "",
@@ -203,7 +225,7 @@ def main():
             elif not fct:
                 row["status"] = "NO_FC"
             else:
-                ok, det = compare(fct, g4t, a.vol_tol, a.cm_tol, a.inertia_tol)
+                ok, det = compare(fct, g4t, a.vol_tol, a.cm_tol, a.inertia_tol, a.sigmas)
                 row.update(det)
                 row["status"] = "MATCH" if ok else "DIFF"
                 # informational per-volume pairs
@@ -212,7 +234,7 @@ def main():
                 for e in fc_entries:
                     if e["name"].lower() == "total" or e["name"] not in g4by:
                         continue
-                    okv, dv = compare(e, g4by[e["name"]], a.vol_tol, a.cm_tol, a.inertia_tol)
+                    okv, dv = compare(e, g4by[e["name"]], a.vol_tol, a.cm_tol, a.inertia_tol, a.sigmas)
                     pairs.append({"name": e["name"], "ok": okv, "problems": dv.get("problems", [])})
                 row["volumes"] = pairs
                 row["n_fc_volumes"] = len(fc_entries) - 1

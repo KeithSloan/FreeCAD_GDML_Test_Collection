@@ -4,10 +4,48 @@
 #include "Moments.hh"
 #include <CLHEP/Random/RandFlat.h>
 #include <G4ios.hh>
+#include <G4ReflectedSolid.hh>
+#include <G4Point3D.hh>
+#include <G4Transform3D.hh>
+#include <algorithm>
+#include <cfloat>
+#include <cmath>
 
 using namespace CLHEP;
 
 int MomentsEstimator::nsim = 1000000;
+long MomentsEstimator::maxTrials = 0;
+
+// Box to sample.  For a G4ReflectedSolid (a reflected placement, e.g. the
+// GDML mirror tests) BoundingLimits() gave a box with no point of the solid
+// in it (Geant4 11.4), so every sample missed and cm /= numIn divided by 0.
+// Inside() tests direct*p in the constituent solid, so the reflected solid
+// is inverse(direct) applied to the constituent: map the constituent's box.
+static void samplingBox(G4VSolid* solid, G4ThreeVector& pmin, G4ThreeVector& pmax)
+{
+  auto* refl = dynamic_cast<G4ReflectedSolid*>(solid);
+  if (refl != nullptr) {
+    G4ThreeVector cmin, cmax;
+    refl->GetConstituentMovedSolid()->BoundingLimits(cmin, cmax);
+    G4Transform3D toReflected = refl->GetDirectTransform3D().inverse();
+    pmin = G4ThreeVector(DBL_MAX, DBL_MAX, DBL_MAX);
+    pmax = G4ThreeVector(-DBL_MAX, -DBL_MAX, -DBL_MAX);
+    for (int i = 0; i < 8; i++) {
+      G4Point3D corner((i & 1) ? cmax.x() : cmin.x(),
+                       (i & 2) ? cmax.y() : cmin.y(),
+                       (i & 4) ? cmax.z() : cmin.z());
+      G4Point3D q = toReflected * corner;
+      pmin.set(std::min(pmin.x(), q.x()), std::min(pmin.y(), q.y()), std::min(pmin.z(), q.z()));
+      pmax.set(std::max(pmax.x(), q.x()), std::max(pmax.y(), q.y()), std::max(pmax.z(), q.z()));
+    }
+    return;
+  }
+  solid->BoundingLimits(pmin, pmax);
+  // never sample an inverted box
+  if (pmin.x() > pmax.x()) { double t = pmin.x(); pmin.setX(pmax.x()); pmax.setX(t); }
+  if (pmin.y() > pmax.y()) { double t = pmin.y(); pmin.setY(pmax.y()); pmax.setY(t); }
+  if (pmin.z() > pmax.z()) { double t = pmin.z(); pmin.setZ(pmax.z()); pmax.setZ(t); }
+}
 
 MomentsEstimator MomentsEstimator::getEstimator(G4VSolid *solid) {
   if (solid->GetEntityType() == "G4MultiUnion") {
@@ -39,62 +77,86 @@ Moments MomentsEstimator::estimate()
 
   G4ThreeVector pmin;
   G4ThreeVector pmax;
-  f_solid->BoundingLimits(pmin, pmax);
-  
-  G4ThreeVector cm = G4ThreeVector(0, 0, 0);
-  double Ixx = 0;
-  double Ixy = 0;
-  double Ixz = 0;
-  double Iyy = 0;
-  double Iyz = 0;
-  double Izz = 0;
-  
-  int numIn = 0;
-  for (int i=0; i < nsim; i++) {
+  samplingBox(f_solid, pmin, pmax);
+
+  // Throw points until nsim of them are inside the solid, or maxTrials have
+  // been thrown.  A fixed number of throws left solids that fill little of
+  // their box (a long thin polycone, an array) with a few 10^4 points inside
+  // and centres of mass off by several standard errors.
+  long wanted = nsim;
+  long cap = maxTrials > 0 ? maxTrials : 20L * nsim;
+  if (cap < wanted) cap = wanted;
+
+  // sums of x, y, z and of their squares and products, over points inside
+  double sx = 0, sy = 0, sz = 0;
+  double sxx = 0, syy = 0, szz = 0, sxy = 0, sxz = 0, syz = 0;
+
+  long numIn = 0;
+  long trials = 0;
+  while (numIn < wanted && trials < cap) {
+	trials++;
 	double x = RandFlat::shoot(pmin.x(), pmax.x());
 	double y = RandFlat::shoot(pmin.y(), pmax.y());
 	double z = RandFlat::shoot(pmin.z(), pmax.z());
-	auto r = G4ThreeVector(x, y, z);
-	EInside inside = f_solid->Inside(r);
+	EInside inside = f_solid->Inside(G4ThreeVector(x, y, z));
 	if (inside != kOutside) {
 	  numIn++;
-	  cm += r;
-
-	  Ixx += z*z + y*y;
-	  Ixy += -x*y;
-	  Ixz += -x*z;
-	  Iyy += x*x + z*z;
-	  Iyz += -y*z;
-	  Izz += x*x + y*y;
+	  sx += x; sy += y; sz += z;
+	  sxx += x*x; syy += y*y; szz += z*z;
+	  sxy += x*y; sxz += x*z; syz += y*z;
 	}
   }
+  moments.hits = numIn;
+  moments.trials = trials;
 
-  // calculate moments about center of mass, using parallel axis
-  // theorem.
-  cm /= numIn;
-  Ixx -= numIn*(cm.y()*cm.y() + cm.z()*cm.z());
-  Iyy -= numIn*(cm.x()*cm.x() + cm.z()*cm.z());
-  Izz -= numIn*(cm.x()*cm.x() + cm.y()*cm.y());
-  Ixy += numIn*cm.x()*cm.y();
-  Ixz += numIn*cm.x()*cm.z();
-  Iyz += numIn*cm.y()*cm.z();
+  if (numIn == 0) {
+    // no sample inside: report it instead of dividing by zero
+    G4cout << "WARNING: no Monte Carlo point inside solid " << f_solid->GetName()
+           << " (" << f_solid->GetEntityType() << ") - volume counted as 0" << G4endl;
+    moments.cm = 0.5 * (pmin + pmax);
+    return moments;
+  }
 
+  double n = (double) numIn;
+  G4ThreeVector cm(sx/n, sy/n, sz/n);
+  // second moments about the centre of mass, per point
+  double cxx = sxx/n - cm.x()*cm.x();
+  double cyy = syy/n - cm.y()*cm.y();
+  double czz = szz/n - cm.z()*cm.z();
+  double cxy = sxy/n - cm.x()*cm.y();
+  double cxz = sxz/n - cm.x()*cm.z();
+  double cyz = syz/n - cm.y()*cm.z();
 
   moments.cm = cm;
-  moments.M = InertiaMatrix(Ixx, Ixy, Ixz,
-							Ixy, Iyy, Iyz,
-							Ixz, Iyz, Izz);
+  moments.cmErr = G4ThreeVector(std::sqrt(std::max(cxx, 0.)/n),
+                                std::sqrt(std::max(cyy, 0.)/n),
+                                std::sqrt(std::max(czz, 0.)/n));
 
-  moments.M /= numIn;
-  
-  double MCVolume = (pmax.x() - pmin.x()) * (pmax.y() - pmin.y()) * (pmax.z() - pmin.z());
-  MCVolume *= (double) numIn/nsim;
-  moments.M *= MCVolume;
+  double boxVolume = (pmax.x() - pmin.x()) * (pmax.y() - pmin.y()) * (pmax.z() - pmin.z());
+  double frac = n / (double) trials;
+  double MCVolume = boxVolume * frac;
+  double MCVolErr = boxVolume * std::sqrt(frac * (1 - frac) / (double) trials);
   if (isBooleanSolid()) {
 	moments.Volume = MCVolume;
+	moments.volErr = MCVolErr;
   }
   else {
+	// Geant4 knows the volume exactly: scale the inertia by it rather than
+	// by the Monte Carlo estimate, which only adds noise
 	moments.Volume = f_solid->GetCubicVolume();
+	moments.volErr = 0;
+  }
+
+  // inertia about the centre of mass
+  moments.M = InertiaMatrix(cyy + czz, -cxy, -cxz,
+							-cxy, cxx + czz, -cyz,
+							-cxz, -cyz, cxx + cyy);
+  moments.M *= moments.Volume;
+
+  if (numIn < wanted) {
+    G4cout << "NOTE: " << f_solid->GetName() << " fills " << 100*frac
+           << " % of its box: " << numIn << " Monte Carlo points inside after "
+           << trials << " throws" << G4endl;
   }
 
   return moments;

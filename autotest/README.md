@@ -126,8 +126,17 @@ exported GDML with `load_gdml_color -printCM -m=batch.mac`, records
 flags any that Geant4 rejects. Source the Geant4 environment first so
 `load_gdml_color` is on `PATH`.
 
-Comparing Geant4's centre of mass with FreeCAD's needs
-`filter_load_gdml_CM.awk`, which `geant4COG.sh` uses but is not in the repo.
+`autotest/geant4_cog.py <run_dir>` compares Geant4's volume, centre of mass
+and inertia with FreeCAD's (`cogs/`, from `calcCenterOfMass.py`) and writes
+`geant4_cog.md`.  Geant4's figures are Monte Carlo: `load_gdml_color` throws
+points until 10^6 are inside each volume (at most 2x10^7 thrown) and prints
+the standard errors on each line (`MC: hits ... cm+-(...) mm V+-... %`).  A
+difference counts only when it is beyond the tolerance and beyond
+`--sigmas` (default 4) standard errors.  Both sides add a daughter's volume
+to its mother's (nothing is subtracted), so they stay comparable.
+
+After pulling changes to `MH_G4_Example/MH_G01`, rebuild the checker:
+`cd MH_G4_Example/MH_G01/build && make`.
 
 ## Scheduling overnight
 
