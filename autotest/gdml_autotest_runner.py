@@ -390,7 +390,11 @@ def testFCFile(fcPath, cogMod):
         processEvents()
         ctx["doc"] = doc
         before = invalidObjects(doc)
-        nRecomputed = doc.recompute()
+        # force: rebuild every object with this FreeCAD.  A plain recompute()
+        # only touches objects marked as changed - none in a freshly opened
+        # file - so the shapes tested were the ones saved by whichever
+        # FreeCAD last saved the file (gdml-2.2.18b: 'recomputed': 0).
+        nRecomputed = doc.recompute(None, True, True)
         processEvents()
         after = invalidObjects(doc)
         part = rootPart(doc)
