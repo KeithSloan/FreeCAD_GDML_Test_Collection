@@ -7,6 +7,8 @@ What to run for a new workbench release, an exporter change, a new FreeCAD or
 a new Geant4: [CHECKLISTS.md](CHECKLISTS.md).
 
 Per FreeCAD file: **open → recompute → export GDML → centre-of-mass / inertia**
+(the shapes as saved in the file; the files are re-saved with each new FreeCAD
+on its own `test_FC_<ver>` branch - `AT_STAGES=open,resave`)
 Per GDML file: **import → recompute → re-export (round trip)**
 
 The report compares every version against the others **and** against the
@@ -87,8 +89,9 @@ was on is recorded as `CRASH`/`TIMEOUT` and FreeCAD is relaunched for the rest.
 | `AT_STAGE_TIMEOUT` | 900 | seconds before a stuck stage is killed |
 | `AT_STARTUP_TIMEOUT` | 300 | seconds for FreeCAD to start the runner |
 | `AT_MAX_RESTARTS` | 25 | relaunches per version after crashes |
-| `AT_STAGES` | `open,export,cog,import` | stages to run; add `export2` to export each file a 2nd time in the same session and require the same bytes |
+| `AT_STAGES` | `open,export,cog,import` | stages to run; add `export2` to export each file a 2nd time in the same session and require the same bytes; `open,resave` rebuilds every object and saves each FC file in place (see CHECKLISTS.md, new FreeCAD version) |
 | `AT_ONLY` | | glob(s) restricting file names, comma-separated |
+| `AT_REBUILD` | 0 | `1` = rebuild every object on open; by default files are tested with the shapes saved in them |
 | `AT_GEANT4` | 0 | `1` = also load every export with `load_gdml_color` |
 | `AT_VERSIONS_CONF` | `autotest/versions.conf` | alternative version list |
 | `AT_HEADLESS_X` | 0 | Linux only: run under `xvfb-run` |

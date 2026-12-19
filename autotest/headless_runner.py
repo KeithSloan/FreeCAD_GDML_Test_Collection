@@ -89,9 +89,12 @@ def testFCFile(FreeCAD, exportGDML, fcPath):
     doc = None
     try:
         doc = FreeCAD.openDocument(fcPath)
-        for o in doc.Objects:     # rebuild everything, as gdml_autotest_runner.py
-            o.touch()
-        doc.recompute(None, True, True)
+        if os.environ.get("AT_REBUILD", "0") == "1":   # as gdml_autotest_runner.py
+            for o in doc.Objects:
+                o.touch()
+            doc.recompute(None, True, True)
+        else:
+            doc.recompute()
         part = rootPart(doc)
         if part is None:
             raise RuntimeError("no root App::Part found")

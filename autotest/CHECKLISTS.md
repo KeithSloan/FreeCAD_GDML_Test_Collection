@@ -40,6 +40,10 @@ C and the Geant4 stage can run with FreeCAD open.
 - [ ] The **Exporter checklist (2)** on every FreeCAD in `versions.conf`.
 - [ ] Import: run A's round trips (`test_gdml_files/`) all `OK`; no new
       `FAIL_IMPORT` / `FAIL_ROUNDTRIP`.
+- [ ] If the release changes how GDML objects build their shapes
+      (`createGeometry` in GDMLObjects.py), run A with `AT_REBUILD=1` too - the
+      test files hold shapes built by the old code - or re-save them on the
+      `test_GDML_<version>` branch (`AT_STAGES=open,resave`).
 - [ ] Unit test of repeat exports:
       `FREECAD_EXECUTABLE=/Applications/FreeCAD_26.3.app/Contents/Resources/bin/freecadcmd python3 -m unittest freecad/gdml/tests/export_rerun/test_export_rerun.py`
       (from `~/Workbenches/GDML`).
@@ -111,7 +115,19 @@ Do all three runs on each FreeCAD in `versions.conf`.
       same Python version (FreeCAD Python console: `import gmsh; print(gmsh.__version__)`).
 - [ ] Copy the updated `calcCenterOfMass.py` into this version's macro folder
       (`~/Library/Application Support/FreeCAD/v<ver>/Macro` unless set otherwise).
-- [ ] Test repo branch created: `test_FC_<ver>`.
+- [ ] Test repo branch created: `test_FC_<ver>`, and checked out.
+
+**Re-save the test files with this FreeCAD** (on `test_FC_<ver>`, so git keeps
+the old files and every change can be audited or undone)
+- [ ] Rebuild and save every FC test file:
+      `AT_RUN_ID=resave-<ver> AT_STAGES=open,resave autotest/run_versions.sh fc-<ver>`
+- [ ] `report.md`: no `FAIL_OPEN` / `FAIL_RESAVE` (a file is not saved when the
+      rebuild leaves invalid objects - fix or explain it first).
+- [ ] `git status`: the re-saved files; commit them:
+      `git commit -am "Test files re-saved with FreeCAD <ver>"`
+- [ ] Normal runs now test these files as saved; `AT_REBUILD=1` rebuilds them
+      on open instead (needed after a workbench change to how GDML objects
+      build their shapes).
 
 **Tests**
 - [ ] Runs A, B and C (Exporter checklist) on the new version.
