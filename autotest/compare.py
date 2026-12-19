@@ -200,8 +200,20 @@ def baselineFor(fcName):
     if os.path.isfile(cog) and os.path.getsize(cog) > 0:
         with open(cog, encoding="utf-8", errors="replace") as f:
             cogRows = parseCOG(f.read())
-    gd = sorted(glob.glob(os.path.join(TC, "FC_exported_gdml", glob.escape(stem) + "-*.gdml")))
+    # <stem>-<world volume>.gdml.  "<stem>-*" alone also matches other files'
+    # exports (arrayTest-1-* matches arrayTest-1-a-worldVOL.gdml, polarArray-*
+    # matches polarArray-7-...), so the part after the stem must have no "-".
+    # baselineGdml() prefers the exact name of this run's export.
+    gd = sorted(p for p in glob.glob(os.path.join(TC, "FC_exported_gdml", glob.escape(stem) + "-*.gdml"))
+                if "-" not in os.path.basename(p)[len(stem) + 1:-len(".gdml")])
     return cogRows, (gd[0] if gd else None)
+
+
+def baselineGdml(exportPath, fallback):
+    """The committed baseline with the same file name as this export, else
+    fallback (baselineFor's guess for files with no export)."""
+    same = os.path.join(TC, "FC_exported_gdml", os.path.basename(exportPath))
+    return same if os.path.isfile(same) else fallback
 
 
 def firstErrorLine(rec):
@@ -270,8 +282,10 @@ def main(runDir):
             if gpath and r.get("export", r.get("roundtrip", {})).get("ok"):
                 gfull[lab] = os.path.join(v["dir"], gpath)
                 sums[lab] = gdmlSummary(gfull[lab])
-                if baseSum is not None:
-                    e["gdml_vs_baseline"] = diffSummary(baseSum, sums[lab])
+                vBase = baselineGdml(gpath, baseGdml) if kind == "fc" else None
+                vSum = baseSum if vBase == baseGdml else gdmlSummary(vBase)
+                if vSum is not None:
+                    e["gdml_vs_baseline"] = diffSummary(vSum, sums[lab])
                 g4 = v["g4"].get(os.path.basename(gpath))
                 if g4:
                     e["geant4"] = g4.get("status")
