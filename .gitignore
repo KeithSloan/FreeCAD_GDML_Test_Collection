@@ -15,3 +15,10 @@ MH_G4_Example/MH_G01/build-conda/
 *.FCStd[0-9][0-9]
 # macOS folder metadata
 .DS_Store
+
+# outputs of the old geant4COG.sh route (autotest/run_geant4.sh replaces it)
+FC_exported_gdml/*.gdml.out
+FC_exported_gdml/*.gdml.out.txt
+FC_exported_gdml/batch.mac
+# progress marker written by the old directory macros
+currentFile
