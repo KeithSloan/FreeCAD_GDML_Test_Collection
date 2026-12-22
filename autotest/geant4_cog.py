@@ -24,7 +24,8 @@ Per-volume lines are paired by name where both sides print the same name;
 those pairs are reported for information but do not decide the status.
 
 Writes <version>/geant4_cog.jsonl and <run_dir>/geant4_cog.md.
-Status per file: MATCH, DIFF, NO_GEANT4 (no parsable Geant4 moments - see
+Status per file: MATCH, DIFF, EMPTY (an empty world: Geant4 loads it, and both
+sides find no volume), NO_GEANT4 (no parsable Geant4 moments - see
 geant4.jsonl for why), NO_FC (no FreeCAD total).
 """
 import argparse
@@ -212,15 +213,21 @@ def main():
                 continue
             gname = os.path.basename(exp)
             row = {"file": r["file"], "gdml": gname, "geant4_load": g4status.get(gname)}
-            fc_entries = []
+            fc_entries, fc_text, g4_text = [], "", ""
             if cog and os.path.isfile(os.path.join(vdir, cog)):
-                fc_entries = parse_text(open(os.path.join(vdir, cog), encoding="utf-8", errors="replace").read(), False)
+                fc_text = open(os.path.join(vdir, cog), encoding="utf-8", errors="replace").read()
+                fc_entries = parse_text(fc_text, False)
             outp = os.path.join(g4dir, gname + ".out")
             g4_entries = []
             if os.path.isfile(outp):
-                g4_entries = parse_text(open(outp, encoding="utf-8", errors="replace").read(), True)
+                g4_text = open(outp, encoding="utf-8", errors="replace").read()
+                g4_entries = parse_text(g4_text, True)
             fct, g4t = total(fc_entries), total(g4_entries)
-            if not g4t:
+            if (not fct and not g4t and row["geant4_load"] == "OK"
+                    and fc_text.startswith("Empty world")
+                    and "no placed volumes with a volume" in g4_text):
+                row["status"] = "EMPTY"
+            elif not g4t:
                 row["status"] = "NO_GEANT4"
             elif not fct:
                 row["status"] = "NO_FC"
@@ -249,7 +256,7 @@ def main():
         md += [f"## {ver}", "", ", ".join(f"{k} {v}" for k, v in sorted(counts.items())), "",
                "| file | status | volume | cm off / tol (mm) | inertia | G4 load |",
                "|---|---|---|---|---|---|"]
-        for row in sorted(rows, key=lambda r: (r["status"] == "MATCH", r["file"])):
+        for row in sorted(rows, key=lambda r: (r["status"] in ("MATCH", "EMPTY"), r["file"])):
             if "volume_rel" in row:
                 vol = f"{100*row['volume_rel']:.2f} %"
                 cm = f"{row['cm_dist_mm']:.3g} / {row['cm_tol_mm']:.2g}"

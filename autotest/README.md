@@ -127,6 +127,12 @@ or errors in `<export>.gdml.log` (written beside each exported file by
 workbenches with `GDMLLog`; the same lines appear in the Report View).
 The report lists the first message per file.
 
+`EmptyWorld.FCStd` is a world with nothing in it. It has no volume to
+measure, so its COG output says so instead of failing, and `geant4_cog.md`
+gives it the status `EMPTY` when Geant4 loads its export (workbenches before
+2.2.19 wrote one that Geant4 aborts on). The export and the baseline check are
+as for any other file.
+
 COG tolerances (in `compare.py`): volume 0.1 %, centre of mass 0.1 % or
 0.02 mm, inertia 1 % (printed to 4 significant figures, may be Monte Carlo).
 GDML exports are compared structurally — solid types and counts, facets,

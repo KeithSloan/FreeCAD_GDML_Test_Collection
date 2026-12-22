@@ -32,7 +32,7 @@ CMD="$(at_cmd_bin "${line#*|}")"
 
 out="$RUN_DIR/$LABEL"
 mkdir -p "$out"
-if [ "$(uname)" = Darwin ]; then mtime() { stat -f %m "$1"; }; else mtime() { stat -c %Y "$1"; }; fi
+if [ "$(uname)" = Darwin ]; then mtime() { stat -f %m "$1" 2>/dev/null || date +%s; }; else mtime() { stat -c %Y "$1" 2>/dev/null || date +%s; }; fi
 say() { echo "[$(date +%H:%M:%S)] $*" | tee -a "$RUN_DIR/run.log"; }
 
 restarts=0

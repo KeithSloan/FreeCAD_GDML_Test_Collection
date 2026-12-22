@@ -52,10 +52,12 @@ if [ -n "$RUNNING_FC" ] && [ "${AT_ALLOW_RUNNING_FREECAD:-0}" != 1 ]; then
 fi
 mkdir -p "$RUN_DIR"
 
+# seconds since 1970 of the last change; now, if the file has just gone
+# (the runner deletes current.json between files)
 if [ "$(uname)" = Darwin ]; then
-    mtime() { stat -f %m "$1"; }
+    mtime() { stat -f %m "$1" 2>/dev/null || date +%s; }
 else
-    mtime() { stat -c %Y "$1"; }
+    mtime() { stat -c %Y "$1" 2>/dev/null || date +%s; }
 fi
 say() { echo "[$(date +%H:%M:%S)] $*" | tee -a "$RUN_DIR/run.log"; }
 

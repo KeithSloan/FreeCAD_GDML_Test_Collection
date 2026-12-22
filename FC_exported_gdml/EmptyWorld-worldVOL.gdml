@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<gdml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://service-spi.web.cern.ch/service-spi/app/releases/GDML/schema/gdml.xsd">
+  <define>
+    <constant name="HALFPI" value="pi/2"/>
+    <constant name="PI" value="1*pi"/>
+    <constant name="TWOPI" value="2*pi"/>
+  </define>
+  <materials/>
+  <solids>
+    <box name="WorldBox" x="300.0" y="400.0" z="500.0" lunit="mm"/>
+  </solids>
+  <structure>
+    <volume name="worldVOL">
+      <materialref ref="G4_WATER"/>
+      <solidref ref="WorldBox"/>
+    </volume>
+  </structure>
+  <setup name="Default" version="1.0">
+    <world ref="worldVOL"/>
+  </setup>
+</gdml>

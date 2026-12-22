@@ -189,6 +189,18 @@ def loadCOGModule():
     return mod
 
 
+# COG output for a world with nothing in it (geant4_cog.py looks for it)
+EMPTY_WORLD = "Empty world: no volume to measure\n"
+
+
+def isEmptyWorld(part):
+    """Only the world's own GDML solid in it.  Anything else, exported or
+    not, must go to the COG script, which fails if it finds no volume."""
+    inside = [o for o in part.OutList if o.TypeId != "App::Origin"]
+    return len(inside) == 1 and \
+        str(getattr(getattr(inside[0], "Proxy", None), "Type", "")).startswith("GDML")
+
+
 def invalidObjects(doc):
     bad = []
     for o in doc.Objects:
@@ -471,7 +483,11 @@ def testFCFile(fcPath, cogMod):
         part = ctx["part"]
         path = os.path.join(OUT, "cogs", f"{stem}.txt")
         select(part)
-        cogMod.calcCenterOfMass(path)   # file is closed when the function returns
+        if isEmptyWorld(part):
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(EMPTY_WORLD)
+        else:
+            cogMod.calcCenterOfMass(path)   # file is closed when the function returns
         ok = nonEmpty(path)
         text = open(path, encoding="utf-8").read() if ok else ""
         return {"path": os.path.relpath(path, OUT), "text": text,
