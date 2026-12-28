@@ -6,7 +6,7 @@
   </define>
   <materials/>
   <solids>
-    <box name="WorldBox" x="100.0" y="100.0" z="100.0" lunit="mm"/>
+    <box name="WorldBox" x="330.0" y="330.0" z="100.0" lunit="mm"/>
     <box name="Box" x="10.0" y="10.0" z="10.0" lunit="mm"/>
     <torus name="GDMLTorus" rmin="0.0" rmax="2.0" rtor="8.0" startphi="0.0" deltaphi="360.0" aunit="deg" lunit="mm"/>
     <multiUnion name="MultiFuseFusion">

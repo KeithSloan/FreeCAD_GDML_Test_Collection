@@ -6,7 +6,7 @@
   </define>
   <materials/>
   <solids>
-    <box name="WorldBox" x="26.0" y="26.0" z="31.199999999999996" lunit="mm"/>
+    <box name="WorldBox" x="26.0" y="26.0" z="48.0" lunit="mm"/>
     <cone name="Cone" rmax1="0.0" rmax2="1.0" deltaphi="360.0" aunit="deg" z="2.0" lunit="mm"/>
     <multiUnion name="MultiUnion-PathArray">
       <multiUnionNode name="MultiUnion-PathArray_0">

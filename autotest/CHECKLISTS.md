@@ -97,7 +97,7 @@ Do all three runs on each FreeCAD in `versions.conf`.
 | extrudedParabola-2 | B, C vs A | float noise (~1e-14 mm) |
 | Sweep | Geant4 COG | tessellated at 0.5 mm deflection: about 1 % less volume |
 | COG_Expanded_simple_array | A (`OK_WITH_WARNINGS`) | border surface ScintWrap01 left out: its volumes have `exportFlag` False |
-| PathArray, array-of-array-of-solid, assembly.gdml | A (`OK_WITH_WARNINGS`) | the model extends outside its world volume; Geant4 reports an overlap |
+| PathArray, array-of-array-of-solid, assembly.gdml | A (`OK_WITH_WARNINGS`) | until 28 December 2026 only: the model extended outside its world volume. The world boxes have been enlarged |
 | PathArray2 | A (`OK_WITH_WARNINGS`) | the Draft circle is not a solid, so it is not exported |
 | revolveTester-7 | C vs A | before the 26.3 re-save only: colour - the GUI recolours a boolean on recompute (file saved by FreeCAD 0.21) |
 | arrayTest-6_scaled, arrayTest-7_scaled | Geant4 COG | before GDML 2.2.18 only: FreeCAD scaled the clone of a torus uniformly ([FreeCAD #35168](https://github.com/FreeCAD/FreeCAD/issues/35168)); GDMLTorus now avoids it |
