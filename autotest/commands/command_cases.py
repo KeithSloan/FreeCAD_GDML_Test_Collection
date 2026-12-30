@@ -2,6 +2,7 @@
 of the menu.  See README.md for how to add one."""
 import ast
 import math
+import re
 import os
 
 import FreeCAD
@@ -610,6 +611,23 @@ def _(t):
     exportTess(t, doc, p, 0.01)
 
 
+@case("TessellateCommand", "moved and turned, inside a moved volume")
+def _(t):
+    doc, world = t.newDoc()
+    p = t.part(world, "Bracket", bracket(), PLACED)
+    p.InList[0].Placement = PLACED
+    doc.recompute()
+    t.where[p.Name] = t.globalShape(p).BoundBox
+    before = t.names(doc)
+    t.run("TessellateCommand", [p])
+    o = checkTess(t, doc, p, t.new(doc, before), 0.01)
+    exportTess(t, doc, p, 0.01)
+    back = list(t.reimport().values())
+    t.need(len(back) == 1, "one solid is read back")
+    t.nearBox(t.meshOf(back[0][0]).BoundBox, t.where[p.Name],
+              "place after export and import", 0.1)
+
+
 @case("TessellateCommand", "a GDML solid keeps its material")
 def _(t):
     doc, world = t.newDoc()
@@ -677,6 +695,7 @@ def gmshCases(command, panel, values, quads, rel=0.02):
                 "there is still one tessellated solid")
         n = len(o[0].Proxy.facets)
         t.check(n > first, f"{n} facets, was {first}")
+        t.check(o[0].numFacets == n, f"numFacets is {o[0].numFacets}, not {n}")
         return doc, b, o[0]
 
     @case(command, "a GDML solid, meshed again with other values")
@@ -696,6 +715,36 @@ def gmshCases(command, panel, values, quads, rel=0.02):
     def _(t):
         doc, b, o = again(t, True)
         exportTess(t, doc, b, rel)
+
+    @case(command, "opened again, the panel has the last values")
+    def _(t):
+        """...and its button works without touching them."""
+        doc, world = t.newDoc()
+        b = gd().makeTube(0, 10, 20, material="G4_Cu")
+        before = t.names(doc)
+        mine = dict(values)
+        if "maxLen" in mine:
+            mine.update(meshType="Quadrangular", maxLen=4, curveLen=6,
+                        pointLen=7)
+        else:
+            mine.update(surfaceDeviation=0.2, angularDeviation=20)
+        o = t.ofType(gmsh(t, command, b, panel, before, **mine), *GMSH)
+        t.need(len(o) == 1, "one tessellated solid is made")
+        first = len(o[0].Proxy.facets)
+        t.run(command, [b])
+        w = t.panel(panel)
+        for k, v in mine.items():
+            if k == "meshType":
+                t.check(w.meshType.currentText() == v,
+                        f"meshType is {w.meshType.currentText()}, was {v}")
+            else:
+                text = getattr(w, k).value.text()
+                t.check(re.fullmatch(r"[\d.]+", text) and float(text) == v,
+                        f"{k} is '{text}', was {v}")
+        t.press(w.buttonMesh)
+        t.closePanel()
+        n = len(o[0].Proxy.facets)
+        t.check(n == first, f"the same mesh: {n} facets, was {first}")
 
     @case(command, "gmsh is not installed")
     def _(t):
@@ -738,6 +787,85 @@ gmshCases("TessGmshMinCommand", "AddMinTessellateWidget",
           {"surfaceDeviation": 0.1, "angularDeviation": 15}, True)
 gmshCases("TessGmshMinQuadCommand", "AddMinTessellateWidget",
           {"surfaceDeviation": 0.1, "angularDeviation": 15}, True)
+
+
+@case("GmshGroupCommand", "a tessellated solid whose original is gone")
+def _(t):
+    """Says that it cannot be meshed again, and opens no panel."""
+    doc, world = t.newDoc()
+    b = gd().makeTube(0, 10, 20, material="G4_Cu")
+    o = t.ofType(gmsh(t, "TessGmshMinCommand", b, "AddMinTessellateWidget",
+                      t.names(doc)), *GMSH)[0]
+    doc.removeObject(b.Name)
+    for command in ("TessellateGmshCommand", "TessGmshMinCommand",
+                    "TessGmshMinQuadCommand"):
+        said = []
+        t.run(command, [o], [lambda w: said.append(w.text())], quiet=False)
+        t.check("cannot be meshed again" in " ".join(said),
+                f"{command} says: {said}")
+        t.check(not FreeCADGui.Control.activeDialog(), "no panel is open")
+
+
+@case("GmshGroupCommand", "the tessellated solid is deleted")
+def _(t):
+    """The export warns that the original is left out; it can be meshed
+    again."""
+    doc, world = t.newDoc()
+    b = gd().makeTube(0, 10, 20, material="G4_Cu")
+    for command, panel in (
+            ("TessellateGmshCommand", "AddTessellateWidget"),
+            ("TessGmshMinCommand", "AddMinTessellateWidget")):
+        before = t.names(doc)
+        made = t.ofType(gmsh(t, command, b, panel, before), *GMSH)
+        t.need(len(made) == 1, f"{command}: one tessellated solid is made")
+        exportTess(t, doc, b, 0.05)
+        FreeCAD.setActiveDocument(doc.Name)
+        doc.removeObject(made[0].Name)
+        t.export(doc, warnings=True)
+        with open(t.gdml + ".log", encoding="utf-8") as f:
+            t.check("tessellation that replaced it is gone" in f.read(),
+                    "the export warns about it")
+
+
+@case("GmshGroupCommand", "a volume with others inside it")
+def _(t):
+    """The tessellation takes the place of the solid that holds them."""
+    doc, world = t.newDoc()
+    outer = gd().makeTube(0, 50, 80, material="G4_Al")
+    vol = outer.InList[0]
+    gd().makeBox(10, 10, 10, material="G4_Cu", parent=vol)
+    gmsh(t, "TessGmshMinCommand", outer, "AddMinTessellateWidget",
+         t.names(doc))
+    root = t.export(doc)
+    s = root.find("structure")
+    t.check(s.find("assembly") is None, "no assembly is made of it")
+    mother = [v for v in s.findall("volume") if v.get("name") == vol.Label]
+    t.need(len(mother) == 1, f"volume {vol.Label} is exported")
+    t.check(len(mother[0].findall("physvol")) == 1, "the box is inside it")
+    tags = sorted(x.tag for x in root.find("solids"))
+    t.check(tags == ["box", "box", "tessellated"], f"solids: {tags}")
+
+
+@case("GmshGroupCommand", "one Gmsh command after another")
+def _(t):
+    """Any of them can mesh again what another one made."""
+    doc, world = t.newDoc()
+    b = gd().makeTube(0, 10, 20, material="G4_Cu")
+    before = t.names(doc)
+    full = ("TessellateGmshCommand", "AddTessellateWidget",
+            {"maxLen": 5, "curveLen": 5, "pointLen": 5})
+    small = ("TessGmshMinCommand", "AddMinTessellateWidget",
+             {"surfaceDeviation": 0.1, "angularDeviation": 15})
+    quad = ("TessGmshMinQuadCommand",) + small[1:]
+    source = b
+    for command, panel, values in (full, quad, small, full):
+        made = t.ofType(gmsh(t, command, source, panel, before, **values),
+                        *GMSH)
+        t.need(len(made) == 1, f"{command}: one tessellated solid")
+        source = made[0]
+        t.check(source.keepQuads == (command == quad[0]),
+                f"{command}: keepQuads is {source.keepQuads}")
+    exportTess(t, doc, b, 0.02)
 
 
 @case("TessellateGmshCommand", "Quadrangular")
