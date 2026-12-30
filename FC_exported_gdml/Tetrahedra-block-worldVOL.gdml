@@ -1,0 +1,264 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<gdml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://service-spi.web.cern.ch/service-spi/app/releases/GDML/schema/gdml.xsd">
+  <define>
+    <constant name="HALFPI" value="pi/2"/>
+    <constant name="PI" value="1*pi"/>
+    <constant name="TWOPI" value="2*pi"/>
+    <position name="Shape_0v1" unit="mm" x="44.41511110779745" y="-9.415111107797445" z="12.727402611639778"/>
+    <position name="Shape_0v2" unit="mm" x="63.37541699231534" y="-3.3754169923153263" z="18.115249654469338"/>
+    <position name="Shape_0v3" unit="mm" x="36.88475034553066" y="-6.884750345530655" z="31.750833984630656"/>
+    <position name="Shape_0v4" unit="mm" x="48.96030588451789" y="-13.960305884517885" z="20.38784704282956"/>
+    <position name="Shape_1v1" unit="mm" x="61.03586142350511" y="-21.03586142350511" z="9.024860101028462"/>
+    <position name="Shape_1v2" unit="mm" x="44.41511110779745" y="-9.415111107797445" z="12.727402611639778"/>
+    <position name="Shape_1v3" unit="mm" x="34.545194776720436" y="-24.54519477672044" z="22.66044443118978"/>
+    <position name="Shape_1v4" unit="mm" x="48.96030588451789" y="-13.960305884517885" z="20.38784704282956"/>
+    <position name="Shape_2v1" unit="mm" x="34.545194776720436" y="-24.54519477672044" z="22.66044443118978"/>
+    <position name="Shape_2v2" unit="mm" x="56.490666646784675" y="-16.49066664678467" z="1.3644156698386798"/>
+    <position name="Shape_2v3" unit="mm" x="44.41511110779745" y="-9.415111107797445" z="12.727402611639778"/>
+    <position name="Shape_2v4" unit="mm" x="61.03586142350511" y="-21.03586142350511" z="9.024860101028462"/>
+    <position name="Shape_3v1" unit="mm" x="32.339555568810226" y="-2.3395555688102156" z="24.09038955344088"/>
+    <position name="Shape_3v2" unit="mm" x="36.88475034553066" y="-6.884750345530655" z="31.750833984630656"/>
+    <position name="Shape_3v3" unit="mm" x="44.41511110779745" y="-9.415111107797445" z="12.727402611639778"/>
+    <position name="Shape_3v4" unit="mm" x="58.8302222155949" y="1.1697777844051132" z="10.454805223279557"/>
+    <position name="Shape_4v1" unit="mm" x="56.490666646784675" y="-16.49066664678467" z="1.3644156698386798"/>
+    <position name="Shape_4v2" unit="mm" x="34.545194776720436" y="-24.54519477672044" z="22.66044443118978"/>
+    <position name="Shape_4v3" unit="mm" x="44.41511110779745" y="-9.415111107797445" z="12.727402611639778"/>
+    <position name="Shape_4v4" unit="mm" x="30.0" y="-20.0" z="15.0"/>
+    <position name="Shape_5v1" unit="mm" x="63.37541699231534" y="-3.3754169923153263" z="18.115249654469338"/>
+    <position name="Shape_5v2" unit="mm" x="44.41511110779745" y="-9.415111107797445" z="12.727402611639778"/>
+    <position name="Shape_5v3" unit="mm" x="36.88475034553066" y="-6.884750345530655" z="31.750833984630656"/>
+    <position name="Shape_5v4" unit="mm" x="58.8302222155949" y="1.1697777844051132" z="10.454805223279557"/>
+    <position name="Shape_6v1" unit="mm" x="32.339555568810226" y="-2.3395555688102156" z="24.09038955344088"/>
+    <position name="Shape_6v2" unit="mm" x="30.0" y="-20.0" z="15.0"/>
+    <position name="Shape_6v3" unit="mm" x="44.41511110779745" y="-9.415111107797445" z="12.727402611639778"/>
+    <position name="Shape_6v4" unit="mm" x="33.44237517276533" y="-13.44237517276533" z="23.375416992315326"/>
+    <position name="Shape_7v1" unit="mm" x="59.933041819550006" y="-9.93304181955" z="9.739832662154006"/>
+    <position name="Shape_7v2" unit="mm" x="63.37541699231534" y="-3.3754169923153263" z="18.115249654469338"/>
+    <position name="Shape_7v3" unit="mm" x="48.96030588451789" y="-13.960305884517885" z="20.38784704282956"/>
+    <position name="Shape_7v4" unit="mm" x="61.03586142350511" y="-21.03586142350511" z="9.024860101028462"/>
+    <position name="Shape_8v1" unit="mm" x="36.88475034553066" y="-6.884750345530655" z="31.750833984630656"/>
+    <position name="Shape_8v2" unit="mm" x="34.545194776720436" y="-24.54519477672044" z="22.66044443118978"/>
+    <position name="Shape_8v3" unit="mm" x="33.44237517276533" y="-13.44237517276533" z="23.375416992315326"/>
+    <position name="Shape_8v4" unit="mm" x="48.96030588451789" y="-13.960305884517885" z="20.38784704282956"/>
+    <position name="Shape_9v1" unit="mm" x="44.41511110779745" y="-9.415111107797445" z="12.727402611639778"/>
+    <position name="Shape_9v2" unit="mm" x="58.8302222155949" y="1.1697777844051132" z="10.454805223279557"/>
+    <position name="Shape_9v3" unit="mm" x="59.933041819550006" y="-9.93304181955" z="9.739832662154006"/>
+    <position name="Shape_9v4" unit="mm" x="56.490666646784675" y="-16.49066664678467" z="1.3644156698386798"/>
+    <position name="Shape_10v1" unit="mm" x="63.37541699231534" y="-3.3754169923153263" z="18.115249654469338"/>
+    <position name="Shape_10v2" unit="mm" x="48.96030588451789" y="-13.960305884517885" z="20.38784704282956"/>
+    <position name="Shape_10v3" unit="mm" x="44.41511110779745" y="-9.415111107797445" z="12.727402611639778"/>
+    <position name="Shape_10v4" unit="mm" x="59.933041819550006" y="-9.93304181955" z="9.739832662154006"/>
+    <position name="Shape_11v1" unit="mm" x="59.933041819550006" y="-9.93304181955" z="9.739832662154006"/>
+    <position name="Shape_11v2" unit="mm" x="48.96030588451789" y="-13.960305884517885" z="20.38784704282956"/>
+    <position name="Shape_11v3" unit="mm" x="44.41511110779745" y="-9.415111107797445" z="12.727402611639778"/>
+    <position name="Shape_11v4" unit="mm" x="61.03586142350511" y="-21.03586142350511" z="9.024860101028462"/>
+    <position name="Shape_12v1" unit="mm" x="33.44237517276533" y="-13.44237517276533" z="23.375416992315326"/>
+    <position name="Shape_12v2" unit="mm" x="44.41511110779745" y="-9.415111107797445" z="12.727402611639778"/>
+    <position name="Shape_12v3" unit="mm" x="36.88475034553066" y="-6.884750345530655" z="31.750833984630656"/>
+    <position name="Shape_12v4" unit="mm" x="48.96030588451789" y="-13.960305884517885" z="20.38784704282956"/>
+    <position name="Shape_13v1" unit="mm" x="34.545194776720436" y="-24.54519477672044" z="22.66044443118978"/>
+    <position name="Shape_13v2" unit="mm" x="44.41511110779745" y="-9.415111107797445" z="12.727402611639778"/>
+    <position name="Shape_13v3" unit="mm" x="33.44237517276533" y="-13.44237517276533" z="23.375416992315326"/>
+    <position name="Shape_13v4" unit="mm" x="48.96030588451789" y="-13.960305884517885" z="20.38784704282956"/>
+    <position name="Shape_14v1" unit="mm" x="61.03586142350511" y="-21.03586142350511" z="9.024860101028462"/>
+    <position name="Shape_14v2" unit="mm" x="44.41511110779745" y="-9.415111107797445" z="12.727402611639778"/>
+    <position name="Shape_14v3" unit="mm" x="59.933041819550006" y="-9.93304181955" z="9.739832662154006"/>
+    <position name="Shape_14v4" unit="mm" x="56.490666646784675" y="-16.49066664678467" z="1.3644156698386798"/>
+    <position name="Shape_15v1" unit="mm" x="34.545194776720436" y="-24.54519477672044" z="22.66044443118978"/>
+    <position name="Shape_15v2" unit="mm" x="44.41511110779745" y="-9.415111107797445" z="12.727402611639778"/>
+    <position name="Shape_15v3" unit="mm" x="30.0" y="-20.0" z="15.0"/>
+    <position name="Shape_15v4" unit="mm" x="33.44237517276533" y="-13.44237517276533" z="23.375416992315326"/>
+    <position name="Shape_16v1" unit="mm" x="44.41511110779745" y="-9.415111107797445" z="12.727402611639778"/>
+    <position name="Shape_16v2" unit="mm" x="36.88475034553066" y="-6.884750345530655" z="31.750833984630656"/>
+    <position name="Shape_16v3" unit="mm" x="32.339555568810226" y="-2.3395555688102156" z="24.09038955344088"/>
+    <position name="Shape_16v4" unit="mm" x="33.44237517276533" y="-13.44237517276533" z="23.375416992315326"/>
+    <position name="Shape_17v1" unit="mm" x="58.8302222155949" y="1.1697777844051132" z="10.454805223279557"/>
+    <position name="Shape_17v2" unit="mm" x="63.37541699231534" y="-3.3754169923153263" z="18.115249654469338"/>
+    <position name="Shape_17v3" unit="mm" x="44.41511110779745" y="-9.415111107797445" z="12.727402611639778"/>
+    <position name="Shape_17v4" unit="mm" x="59.933041819550006" y="-9.93304181955" z="9.739832662154006"/>
+    <position name="center" x="0" y="0" z="0" unit="mm"/>
+    <rotation name="identity" x="0" y="0" z="0"/>
+  </define>
+  <materials/>
+  <solids>
+    <box name="WorldBox" x="200.0" y="200.0" z="200.0" lunit="mm"/>
+    <tet name="Shape_0" vertex1="Shape_0v1" vertex2="Shape_0v2" vertex3="Shape_0v3" vertex4="Shape_0v4"/>
+    <tet name="Shape_1" vertex1="Shape_1v1" vertex2="Shape_1v2" vertex3="Shape_1v3" vertex4="Shape_1v4"/>
+    <tet name="Shape_2" vertex1="Shape_2v1" vertex2="Shape_2v2" vertex3="Shape_2v3" vertex4="Shape_2v4"/>
+    <tet name="Shape_3" vertex1="Shape_3v1" vertex2="Shape_3v2" vertex3="Shape_3v3" vertex4="Shape_3v4"/>
+    <tet name="Shape_4" vertex1="Shape_4v1" vertex2="Shape_4v2" vertex3="Shape_4v3" vertex4="Shape_4v4"/>
+    <tet name="Shape_5" vertex1="Shape_5v1" vertex2="Shape_5v2" vertex3="Shape_5v3" vertex4="Shape_5v4"/>
+    <tet name="Shape_6" vertex1="Shape_6v1" vertex2="Shape_6v2" vertex3="Shape_6v3" vertex4="Shape_6v4"/>
+    <tet name="Shape_7" vertex1="Shape_7v1" vertex2="Shape_7v2" vertex3="Shape_7v3" vertex4="Shape_7v4"/>
+    <tet name="Shape_8" vertex1="Shape_8v1" vertex2="Shape_8v2" vertex3="Shape_8v3" vertex4="Shape_8v4"/>
+    <tet name="Shape_9" vertex1="Shape_9v1" vertex2="Shape_9v2" vertex3="Shape_9v3" vertex4="Shape_9v4"/>
+    <tet name="Shape_10" vertex1="Shape_10v1" vertex2="Shape_10v2" vertex3="Shape_10v3" vertex4="Shape_10v4"/>
+    <tet name="Shape_11" vertex1="Shape_11v1" vertex2="Shape_11v2" vertex3="Shape_11v3" vertex4="Shape_11v4"/>
+    <tet name="Shape_12" vertex1="Shape_12v1" vertex2="Shape_12v2" vertex3="Shape_12v3" vertex4="Shape_12v4"/>
+    <tet name="Shape_13" vertex1="Shape_13v1" vertex2="Shape_13v2" vertex3="Shape_13v3" vertex4="Shape_13v4"/>
+    <tet name="Shape_14" vertex1="Shape_14v1" vertex2="Shape_14v2" vertex3="Shape_14v3" vertex4="Shape_14v4"/>
+    <tet name="Shape_15" vertex1="Shape_15v1" vertex2="Shape_15v2" vertex3="Shape_15v3" vertex4="Shape_15v4"/>
+    <tet name="Shape_16" vertex1="Shape_16v1" vertex2="Shape_16v2" vertex3="Shape_16v3" vertex4="Shape_16v4"/>
+    <tet name="Shape_17" vertex1="Shape_17v1" vertex2="Shape_17v2" vertex3="Shape_17v3" vertex4="Shape_17v4"/>
+  </solids>
+  <structure>
+    <volume name="LV_Shape_0">
+      <materialref ref="G4_Al"/>
+      <solidref ref="Shape_0"/>
+      <auxiliary auxtype="Color" auxvalue="#adb5bd00"/>
+    </volume>
+    <volume name="LV_Shape_1">
+      <materialref ref="G4_Al"/>
+      <solidref ref="Shape_1"/>
+      <auxiliary auxtype="Color" auxvalue="#adb5bd00"/>
+    </volume>
+    <volume name="LV_Shape_2">
+      <materialref ref="G4_Al"/>
+      <solidref ref="Shape_2"/>
+      <auxiliary auxtype="Color" auxvalue="#adb5bd00"/>
+    </volume>
+    <volume name="LV_Shape_3">
+      <materialref ref="G4_Al"/>
+      <solidref ref="Shape_3"/>
+      <auxiliary auxtype="Color" auxvalue="#adb5bd00"/>
+    </volume>
+    <volume name="LV_Shape_4">
+      <materialref ref="G4_Al"/>
+      <solidref ref="Shape_4"/>
+      <auxiliary auxtype="Color" auxvalue="#adb5bd00"/>
+    </volume>
+    <volume name="LV_Shape_5">
+      <materialref ref="G4_Al"/>
+      <solidref ref="Shape_5"/>
+      <auxiliary auxtype="Color" auxvalue="#adb5bd00"/>
+    </volume>
+    <volume name="LV_Shape_6">
+      <materialref ref="G4_Al"/>
+      <solidref ref="Shape_6"/>
+      <auxiliary auxtype="Color" auxvalue="#adb5bd00"/>
+    </volume>
+    <volume name="LV_Shape_7">
+      <materialref ref="G4_Al"/>
+      <solidref ref="Shape_7"/>
+      <auxiliary auxtype="Color" auxvalue="#adb5bd00"/>
+    </volume>
+    <volume name="LV_Shape_8">
+      <materialref ref="G4_Al"/>
+      <solidref ref="Shape_8"/>
+      <auxiliary auxtype="Color" auxvalue="#adb5bd00"/>
+    </volume>
+    <volume name="LV_Shape_9">
+      <materialref ref="G4_Al"/>
+      <solidref ref="Shape_9"/>
+      <auxiliary auxtype="Color" auxvalue="#adb5bd00"/>
+    </volume>
+    <volume name="LV_Shape_10">
+      <materialref ref="G4_Al"/>
+      <solidref ref="Shape_10"/>
+      <auxiliary auxtype="Color" auxvalue="#adb5bd00"/>
+    </volume>
+    <volume name="LV_Shape_11">
+      <materialref ref="G4_Al"/>
+      <solidref ref="Shape_11"/>
+      <auxiliary auxtype="Color" auxvalue="#adb5bd00"/>
+    </volume>
+    <volume name="LV_Shape_12">
+      <materialref ref="G4_Al"/>
+      <solidref ref="Shape_12"/>
+      <auxiliary auxtype="Color" auxvalue="#adb5bd00"/>
+    </volume>
+    <volume name="LV_Shape_13">
+      <materialref ref="G4_Al"/>
+      <solidref ref="Shape_13"/>
+      <auxiliary auxtype="Color" auxvalue="#adb5bd00"/>
+    </volume>
+    <volume name="LV_Shape_14">
+      <materialref ref="G4_Al"/>
+      <solidref ref="Shape_14"/>
+      <auxiliary auxtype="Color" auxvalue="#adb5bd00"/>
+    </volume>
+    <volume name="LV_Shape_15">
+      <materialref ref="G4_Al"/>
+      <solidref ref="Shape_15"/>
+      <auxiliary auxtype="Color" auxvalue="#adb5bd00"/>
+    </volume>
+    <volume name="LV_Shape_16">
+      <materialref ref="G4_Al"/>
+      <solidref ref="Shape_16"/>
+      <auxiliary auxtype="Color" auxvalue="#adb5bd00"/>
+    </volume>
+    <volume name="LV_Shape_17">
+      <materialref ref="G4_Al"/>
+      <solidref ref="Shape_17"/>
+      <auxiliary auxtype="Color" auxvalue="#adb5bd00"/>
+    </volume>
+    <assembly name="Block">
+      <physvol name="PV_Shape_0">
+        <volumeref ref="LV_Shape_0"/>
+      </physvol>
+      <physvol name="PV_Shape_1">
+        <volumeref ref="LV_Shape_1"/>
+      </physvol>
+      <physvol name="PV_Shape_2">
+        <volumeref ref="LV_Shape_2"/>
+      </physvol>
+      <physvol name="PV_Shape_3">
+        <volumeref ref="LV_Shape_3"/>
+      </physvol>
+      <physvol name="PV_Shape_4">
+        <volumeref ref="LV_Shape_4"/>
+      </physvol>
+      <physvol name="PV_Shape_5">
+        <volumeref ref="LV_Shape_5"/>
+      </physvol>
+      <physvol name="PV_Shape_6">
+        <volumeref ref="LV_Shape_6"/>
+      </physvol>
+      <physvol name="PV_Shape_7">
+        <volumeref ref="LV_Shape_7"/>
+      </physvol>
+      <physvol name="PV_Shape_8">
+        <volumeref ref="LV_Shape_8"/>
+      </physvol>
+      <physvol name="PV_Shape_9">
+        <volumeref ref="LV_Shape_9"/>
+      </physvol>
+      <physvol name="PV_Shape_10">
+        <volumeref ref="LV_Shape_10"/>
+      </physvol>
+      <physvol name="PV_Shape_11">
+        <volumeref ref="LV_Shape_11"/>
+      </physvol>
+      <physvol name="PV_Shape_12">
+        <volumeref ref="LV_Shape_12"/>
+      </physvol>
+      <physvol name="PV_Shape_13">
+        <volumeref ref="LV_Shape_13"/>
+      </physvol>
+      <physvol name="PV_Shape_14">
+        <volumeref ref="LV_Shape_14"/>
+      </physvol>
+      <physvol name="PV_Shape_15">
+        <volumeref ref="LV_Shape_15"/>
+      </physvol>
+      <physvol name="PV_Shape_16">
+        <volumeref ref="LV_Shape_16"/>
+      </physvol>
+      <physvol name="PV_Shape_17">
+        <volumeref ref="LV_Shape_17"/>
+      </physvol>
+    </assembly>
+    <volume name="worldVOL">
+      <materialref ref="G4_AIR"/>
+      <solidref ref="WorldBox"/>
+      <physvol name="PV_Block">
+        <volumeref ref="Block"/>
+        <positionref ref="center"/>
+        <rotationref ref="identity"/>
+      </physvol>
+    </volume>
+  </structure>
+  <setup name="Default" version="1.0">
+    <world ref="worldVOL"/>
+  </setup>
+</gdml>

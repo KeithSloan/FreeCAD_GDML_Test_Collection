@@ -149,6 +149,12 @@ are always rebuilt after opening (`ALWAYS_REBUILD` in the runner): other files
 are measured as saved, unless `AT_REBUILD=1`, and a saved shape would hide a
 mistake in how the workbench makes it.
 
+`Tetrahedra-block.FCStd` (18 tetrahedra) and
+`Tetrahedra-block_with_hole.FCStd` (77) are solids cut up by the Tetrahedron
+command, turned, and exported as an assembly. They were meshed much coarser
+than the command does (about 1000 for the block), because `geant4_cog.md`
+samples every tetrahedron on its own, which takes minutes for a thousand.
+
 COG tolerances (in `compare.py`): volume 0.1 %, centre of mass 0.1 % or
 0.02 mm, inertia 1 % (printed to 4 significant figures, may be Monte Carlo).
 GDML exports are compared structurally — solid types and counts, facets,

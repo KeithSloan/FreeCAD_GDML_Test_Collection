@@ -1,0 +1,3 @@
+Block                Volume:     6.00 cm^3 --> center of "mass": (  46.69, -11.69,  16.56) mm, moments of inetria: (0.2801,  1.525,  1.443) x10^2 cm^5
+
+Total                Volume:     6.00 cm^3 --> center of "mass": (  46.69, -11.69,  16.56) mm, moments of inetria: (0.2801,  1.525,  1.443) x10^2 cm^5
