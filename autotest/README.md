@@ -142,6 +142,13 @@ gives it the status `EMPTY` when Geant4 loads its export (workbenches before
 2.2.19 wrote one that Geant4 aborts on). The export and the baseline check are
 as for any other file.
 
+`Ellipsoid-cuts_<zcut1>_<zcut2>.FCStd` are one ellipsoid each (semi-axes 10,
+20, 30 mm), with different cuts. Geant4 takes both cuts at 0 as no cuts. Each
+is a file of its own because `geant4_cog.md` judges a file by its total. They
+are always rebuilt after opening (`ALWAYS_REBUILD` in the runner): other files
+are measured as saved, unless `AT_REBUILD=1`, and a saved shape would hide a
+mistake in how the workbench makes it.
+
 COG tolerances (in `compare.py`): volume 0.1 %, centre of mass 0.1 % or
 0.02 mm, inertia 1 % (printed to 4 significant figures, may be Monte Carlo).
 GDML exports are compared structurally — solid types and counts, facets,

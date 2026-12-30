@@ -49,6 +49,9 @@ STAGES = set(s.strip() for s in os.environ.get("AT_STAGES", "open,export,cog,imp
 # The test files are re-saved with each new FreeCAD on its own test_FC_<ver>
 # branch (stage resave), so a normal run tests them as saved.
 REBUILD = os.environ.get("AT_REBUILD", "0") == "1" or "resave" in STAGES
+# Always rebuilt: these test the shape the workbench makes, and the one saved
+# in the file would hide a mistake in it.
+ALWAYS_REBUILD = ("Ellipsoid-*.FCStd",)
 ONLY = os.environ.get("AT_ONLY", "")
 CONSOLE_LOG = os.environ.get("AT_CONSOLE_LOG", "")
 # By default each FreeCAD process tests ONE file and exits; run_versions.sh
@@ -409,7 +412,8 @@ def testFCFile(fcPath, cogMod):
         processEvents()
         ctx["doc"] = doc
         before = invalidObjects(doc)
-        if REBUILD:
+        rebuild = REBUILD or any(fnmatch.fnmatch(name, x) for x in ALWAYS_REBUILD)
+        if rebuild:
             # recompute() only recomputes objects marked as changed - none in
             # a freshly opened file - and its force argument only overrides
             # the document's "skip recompute" setting, so mark every object
@@ -431,7 +435,7 @@ def testFCFile(fcPath, cogMod):
             "invalid_before_recompute": before,
             "invalid_after_recompute": after,
             "recomputed": nRecomputed,
-            "rebuilt": REBUILD,
+            "rebuilt": rebuild,
             "root_part": part.Label if part else None,
             "ok": part is not None,
             "error": None if part else "no root App::Part found",

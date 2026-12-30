@@ -1,0 +1,3 @@
+Ellipsoid            Volume:    25.12 cm^3 --> center of "mass": (  -0.00,   0.00,   0.00) mm, moments of inetria: ( 6.511,  5.016,  2.507) x10^1 cm^5
+
+Total                Volume:    25.12 cm^3 --> center of "mass": (  -0.00,   0.00,   0.00) mm, moments of inetria: ( 6.511,  5.016,  2.507) x10^1 cm^5
