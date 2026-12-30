@@ -6,6 +6,9 @@
 #   autotest/run_commands.sh                 every FreeCAD in versions.conf
 #   autotest/run_commands.sh fc-26.3         one of them
 #   AT_ONLY='*Gmsh*' autotest/run_commands.sh    tests whose name matches
+#   AT_GMSH=require autotest/run_commands.sh     fail without gmsh; the default,
+#                                            auto, skips the tests that need it;
+#                                            skip never runs them
 #
 # Environment: AT_RESULTS, AT_RUN_ID, AT_VERSIONS_CONF, AT_HEADLESS_X and
 # AT_ALLOW_RUNNING_FREECAD as for run_versions.sh; AT_STAGE_TIMEOUT is the

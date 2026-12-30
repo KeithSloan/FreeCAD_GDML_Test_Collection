@@ -20,8 +20,19 @@ AT_ONLY='*Gmsh*' autotest/run_commands.sh fc-26.3 # some
 
 Quit FreeCAD first, and keep the mouse off its window: the Gmsh and Decimate
 panels close when the mouse leaves them. The GDML checkout that FreeCAD loads is
-tested (`autotest/check_setup.sh` shows which). The Gmsh tests need gmsh in
-FreeCAD's Python; `env.json` and the report name its version.
+tested (`autotest/check_setup.sh` shows which).
+
+**gmsh:** the runner first checks that gmsh works in FreeCAD's own Python, and
+the report names its version. `AT_GMSH` says what to do about it:
+
+| `AT_GMSH` | |
+|---|---|
+| `auto` (default) | without gmsh, the tests that mesh are `SKIPPED` and the report says why |
+| `require` | without gmsh, they `FAIL`; use this before a release |
+| `skip` | they are skipped even with gmsh |
+
+The "gmsh is not installed" tests run in any case. They only pretend that it is
+missing, to check that the commands say so and stop.
 
 The report is `autotest_results/commands-<time>/report.md`:
 
@@ -30,6 +41,7 @@ The report is `autotest_results/commands-<time>/report.md`:
 | `OK` | |
 | `FAIL` | something is wrong, listed first |
 | `CRASH`, `TIMEOUT` | FreeCAD died or hung in this test; it was relaunched for the rest |
+| `SKIPPED` | needs gmsh, see above |
 | `KNOWN_BUG` | fails, and is in [`known_bugs.py`](known_bugs.py) with the reason |
 | `FIXED` | is in `known_bugs.py` but passes: delete it there |
 

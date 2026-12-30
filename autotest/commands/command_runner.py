@@ -40,11 +40,10 @@ def main():
         import command_cases                      # noqa: F401  fills CASES
         harness.pump(200)
         where = os.path.dirname(os.path.realpath(freecad.gdml.__file__))
-        try:
-            import gmsh
-            gm = gmsh.GMSH_API_VERSION
-        except Exception as e:
-            gm = f"not usable: {str(e).splitlines()[0]}"
+        usable, gm = harness.gmshState()
+        if harness.GMSH not in ("auto", "require", "skip"):
+            raise ValueError("AT_GMSH is auto, require or skip, not "
+                             + harness.GMSH)
         write(os.path.join(OUT, "env.json"), json.dumps({
             "freecad": ".".join(str(v) for v in FreeCAD.Version()[:3]),
             "python": sys.version.split()[0], "gmsh": gm, "gdml": where,

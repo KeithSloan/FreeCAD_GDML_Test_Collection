@@ -12,7 +12,8 @@ import Part
 from FreeCAD import Placement, Rotation, Vector
 from PySide import QtCore, QtWidgets
 
-from harness import CASES, KNOWN, Failed, case, modalDialog, pump
+from harness import (CASES, KNOWN, Failed, case, modalDialog, needGmsh,
+                     pump)
 
 PLACED = Placement(Vector(30, -20, 15), Rotation(Vector(1, 1, 0), 40))
 
@@ -624,16 +625,9 @@ def _(t):
 GMSH = ("GDMLGmshTessellated",)
 
 
-def needGmsh(t):
-    try:
-        import gmsh                                    # noqa: F401
-    except Exception as e:
-        t.need(False, f"gmsh is not installed for this FreeCAD: {e}")
-
-
 def gmsh(t, command, source, panel, before, **values):
     """Open the panel for source, set its fields, press its button."""
-    needGmsh(t)
+    needGmsh()
     t.run(command, [source])
     w = t.panel(panel)
     for k, v in values.items():
@@ -991,7 +985,7 @@ def _(t):
 # ---------------------------------------------------------------- tetrahedra
 @case("TetrahedronCommand", "a Part shape")
 def _(t):
-    needGmsh(t)
+    needGmsh()
     doc, world = t.newDoc()
     p = t.part(world, "Block", Part.makeBox(30, 20, 10))
     before = t.names(doc)

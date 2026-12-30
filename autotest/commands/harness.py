@@ -49,6 +49,42 @@ class Failed(Exception):
     """Nothing after this can work."""
 
 
+class Skipped(Exception):
+    """The test needs something that is not here."""
+
+
+class Missing(Exception):
+    """The same, and it was required: a failure, whatever known_bugs.py says."""
+
+
+# --- gmsh --------------------------------------------------------------------
+GMSH = os.environ.get("AT_GMSH", "auto")      # auto, require or skip
+
+
+def gmshState():
+    """(usable, version or what is wrong) of gmsh in this FreeCAD's Python."""
+    version = f"{sys.version_info.major}.{sys.version_info.minor}"
+    try:
+        import gmsh
+        if not gmsh.isInitialized():
+            gmsh.initialize()
+        return True, gmsh.option.getString("General.Version")
+    except Exception as e:
+        return False, (f"not usable in FreeCAD's Python {version}: "
+                       f"{(str(e) or repr(e)).splitlines()[0]}")
+
+
+def needGmsh():
+    """Skip the test when gmsh is missing, or when asked to."""
+    if GMSH == "skip":
+        raise Skipped("AT_GMSH=skip")
+    usable, state = gmshState()
+    if not usable:
+        if GMSH == "require":
+            raise Missing(f"gmsh is {state}")
+        raise Skipped(f"gmsh is {state}")
+
+
 # --- errors ------------------------------------------------------------------
 _hooked = []
 
@@ -360,6 +396,10 @@ def runCase(c):
     t = Test(c)
     try:
         c["fn"](t)
+    except Skipped as e:
+        return "SKIPPED", [str(e)]
+    except Missing as e:
+        return "FAIL", [str(e)]
     except Failed:
         pass
     except Exception:

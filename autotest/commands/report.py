@@ -52,7 +52,15 @@ def main(run):
             bad += 1
         lines.append("**" + ", ".join(f"{counts[k]} {k}" for k in sorted(counts))
                      + f" of {len(recs)} tests**\n")
-        wrong = [r for r in recs if r["status"] != "OK"]
+        skipped = [r for r in recs if r["status"] == "SKIPPED"]
+        for why in sorted({r["failures"][0] for r in skipped}):
+            n = sum(r["failures"][0] == why for r in skipped)
+            lines.append(f"**{n} tests skipped: {why}**\n")
+            if "not usable" in why:
+                lines.append("Install it in FreeCAD's own Python: the Gmsh "
+                             "commands show how, and so does the GDML "
+                             "README.\n")
+        wrong = [r for r in recs if r["status"] not in ("OK", "SKIPPED")]
         order = BAD + ("FIXED",)
         for r in sorted(wrong, key=lambda r: r["status"] not in order):
             lines.append(f"### {r['status']} - {r['key']}\n")
