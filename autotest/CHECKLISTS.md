@@ -40,10 +40,11 @@ C and the Geant4 stage can run with FreeCAD open.
 - [ ] The **Exporter checklist (2)** on every FreeCAD in `versions.conf`.
 - [ ] Import: run A's round trips (`test_gdml_files/`) all `OK`; no new
       `FAIL_IMPORT` / `FAIL_ROUNDTRIP`.
-- [ ] If the release changes how GDML objects build their shapes
-      (`createGeometry` in GDMLObjects.py), run A with `AT_REBUILD=1` too - the
-      test files hold shapes built by the old code - or re-save them on the
-      `test_GDML_<version>` branch (`AT_STAGES=open,resave`).
+- [ ] Every shape rebuilt by the new code: run A again with
+      `AT_RUN_ID=<id>-rebuild AT_REBUILD=1 AT_GEANT4=1 autotest/run_versions.sh <fc>`.
+      The test files hold shapes built by older code, so without this a mistake
+      in `createGeometry` (GDMLObjects.py) goes unseen. The files are not
+      changed. Pass: `report.md` and `geant4_cog.md` as for run A.
 - [ ] Unit test of repeat exports:
       `FREECAD_EXECUTABLE=/Applications/FreeCAD_26.3.app/Contents/Resources/bin/freecadcmd python3 -m unittest freecad/gdml/tests/export_rerun/test_export_rerun.py`
       (from `~/Workbenches/GDML`).
