@@ -1,0 +1,414 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<gdml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://service-spi.web.cern.ch/service-spi/app/releases/GDML/schema/gdml.xsd">
+  <define>
+    <constant name="HALFPI" value="pi/2"/>
+    <constant name="PI" value="1*pi"/>
+    <constant name="TWOPI" value="2*pi"/>
+    <position name="S_0" unit="mm" x="34.545196533203125" y="-24.545194625854492" z="22.660444259643555"/>
+    <position name="S_1" unit="mm" x="41.831111907958984" y="-18.661237716674805" z="21.828615188598633"/>
+    <position name="S_2" unit="mm" x="41.00966262817383" y="-18.08072853088379" z="22.660444259643555"/>
+    <position name="S_3" unit="mm" x="41.00966262817383" y="-18.08072853088379" z="22.660444259643555"/>
+    <position name="S_4" unit="mm" x="40.42915344238281" y="-17.259279251098633" z="23.492273330688477"/>
+    <position name="S_5" unit="mm" x="34.545196533203125" y="-24.545194625854492" z="22.660444259643555"/>
+    <position name="S_6" unit="mm" x="40.12914276123047" y="-16.25286865234375" z="24.267414093017578"/>
+    <position name="S_7" unit="mm" x="40.13008499145508" y="-15.130084037780762" z="24.933042526245117"/>
+    <position name="S_8" unit="mm" x="34.545196533203125" y="-24.545194625854492" z="22.660444259643555"/>
+    <position name="S_9" unit="mm" x="34.545196533203125" y="-24.545194625854492" z="22.660444259643555"/>
+    <position name="S_10" unit="mm" x="40.42915344238281" y="-17.259279251098633" z="23.492273330688477"/>
+    <position name="S_11" unit="mm" x="40.12914276123047" y="-16.25286865234375" z="24.267414093017578"/>
+    <position name="S_12" unit="mm" x="34.545196533203125" y="-24.545194625854492" z="22.660444259643555"/>
+    <position name="S_13" unit="mm" x="43.960304260253906" y="-18.96030616760254" z="20.387847900390625"/>
+    <position name="S_14" unit="mm" x="42.837520599365234" y="-18.961244583129883" z="21.053476333618164"/>
+    <position name="S_15" unit="mm" x="42.837520599365234" y="-18.961244583129883" z="21.053476333618164"/>
+    <position name="S_16" unit="mm" x="41.831111907958984" y="-18.661237716674805" z="21.828615188598633"/>
+    <position name="S_17" unit="mm" x="34.545196533203125" y="-24.545194625854492" z="22.660444259643555"/>
+    <position name="S_18" unit="mm" x="41.014041900634766" y="-12.844167709350586" z="25.764869689941406"/>
+    <position name="S_19" unit="mm" x="41.83681869506836" y="-11.83681869506836" z="25.87438201904297"/>
+    <position name="S_20" unit="mm" x="36.88475036621094" y="-6.8847503662109375" z="31.75083351135254"/>
+    <position name="S_21" unit="mm" x="36.88475036621094" y="-6.8847503662109375" z="31.75083351135254"/>
+    <position name="S_22" unit="mm" x="40.43190383911133" y="-13.967439651489258" z="25.443796157836914"/>
+    <position name="S_23" unit="mm" x="41.014041900634766" y="-12.844167709350586" z="25.764869689941406"/>
+    <position name="S_24" unit="mm" x="42.84416961669922" y="-11.01404094696045" z="25.764869689941406"/>
+    <position name="S_25" unit="mm" x="43.967437744140625" y="-10.431905746459961" z="25.443796157836914"/>
+    <position name="S_26" unit="mm" x="36.88475036621094" y="-6.8847503662109375" z="31.75083351135254"/>
+    <position name="S_27" unit="mm" x="36.88475036621094" y="-6.8847503662109375" z="31.75083351135254"/>
+    <position name="S_28" unit="mm" x="41.83681869506836" y="-11.83681869506836" z="25.87438201904297"/>
+    <position name="S_29" unit="mm" x="42.84416961669922" y="-11.01404094696045" z="25.764869689941406"/>
+    <position name="S_30" unit="mm" x="61.03586196899414" y="-21.03586196899414" z="9.024860382080078"/>
+    <position name="S_31" unit="mm" x="47.253570556640625" y="-17.253570556640625" z="19.44650650024414"/>
+    <position name="S_32" unit="mm" x="46.24622344970703" y="-18.07634925842285" z="19.556018829345703"/>
+    <position name="S_33" unit="mm" x="46.24622344970703" y="-18.07634925842285" z="19.556018829345703"/>
+    <position name="S_34" unit="mm" x="45.12295150756836" y="-18.658483505249023" z="19.877092361450195"/>
+    <position name="S_35" unit="mm" x="61.03586196899414" y="-21.03586196899414" z="9.024860382080078"/>
+    <position name="S_36" unit="mm" x="61.03586196899414" y="-21.03586196899414" z="9.024860382080078"/>
+    <position name="S_37" unit="mm" x="48.658485412597656" y="-15.122950553894043" z="19.877092361450195"/>
+    <position name="S_38" unit="mm" x="48.07634735107422" y="-16.2462215423584" z="19.556018829345703"/>
+    <position name="S_39" unit="mm" x="48.07634735107422" y="-16.2462215423584" z="19.556018829345703"/>
+    <position name="S_40" unit="mm" x="47.253570556640625" y="-17.253570556640625" z="19.44650650024414"/>
+    <position name="S_41" unit="mm" x="61.03586196899414" y="-21.03586196899414" z="9.024860382080078"/>
+    <position name="S_42" unit="mm" x="63.37541580200195" y="-3.3754169940948486" z="18.115249633789062"/>
+    <position name="S_43" unit="mm" x="48.66123580932617" y="-11.831110954284668" z="21.828615188598633"/>
+    <position name="S_44" unit="mm" x="48.961246490478516" y="-12.837520599365234" z="21.053476333618164"/>
+    <position name="S_45" unit="mm" x="48.961246490478516" y="-12.837520599365234" z="21.053476333618164"/>
+    <position name="S_46" unit="mm" x="48.960304260253906" y="-13.960306167602539" z="20.387847900390625"/>
+    <position name="S_47" unit="mm" x="63.37541580200195" y="-3.3754169940948486" z="18.115249633789062"/>
+    <position name="S_48" unit="mm" x="63.37541580200195" y="-3.3754169940948486" z="18.115249633789062"/>
+    <position name="S_49" unit="mm" x="47.25927734375" y="-10.42915153503418" z="23.492273330688477"/>
+    <position name="S_50" unit="mm" x="48.08073043823242" y="-11.009660720825195" z="22.660444259643555"/>
+    <position name="S_51" unit="mm" x="48.08073043823242" y="-11.009660720825195" z="22.660444259643555"/>
+    <position name="S_52" unit="mm" x="48.66123580932617" y="-11.831110954284668" z="21.828615188598633"/>
+    <position name="S_53" unit="mm" x="63.37541580200195" y="-3.3754169940948486" z="18.115249633789062"/>
+    <position name="S_54" unit="mm" x="47.25927734375" y="-10.42915153503418" z="23.492273330688477"/>
+    <position name="S_55" unit="mm" x="63.37541580200195" y="-3.3754169940948486" z="18.115249633789062"/>
+    <position name="S_56" unit="mm" x="45.13008499145508" y="-10.130084037780762" z="24.933042526245117"/>
+    <position name="S_57" unit="mm" x="45.13008499145508" y="-10.130084037780762" z="24.933042526245117"/>
+    <position name="S_58" unit="mm" x="46.25286865234375" y="-10.129144668579102" z="24.267414093017578"/>
+    <position name="S_59" unit="mm" x="47.25927734375" y="-10.42915153503418" z="23.492273330688477"/>
+    <position name="S_60" unit="mm" x="36.4644660949707" y="-13.535533905029297" z="15.0"/>
+    <position name="S_61" unit="mm" x="37.28591537475586" y="-14.116043090820312" z="14.168171882629395"/>
+    <position name="S_62" unit="mm" x="30.0" y="-20.0" z="15.0"/>
+    <position name="S_63" unit="mm" x="30.0" y="-20.0" z="15.0"/>
+    <position name="S_64" unit="mm" x="35.88395690917969" y="-12.71408462524414" z="15.831828117370605"/>
+    <position name="S_65" unit="mm" x="36.4644660949707" y="-13.535533905029297" z="15.0"/>
+    <position name="S_66" unit="mm" x="30.0" y="-20.0" z="15.0"/>
+    <position name="S_67" unit="mm" x="35.58488845825195" y="-10.584888458251953" z="17.272598266601562"/>
+    <position name="S_68" unit="mm" x="35.58395004272461" y="-11.707674026489258" z="16.606969833374023"/>
+    <position name="S_69" unit="mm" x="35.58395004272461" y="-11.707674026489258" z="16.606969833374023"/>
+    <position name="S_70" unit="mm" x="35.88395690917969" y="-12.71408462524414" z="15.831828117370605"/>
+    <position name="S_71" unit="mm" x="30.0" y="-20.0" z="15.0"/>
+    <position name="S_72" unit="mm" x="38.29232406616211" y="-14.41604995727539" z="13.393031120300293"/>
+    <position name="S_73" unit="mm" x="39.41511154174805" y="-14.415111541748047" z="12.727402687072754"/>
+    <position name="S_74" unit="mm" x="30.0" y="-20.0" z="15.0"/>
+    <position name="S_75" unit="mm" x="30.0" y="-20.0" z="15.0"/>
+    <position name="S_76" unit="mm" x="37.28591537475586" y="-14.116043090820312" z="14.168171882629395"/>
+    <position name="S_77" unit="mm" x="38.29232406616211" y="-14.41604995727539" z="13.393031120300293"/>
+    <position name="S_78" unit="mm" x="32.33955383300781" y="-2.339555501937866" z="24.090389251708984"/>
+    <position name="S_79" unit="mm" x="37.291622161865234" y="-7.291624069213867" z="18.213937759399414"/>
+    <position name="S_80" unit="mm" x="36.46884536743164" y="-8.298973083496094" z="18.10442543029785"/>
+    <position name="S_81" unit="mm" x="36.46884536743164" y="-8.298973083496094" z="18.10442543029785"/>
+    <position name="S_82" unit="mm" x="35.88671112060547" y="-9.42224407196045" z="17.78335189819336"/>
+    <position name="S_83" unit="mm" x="32.33955383300781" y="-2.339555501937866" z="24.090389251708984"/>
+    <position name="S_84" unit="mm" x="32.33955383300781" y="-2.339555501937866" z="24.090389251708984"/>
+    <position name="S_85" unit="mm" x="39.422245025634766" y="-5.8867106437683105" z="17.78335189819336"/>
+    <position name="S_86" unit="mm" x="38.298973083496094" y="-6.468845844268799" z="18.10442543029785"/>
+    <position name="S_87" unit="mm" x="38.298973083496094" y="-6.468845844268799" z="18.10442543029785"/>
+    <position name="S_88" unit="mm" x="37.291622161865234" y="-7.291624069213867" z="18.213937759399414"/>
+    <position name="S_89" unit="mm" x="32.33955383300781" y="-2.339555501937866" z="24.090389251708984"/>
+    <position name="S_90" unit="mm" x="41.701026916503906" y="-13.531153678894043" z="11.895574569702148"/>
+    <position name="S_91" unit="mm" x="42.708377838134766" y="-12.708375930786133" z="11.786062240600586"/>
+    <position name="S_92" unit="mm" x="56.490665435791016" y="-16.49066734313965" z="1.3644156455993652"/>
+    <position name="S_93" unit="mm" x="56.490665435791016" y="-16.49066734313965" z="1.3644156455993652"/>
+    <position name="S_94" unit="mm" x="40.577754974365234" y="-14.113289833068848" z="12.21664810180664"/>
+    <position name="S_95" unit="mm" x="41.701026916503906" y="-13.531153678894043" z="11.895574569702148"/>
+    <position name="S_96" unit="mm" x="43.53115463256836" y="-11.701026916503906" z="11.895574569702148"/>
+    <position name="S_97" unit="mm" x="44.11328887939453" y="-10.57775592803955" z="12.21664810180664"/>
+    <position name="S_98" unit="mm" x="56.490665435791016" y="-16.49066734313965" z="1.3644156455993652"/>
+    <position name="S_99" unit="mm" x="56.490665435791016" y="-16.49066734313965" z="1.3644156455993652"/>
+    <position name="S_100" unit="mm" x="42.708377838134766" y="-12.708375930786133" z="11.786062240600586"/>
+    <position name="S_101" unit="mm" x="43.53115463256836" y="-11.701026916503906" z="11.895574569702148"/>
+    <position name="S_102" unit="mm" x="44.41604995727539" y="-8.292325973510742" z="13.393031120300293"/>
+    <position name="S_103" unit="mm" x="44.11604309082031" y="-7.285915851593018" z="14.168171882629395"/>
+    <position name="S_104" unit="mm" x="58.830223083496094" y="1.169777750968933" z="10.454805374145508"/>
+    <position name="S_105" unit="mm" x="58.830223083496094" y="1.169777750968933" z="10.454805374145508"/>
+    <position name="S_106" unit="mm" x="44.41511154174805" y="-9.415111541748047" z="12.727402687072754"/>
+    <position name="S_107" unit="mm" x="44.41604995727539" y="-8.292325973510742" z="13.393031120300293"/>
+    <position name="S_108" unit="mm" x="43.5355339050293" y="-6.464466094970703" z="15.0"/>
+    <position name="S_109" unit="mm" x="42.71408462524414" y="-5.883957386016846" z="15.831828117370605"/>
+    <position name="S_110" unit="mm" x="58.830223083496094" y="1.169777750968933" z="10.454805374145508"/>
+    <position name="S_111" unit="mm" x="58.830223083496094" y="1.169777750968933" z="10.454805374145508"/>
+    <position name="S_112" unit="mm" x="44.11604309082031" y="-7.285915851593018" z="14.168171882629395"/>
+    <position name="S_113" unit="mm" x="43.5355339050293" y="-6.464466094970703" z="15.0"/>
+    <position name="S_114" unit="mm" x="42.71408462524414" y="-5.883957386016846" z="15.831828117370605"/>
+    <position name="S_115" unit="mm" x="41.70767593383789" y="-5.583949565887451" z="16.606969833374023"/>
+    <position name="S_116" unit="mm" x="40.58488845825195" y="-5.584888935089111" z="17.272598266601562"/>
+    <position name="S_117" unit="mm" x="40.58488845825195" y="-5.584888935089111" z="17.272598266601562"/>
+    <position name="S_118" unit="mm" x="58.830223083496094" y="1.169777750968933" z="10.454805374145508"/>
+    <position name="S_119" unit="mm" x="42.71408462524414" y="-5.883957386016846" z="15.831828117370605"/>
+    <position name="S_120" unit="mm" x="30.0" y="-20.0" z="15.0"/>
+    <position name="S_121" unit="mm" x="34.545196533203125" y="-24.545194625854492" z="22.660444259643555"/>
+    <position name="S_122" unit="mm" x="36.88475036621094" y="-6.8847503662109375" z="31.75083351135254"/>
+    <position name="S_123" unit="mm" x="32.33955383300781" y="-2.339555501937866" z="24.090389251708984"/>
+    <position name="S_124" unit="mm" x="56.490665435791016" y="-16.49066734313965" z="1.3644156455993652"/>
+    <position name="S_125" unit="mm" x="61.03586196899414" y="-21.03586196899414" z="9.024860382080078"/>
+    <position name="S_126" unit="mm" x="34.545196533203125" y="-24.545194625854492" z="22.660444259643555"/>
+    <position name="S_127" unit="mm" x="30.0" y="-20.0" z="15.0"/>
+    <position name="S_128" unit="mm" x="40.43190383911133" y="-13.967439651489258" z="25.443796157836914"/>
+    <position name="S_129" unit="mm" x="36.88475036621094" y="-6.8847503662109375" z="31.75083351135254"/>
+    <position name="S_130" unit="mm" x="34.545196533203125" y="-24.545194625854492" z="22.660444259643555"/>
+    <position name="S_131" unit="mm" x="40.43190383911133" y="-13.967439651489258" z="25.443796157836914"/>
+    <position name="S_132" unit="mm" x="34.545196533203125" y="-24.545194625854492" z="22.660444259643555"/>
+    <position name="S_133" unit="mm" x="40.13008499145508" y="-15.130084037780762" z="24.933042526245117"/>
+    <position name="S_134" unit="mm" x="43.960304260253906" y="-18.96030616760254" z="20.387847900390625"/>
+    <position name="S_135" unit="mm" x="34.545196533203125" y="-24.545194625854492" z="22.660444259643555"/>
+    <position name="S_136" unit="mm" x="61.03586196899414" y="-21.03586196899414" z="9.024860382080078"/>
+    <position name="S_137" unit="mm" x="45.12295150756836" y="-18.658483505249023" z="19.877092361450195"/>
+    <position name="S_138" unit="mm" x="48.658485412597656" y="-15.122950553894043" z="19.877092361450195"/>
+    <position name="S_139" unit="mm" x="61.03586196899414" y="-21.03586196899414" z="9.024860382080078"/>
+    <position name="S_140" unit="mm" x="63.37541580200195" y="-3.3754169940948486" z="18.115249633789062"/>
+    <position name="S_141" unit="mm" x="48.960304260253906" y="-13.960306167602539" z="20.387847900390625"/>
+    <position name="S_142" unit="mm" x="43.967437744140625" y="-10.431905746459961" z="25.443796157836914"/>
+    <position name="S_143" unit="mm" x="45.13008499145508" y="-10.130084037780762" z="24.933042526245117"/>
+    <position name="S_144" unit="mm" x="63.37541580200195" y="-3.3754169940948486" z="18.115249633789062"/>
+    <position name="S_145" unit="mm" x="43.967437744140625" y="-10.431905746459961" z="25.443796157836914"/>
+    <position name="S_146" unit="mm" x="63.37541580200195" y="-3.3754169940948486" z="18.115249633789062"/>
+    <position name="S_147" unit="mm" x="36.88475036621094" y="-6.8847503662109375" z="31.75083351135254"/>
+    <position name="S_148" unit="mm" x="58.830223083496094" y="1.169777750968933" z="10.454805374145508"/>
+    <position name="S_149" unit="mm" x="32.33955383300781" y="-2.339555501937866" z="24.090389251708984"/>
+    <position name="S_150" unit="mm" x="36.88475036621094" y="-6.8847503662109375" z="31.75083351135254"/>
+    <position name="S_151" unit="mm" x="63.37541580200195" y="-3.3754169940948486" z="18.115249633789062"/>
+    <position name="S_152" unit="mm" x="35.88671112060547" y="-9.42224407196045" z="17.78335189819336"/>
+    <position name="S_153" unit="mm" x="35.58488845825195" y="-10.584888458251953" z="17.272598266601562"/>
+    <position name="S_154" unit="mm" x="30.0" y="-20.0" z="15.0"/>
+    <position name="S_155" unit="mm" x="32.33955383300781" y="-2.339555501937866" z="24.090389251708984"/>
+    <position name="S_156" unit="mm" x="39.41511154174805" y="-14.415111541748047" z="12.727402687072754"/>
+    <position name="S_157" unit="mm" x="40.577754974365234" y="-14.113289833068848" z="12.21664810180664"/>
+    <position name="S_158" unit="mm" x="56.490665435791016" y="-16.49066734313965" z="1.3644156455993652"/>
+    <position name="S_159" unit="mm" x="30.0" y="-20.0" z="15.0"/>
+    <position name="S_160" unit="mm" x="44.11328887939453" y="-10.57775592803955" z="12.21664810180664"/>
+    <position name="S_161" unit="mm" x="44.41511154174805" y="-9.415111541748047" z="12.727402687072754"/>
+    <position name="S_162" unit="mm" x="58.830223083496094" y="1.169777750968933" z="10.454805374145508"/>
+    <position name="S_163" unit="mm" x="56.490665435791016" y="-16.49066734313965" z="1.3644156455993652"/>
+    <position name="S_164" unit="mm" x="39.422245025634766" y="-5.8867106437683105" z="17.78335189819336"/>
+    <position name="S_165" unit="mm" x="32.33955383300781" y="-2.339555501937866" z="24.090389251708984"/>
+    <position name="S_166" unit="mm" x="58.830223083496094" y="1.169777750968933" z="10.454805374145508"/>
+    <position name="S_167" unit="mm" x="40.58488845825195" y="-5.584888935089111" z="17.272598266601562"/>
+    <position name="S_168" unit="mm" x="58.830223083496094" y="1.169777750968933" z="10.454805374145508"/>
+    <position name="S_169" unit="mm" x="63.37541580200195" y="-3.3754169940948486" z="18.115249633789062"/>
+    <position name="S_170" unit="mm" x="61.03586196899414" y="-21.03586196899414" z="9.024860382080078"/>
+    <position name="S_171" unit="mm" x="58.830223083496094" y="1.169777750968933" z="10.454805374145508"/>
+    <position name="S_172" unit="mm" x="61.03586196899414" y="-21.03586196899414" z="9.024860382080078"/>
+    <position name="S_173" unit="mm" x="56.490665435791016" y="-16.49066734313965" z="1.3644156455993652"/>
+    <position name="S_174" unit="mm" x="48.960304260253906" y="-13.960306167602539" z="20.387847900390625"/>
+    <position name="S_175" unit="mm" x="48.961246490478516" y="-12.837520599365234" z="21.053476333618164"/>
+    <position name="S_176" unit="mm" x="44.41604995727539" y="-8.292325973510742" z="13.393031120300293"/>
+    <position name="S_177" unit="mm" x="48.960304260253906" y="-13.960306167602539" z="20.387847900390625"/>
+    <position name="S_178" unit="mm" x="44.41604995727539" y="-8.292325973510742" z="13.393031120300293"/>
+    <position name="S_179" unit="mm" x="44.41511154174805" y="-9.415111541748047" z="12.727402687072754"/>
+    <position name="S_180" unit="mm" x="44.11604309082031" y="-7.285915851593018" z="14.168171882629395"/>
+    <position name="S_181" unit="mm" x="44.41604995727539" y="-8.292325973510742" z="13.393031120300293"/>
+    <position name="S_182" unit="mm" x="48.961246490478516" y="-12.837520599365234" z="21.053476333618164"/>
+    <position name="S_183" unit="mm" x="44.11604309082031" y="-7.285915851593018" z="14.168171882629395"/>
+    <position name="S_184" unit="mm" x="48.961246490478516" y="-12.837520599365234" z="21.053476333618164"/>
+    <position name="S_185" unit="mm" x="48.66123580932617" y="-11.831110954284668" z="21.828615188598633"/>
+    <position name="S_186" unit="mm" x="43.5355339050293" y="-6.464466094970703" z="15.0"/>
+    <position name="S_187" unit="mm" x="44.11604309082031" y="-7.285915851593018" z="14.168171882629395"/>
+    <position name="S_188" unit="mm" x="48.66123580932617" y="-11.831110954284668" z="21.828615188598633"/>
+    <position name="S_189" unit="mm" x="43.5355339050293" y="-6.464466094970703" z="15.0"/>
+    <position name="S_190" unit="mm" x="48.66123580932617" y="-11.831110954284668" z="21.828615188598633"/>
+    <position name="S_191" unit="mm" x="48.08073043823242" y="-11.009660720825195" z="22.660444259643555"/>
+    <position name="S_192" unit="mm" x="43.5355339050293" y="-6.464466094970703" z="15.0"/>
+    <position name="S_193" unit="mm" x="48.08073043823242" y="-11.009660720825195" z="22.660444259643555"/>
+    <position name="S_194" unit="mm" x="47.25927734375" y="-10.42915153503418" z="23.492273330688477"/>
+    <position name="S_195" unit="mm" x="42.71408462524414" y="-5.883957386016846" z="15.831828117370605"/>
+    <position name="S_196" unit="mm" x="41.70767593383789" y="-5.583949565887451" z="16.606969833374023"/>
+    <position name="S_197" unit="mm" x="42.71408462524414" y="-5.883957386016846" z="15.831828117370605"/>
+    <position name="S_198" unit="mm" x="47.25927734375" y="-10.42915153503418" z="23.492273330688477"/>
+    <position name="S_199" unit="mm" x="46.25286865234375" y="-10.129144668579102" z="24.267414093017578"/>
+    <position name="S_200" unit="mm" x="40.58488845825195" y="-5.584888935089111" z="17.272598266601562"/>
+    <position name="S_201" unit="mm" x="41.70767593383789" y="-5.583949565887451" z="16.606969833374023"/>
+    <position name="S_202" unit="mm" x="46.25286865234375" y="-10.129144668579102" z="24.267414093017578"/>
+    <position name="S_203" unit="mm" x="45.13008499145508" y="-10.130084037780762" z="24.933042526245117"/>
+    <position name="S_204" unit="mm" x="39.422245025634766" y="-5.8867106437683105" z="17.78335189819336"/>
+    <position name="S_205" unit="mm" x="40.58488845825195" y="-5.584888935089111" z="17.272598266601562"/>
+    <position name="S_206" unit="mm" x="45.13008499145508" y="-10.130084037780762" z="24.933042526245117"/>
+    <position name="S_207" unit="mm" x="43.967437744140625" y="-10.431905746459961" z="25.443796157836914"/>
+    <position name="S_208" unit="mm" x="38.298973083496094" y="-6.468845844268799" z="18.10442543029785"/>
+    <position name="S_209" unit="mm" x="39.422245025634766" y="-5.8867106437683105" z="17.78335189819336"/>
+    <position name="S_210" unit="mm" x="43.967437744140625" y="-10.431905746459961" z="25.443796157836914"/>
+    <position name="S_211" unit="mm" x="42.84416961669922" y="-11.01404094696045" z="25.764869689941406"/>
+    <position name="S_212" unit="mm" x="37.291622161865234" y="-7.291624069213867" z="18.213937759399414"/>
+    <position name="S_213" unit="mm" x="38.298973083496094" y="-6.468845844268799" z="18.10442543029785"/>
+    <position name="S_214" unit="mm" x="42.84416961669922" y="-11.01404094696045" z="25.764869689941406"/>
+    <position name="S_215" unit="mm" x="41.83681869506836" y="-11.83681869506836" z="25.87438201904297"/>
+    <position name="S_216" unit="mm" x="36.46884536743164" y="-8.298973083496094" z="18.10442543029785"/>
+    <position name="S_217" unit="mm" x="37.291622161865234" y="-7.291624069213867" z="18.213937759399414"/>
+    <position name="S_218" unit="mm" x="41.83681869506836" y="-11.83681869506836" z="25.87438201904297"/>
+    <position name="S_219" unit="mm" x="41.014041900634766" y="-12.844167709350586" z="25.764869689941406"/>
+    <position name="S_220" unit="mm" x="35.88671112060547" y="-9.42224407196045" z="17.78335189819336"/>
+    <position name="S_221" unit="mm" x="36.46884536743164" y="-8.298973083496094" z="18.10442543029785"/>
+    <position name="S_222" unit="mm" x="41.014041900634766" y="-12.844167709350586" z="25.764869689941406"/>
+    <position name="S_223" unit="mm" x="35.88671112060547" y="-9.42224407196045" z="17.78335189819336"/>
+    <position name="S_224" unit="mm" x="41.014041900634766" y="-12.844167709350586" z="25.764869689941406"/>
+    <position name="S_225" unit="mm" x="40.43190383911133" y="-13.967439651489258" z="25.443796157836914"/>
+    <position name="S_226" unit="mm" x="40.43190383911133" y="-13.967439651489258" z="25.443796157836914"/>
+    <position name="S_227" unit="mm" x="40.13008499145508" y="-15.130084037780762" z="24.933042526245117"/>
+    <position name="S_228" unit="mm" x="35.58488845825195" y="-10.584888458251953" z="17.272598266601562"/>
+    <position name="S_229" unit="mm" x="40.43190383911133" y="-13.967439651489258" z="25.443796157836914"/>
+    <position name="S_230" unit="mm" x="35.58488845825195" y="-10.584888458251953" z="17.272598266601562"/>
+    <position name="S_231" unit="mm" x="35.88671112060547" y="-9.42224407196045" z="17.78335189819336"/>
+    <position name="S_232" unit="mm" x="40.13008499145508" y="-15.130084037780762" z="24.933042526245117"/>
+    <position name="S_233" unit="mm" x="40.12914276123047" y="-16.25286865234375" z="24.267414093017578"/>
+    <position name="S_234" unit="mm" x="35.58395004272461" y="-11.707674026489258" z="16.606969833374023"/>
+    <position name="S_235" unit="mm" x="40.13008499145508" y="-15.130084037780762" z="24.933042526245117"/>
+    <position name="S_236" unit="mm" x="35.58395004272461" y="-11.707674026489258" z="16.606969833374023"/>
+    <position name="S_237" unit="mm" x="35.58488845825195" y="-10.584888458251953" z="17.272598266601562"/>
+    <position name="S_238" unit="mm" x="40.12914276123047" y="-16.25286865234375" z="24.267414093017578"/>
+    <position name="S_239" unit="mm" x="40.42915344238281" y="-17.259279251098633" z="23.492273330688477"/>
+    <position name="S_240" unit="mm" x="35.88395690917969" y="-12.71408462524414" z="15.831828117370605"/>
+    <position name="S_241" unit="mm" x="40.12914276123047" y="-16.25286865234375" z="24.267414093017578"/>
+    <position name="S_242" unit="mm" x="35.88395690917969" y="-12.71408462524414" z="15.831828117370605"/>
+    <position name="S_243" unit="mm" x="35.58395004272461" y="-11.707674026489258" z="16.606969833374023"/>
+    <position name="S_244" unit="mm" x="40.42915344238281" y="-17.259279251098633" z="23.492273330688477"/>
+    <position name="S_245" unit="mm" x="41.00966262817383" y="-18.08072853088379" z="22.660444259643555"/>
+    <position name="S_246" unit="mm" x="36.4644660949707" y="-13.535533905029297" z="15.0"/>
+    <position name="S_247" unit="mm" x="35.88395690917969" y="-12.71408462524414" z="15.831828117370605"/>
+    <position name="S_248" unit="mm" x="41.00966262817383" y="-18.08072853088379" z="22.660444259643555"/>
+    <position name="S_249" unit="mm" x="41.831111907958984" y="-18.661237716674805" z="21.828615188598633"/>
+    <position name="S_250" unit="mm" x="37.28591537475586" y="-14.116043090820312" z="14.168171882629395"/>
+    <position name="S_251" unit="mm" x="36.4644660949707" y="-13.535533905029297" z="15.0"/>
+    <position name="S_252" unit="mm" x="37.28591537475586" y="-14.116043090820312" z="14.168171882629395"/>
+    <position name="S_253" unit="mm" x="41.831111907958984" y="-18.661237716674805" z="21.828615188598633"/>
+    <position name="S_254" unit="mm" x="42.837520599365234" y="-18.961244583129883" z="21.053476333618164"/>
+    <position name="S_255" unit="mm" x="38.29232406616211" y="-14.41604995727539" z="13.393031120300293"/>
+    <position name="S_256" unit="mm" x="42.837520599365234" y="-18.961244583129883" z="21.053476333618164"/>
+    <position name="S_257" unit="mm" x="43.960304260253906" y="-18.96030616760254" z="20.387847900390625"/>
+    <position name="S_258" unit="mm" x="39.41511154174805" y="-14.415111541748047" z="12.727402687072754"/>
+    <position name="S_259" unit="mm" x="38.29232406616211" y="-14.41604995727539" z="13.393031120300293"/>
+    <position name="S_260" unit="mm" x="43.960304260253906" y="-18.96030616760254" z="20.387847900390625"/>
+    <position name="S_261" unit="mm" x="45.12295150756836" y="-18.658483505249023" z="19.877092361450195"/>
+    <position name="S_262" unit="mm" x="40.577754974365234" y="-14.113289833068848" z="12.21664810180664"/>
+    <position name="S_263" unit="mm" x="39.41511154174805" y="-14.415111541748047" z="12.727402687072754"/>
+    <position name="S_264" unit="mm" x="45.12295150756836" y="-18.658483505249023" z="19.877092361450195"/>
+    <position name="S_265" unit="mm" x="46.24622344970703" y="-18.07634925842285" z="19.556018829345703"/>
+    <position name="S_266" unit="mm" x="41.701026916503906" y="-13.531153678894043" z="11.895574569702148"/>
+    <position name="S_267" unit="mm" x="40.577754974365234" y="-14.113289833068848" z="12.21664810180664"/>
+    <position name="S_268" unit="mm" x="41.701026916503906" y="-13.531153678894043" z="11.895574569702148"/>
+    <position name="S_269" unit="mm" x="46.24622344970703" y="-18.07634925842285" z="19.556018829345703"/>
+    <position name="S_270" unit="mm" x="47.253570556640625" y="-17.253570556640625" z="19.44650650024414"/>
+    <position name="S_271" unit="mm" x="41.701026916503906" y="-13.531153678894043" z="11.895574569702148"/>
+    <position name="S_272" unit="mm" x="47.253570556640625" y="-17.253570556640625" z="19.44650650024414"/>
+    <position name="S_273" unit="mm" x="42.708377838134766" y="-12.708375930786133" z="11.786062240600586"/>
+    <position name="S_274" unit="mm" x="42.708377838134766" y="-12.708375930786133" z="11.786062240600586"/>
+    <position name="S_275" unit="mm" x="47.253570556640625" y="-17.253570556640625" z="19.44650650024414"/>
+    <position name="S_276" unit="mm" x="48.07634735107422" y="-16.2462215423584" z="19.556018829345703"/>
+    <position name="S_277" unit="mm" x="43.53115463256836" y="-11.701026916503906" z="11.895574569702148"/>
+    <position name="S_278" unit="mm" x="48.07634735107422" y="-16.2462215423584" z="19.556018829345703"/>
+    <position name="S_279" unit="mm" x="48.658485412597656" y="-15.122950553894043" z="19.877092361450195"/>
+    <position name="S_280" unit="mm" x="44.11328887939453" y="-10.57775592803955" z="12.21664810180664"/>
+    <position name="S_281" unit="mm" x="48.07634735107422" y="-16.2462215423584" z="19.556018829345703"/>
+    <position name="S_282" unit="mm" x="44.11328887939453" y="-10.57775592803955" z="12.21664810180664"/>
+    <position name="S_283" unit="mm" x="43.53115463256836" y="-11.701026916503906" z="11.895574569702148"/>
+    <position name="S_284" unit="mm" x="48.658485412597656" y="-15.122950553894043" z="19.877092361450195"/>
+    <position name="S_285" unit="mm" x="48.960304260253906" y="-13.960306167602539" z="20.387847900390625"/>
+    <position name="S_286" unit="mm" x="44.41511154174805" y="-9.415111541748047" z="12.727402687072754"/>
+    <position name="S_287" unit="mm" x="48.658485412597656" y="-15.122950553894043" z="19.877092361450195"/>
+    <position name="S_288" unit="mm" x="44.41511154174805" y="-9.415111541748047" z="12.727402687072754"/>
+    <position name="S_289" unit="mm" x="44.11328887939453" y="-10.57775592803955" z="12.21664810180664"/>
+    <position name="center" x="0" y="0" z="0" unit="mm"/>
+    <rotation name="identity" x="0" y="0" z="0"/>
+  </define>
+  <materials/>
+  <solids>
+    <box name="WorldBox" x="400.0" y="400.0" z="400.0" lunit="mm"/>
+    <tessellated name="S">
+      <triangular vertex1="S_0" vertex2="S_1" vertex3="S_2" type="ABSOLUTE"/>
+      <triangular vertex1="S_3" vertex2="S_4" vertex3="S_5" type="ABSOLUTE"/>
+      <triangular vertex1="S_6" vertex2="S_7" vertex3="S_8" type="ABSOLUTE"/>
+      <triangular vertex1="S_9" vertex2="S_10" vertex3="S_11" type="ABSOLUTE"/>
+      <triangular vertex1="S_12" vertex2="S_13" vertex3="S_14" type="ABSOLUTE"/>
+      <triangular vertex1="S_15" vertex2="S_16" vertex3="S_17" type="ABSOLUTE"/>
+      <triangular vertex1="S_18" vertex2="S_19" vertex3="S_20" type="ABSOLUTE"/>
+      <triangular vertex1="S_21" vertex2="S_22" vertex3="S_23" type="ABSOLUTE"/>
+      <triangular vertex1="S_24" vertex2="S_25" vertex3="S_26" type="ABSOLUTE"/>
+      <triangular vertex1="S_27" vertex2="S_28" vertex3="S_29" type="ABSOLUTE"/>
+      <triangular vertex1="S_30" vertex2="S_31" vertex3="S_32" type="ABSOLUTE"/>
+      <triangular vertex1="S_33" vertex2="S_34" vertex3="S_35" type="ABSOLUTE"/>
+      <triangular vertex1="S_36" vertex2="S_37" vertex3="S_38" type="ABSOLUTE"/>
+      <triangular vertex1="S_39" vertex2="S_40" vertex3="S_41" type="ABSOLUTE"/>
+      <triangular vertex1="S_42" vertex2="S_43" vertex3="S_44" type="ABSOLUTE"/>
+      <triangular vertex1="S_45" vertex2="S_46" vertex3="S_47" type="ABSOLUTE"/>
+      <triangular vertex1="S_48" vertex2="S_49" vertex3="S_50" type="ABSOLUTE"/>
+      <triangular vertex1="S_51" vertex2="S_52" vertex3="S_53" type="ABSOLUTE"/>
+      <triangular vertex1="S_54" vertex2="S_55" vertex3="S_56" type="ABSOLUTE"/>
+      <triangular vertex1="S_57" vertex2="S_58" vertex3="S_59" type="ABSOLUTE"/>
+      <triangular vertex1="S_60" vertex2="S_61" vertex3="S_62" type="ABSOLUTE"/>
+      <triangular vertex1="S_63" vertex2="S_64" vertex3="S_65" type="ABSOLUTE"/>
+      <triangular vertex1="S_66" vertex2="S_67" vertex3="S_68" type="ABSOLUTE"/>
+      <triangular vertex1="S_69" vertex2="S_70" vertex3="S_71" type="ABSOLUTE"/>
+      <triangular vertex1="S_72" vertex2="S_73" vertex3="S_74" type="ABSOLUTE"/>
+      <triangular vertex1="S_75" vertex2="S_76" vertex3="S_77" type="ABSOLUTE"/>
+      <triangular vertex1="S_78" vertex2="S_79" vertex3="S_80" type="ABSOLUTE"/>
+      <triangular vertex1="S_81" vertex2="S_82" vertex3="S_83" type="ABSOLUTE"/>
+      <triangular vertex1="S_84" vertex2="S_85" vertex3="S_86" type="ABSOLUTE"/>
+      <triangular vertex1="S_87" vertex2="S_88" vertex3="S_89" type="ABSOLUTE"/>
+      <triangular vertex1="S_90" vertex2="S_91" vertex3="S_92" type="ABSOLUTE"/>
+      <triangular vertex1="S_93" vertex2="S_94" vertex3="S_95" type="ABSOLUTE"/>
+      <triangular vertex1="S_96" vertex2="S_97" vertex3="S_98" type="ABSOLUTE"/>
+      <triangular vertex1="S_99" vertex2="S_100" vertex3="S_101" type="ABSOLUTE"/>
+      <triangular vertex1="S_102" vertex2="S_103" vertex3="S_104" type="ABSOLUTE"/>
+      <triangular vertex1="S_105" vertex2="S_106" vertex3="S_107" type="ABSOLUTE"/>
+      <triangular vertex1="S_108" vertex2="S_109" vertex3="S_110" type="ABSOLUTE"/>
+      <triangular vertex1="S_111" vertex2="S_112" vertex3="S_113" type="ABSOLUTE"/>
+      <triangular vertex1="S_114" vertex2="S_115" vertex3="S_116" type="ABSOLUTE"/>
+      <triangular vertex1="S_117" vertex2="S_118" vertex3="S_119" type="ABSOLUTE"/>
+      <quadrangular vertex1="S_120" vertex2="S_121" vertex3="S_122" vertex4="S_123" type="ABSOLUTE"/>
+      <quadrangular vertex1="S_124" vertex2="S_125" vertex3="S_126" vertex4="S_127" type="ABSOLUTE"/>
+      <triangular vertex1="S_128" vertex2="S_129" vertex3="S_130" type="ABSOLUTE"/>
+      <triangular vertex1="S_131" vertex2="S_132" vertex3="S_133" type="ABSOLUTE"/>
+      <quadrangular vertex1="S_134" vertex2="S_135" vertex3="S_136" vertex4="S_137" type="ABSOLUTE"/>
+      <quadrangular vertex1="S_138" vertex2="S_139" vertex3="S_140" vertex4="S_141" type="ABSOLUTE"/>
+      <triangular vertex1="S_142" vertex2="S_143" vertex3="S_144" type="ABSOLUTE"/>
+      <triangular vertex1="S_145" vertex2="S_146" vertex3="S_147" type="ABSOLUTE"/>
+      <quadrangular vertex1="S_148" vertex2="S_149" vertex3="S_150" vertex4="S_151" type="ABSOLUTE"/>
+      <quadrangular vertex1="S_152" vertex2="S_153" vertex3="S_154" vertex4="S_155" type="ABSOLUTE"/>
+      <quadrangular vertex1="S_156" vertex2="S_157" vertex3="S_158" vertex4="S_159" type="ABSOLUTE"/>
+      <quadrangular vertex1="S_160" vertex2="S_161" vertex3="S_162" vertex4="S_163" type="ABSOLUTE"/>
+      <quadrangular vertex1="S_164" vertex2="S_165" vertex3="S_166" vertex4="S_167" type="ABSOLUTE"/>
+      <triangular vertex1="S_168" vertex2="S_169" vertex3="S_170" type="ABSOLUTE"/>
+      <triangular vertex1="S_171" vertex2="S_172" vertex3="S_173" type="ABSOLUTE"/>
+      <triangular vertex1="S_174" vertex2="S_175" vertex3="S_176" type="ABSOLUTE"/>
+      <triangular vertex1="S_177" vertex2="S_178" vertex3="S_179" type="ABSOLUTE"/>
+      <triangular vertex1="S_180" vertex2="S_181" vertex3="S_182" type="ABSOLUTE"/>
+      <triangular vertex1="S_183" vertex2="S_184" vertex3="S_185" type="ABSOLUTE"/>
+      <triangular vertex1="S_186" vertex2="S_187" vertex3="S_188" type="ABSOLUTE"/>
+      <triangular vertex1="S_189" vertex2="S_190" vertex3="S_191" type="ABSOLUTE"/>
+      <quadrangular vertex1="S_192" vertex2="S_193" vertex3="S_194" vertex4="S_195" type="ABSOLUTE"/>
+      <quadrangular vertex1="S_196" vertex2="S_197" vertex3="S_198" vertex4="S_199" type="ABSOLUTE"/>
+      <quadrangular vertex1="S_200" vertex2="S_201" vertex3="S_202" vertex4="S_203" type="ABSOLUTE"/>
+      <quadrangular vertex1="S_204" vertex2="S_205" vertex3="S_206" vertex4="S_207" type="ABSOLUTE"/>
+      <quadrangular vertex1="S_208" vertex2="S_209" vertex3="S_210" vertex4="S_211" type="ABSOLUTE"/>
+      <quadrangular vertex1="S_212" vertex2="S_213" vertex3="S_214" vertex4="S_215" type="ABSOLUTE"/>
+      <quadrangular vertex1="S_216" vertex2="S_217" vertex3="S_218" vertex4="S_219" type="ABSOLUTE"/>
+      <triangular vertex1="S_220" vertex2="S_221" vertex3="S_222" type="ABSOLUTE"/>
+      <triangular vertex1="S_223" vertex2="S_224" vertex3="S_225" type="ABSOLUTE"/>
+      <triangular vertex1="S_226" vertex2="S_227" vertex3="S_228" type="ABSOLUTE"/>
+      <triangular vertex1="S_229" vertex2="S_230" vertex3="S_231" type="ABSOLUTE"/>
+      <triangular vertex1="S_232" vertex2="S_233" vertex3="S_234" type="ABSOLUTE"/>
+      <triangular vertex1="S_235" vertex2="S_236" vertex3="S_237" type="ABSOLUTE"/>
+      <triangular vertex1="S_238" vertex2="S_239" vertex3="S_240" type="ABSOLUTE"/>
+      <triangular vertex1="S_241" vertex2="S_242" vertex3="S_243" type="ABSOLUTE"/>
+      <quadrangular vertex1="S_244" vertex2="S_245" vertex3="S_246" vertex4="S_247" type="ABSOLUTE"/>
+      <quadrangular vertex1="S_248" vertex2="S_249" vertex3="S_250" vertex4="S_251" type="ABSOLUTE"/>
+      <quadrangular vertex1="S_252" vertex2="S_253" vertex3="S_254" vertex4="S_255" type="ABSOLUTE"/>
+      <quadrangular vertex1="S_256" vertex2="S_257" vertex3="S_258" vertex4="S_259" type="ABSOLUTE"/>
+      <quadrangular vertex1="S_260" vertex2="S_261" vertex3="S_262" vertex4="S_263" type="ABSOLUTE"/>
+      <quadrangular vertex1="S_264" vertex2="S_265" vertex3="S_266" vertex4="S_267" type="ABSOLUTE"/>
+      <triangular vertex1="S_268" vertex2="S_269" vertex3="S_270" type="ABSOLUTE"/>
+      <triangular vertex1="S_271" vertex2="S_272" vertex3="S_273" type="ABSOLUTE"/>
+      <quadrangular vertex1="S_274" vertex2="S_275" vertex3="S_276" vertex4="S_277" type="ABSOLUTE"/>
+      <triangular vertex1="S_278" vertex2="S_279" vertex3="S_280" type="ABSOLUTE"/>
+      <triangular vertex1="S_281" vertex2="S_282" vertex3="S_283" type="ABSOLUTE"/>
+      <triangular vertex1="S_284" vertex2="S_285" vertex3="S_286" type="ABSOLUTE"/>
+      <triangular vertex1="S_287" vertex2="S_288" vertex3="S_289" type="ABSOLUTE"/>
+    </tessellated>
+  </solids>
+  <structure>
+    <volume name="Vol">
+      <materialref ref="G4_A-150_TISSUE"/>
+      <solidref ref="S"/>
+      <auxiliary auxtype="Color" auxvalue="#adb5bd00"/>
+    </volume>
+    <volume name="worldVOL">
+      <materialref ref="G4_AIR"/>
+      <solidref ref="WorldBox"/>
+      <physvol name="PV_Vol">
+        <volumeref ref="Vol"/>
+        <positionref ref="center"/>
+        <rotationref ref="identity"/>
+      </physvol>
+    </volume>
+  </structure>
+  <setup name="Default" version="1.0">
+    <world ref="worldVOL"/>
+  </setup>
+</gdml>

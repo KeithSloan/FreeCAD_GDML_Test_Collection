@@ -45,6 +45,12 @@ def case(command, what):
     return add
 
 
+# Greyed out in the menu; their code is still tested, as documents made with
+# them have to open, mesh again and export.
+DISABLED = {"TessGmshMinCommand": "TessGmshMinFeature",
+            "TessGmshMinQuadCommand": "TessGmshMinQuadFeature"}
+
+
 class Failed(Exception):
     """Nothing after this can work."""
 
@@ -210,7 +216,10 @@ class Test:
         timer.timeout.connect(answer)
         timer.start(50)
         try:
-            FreeCADGui.runCommand(command, 0)
+            if command in DISABLED:
+                self._runDisabled(command)
+            else:
+                FreeCADGui.runCommand(command, 0)
             pump(20)
         finally:
             timer.stop()
@@ -222,6 +231,15 @@ class Test:
             self.failures.append(f"unexpected dialog: {u[:200]}")
         self.unexpected = []
         return self._after(mark, hooked, quiet)
+
+    @staticmethod
+    def _runDisabled(command):
+        """FreeCAD does not run a command that is greyed out: call its code."""
+        from freecad.gdml import GDMLCommands
+        try:
+            getattr(GDMLCommands, DISABLED[command])().Activated()
+        except Exception:
+            sys.excepthook(*sys.exc_info())
 
     def press(self, button, quiet=True):
         """Press a button of a task panel."""

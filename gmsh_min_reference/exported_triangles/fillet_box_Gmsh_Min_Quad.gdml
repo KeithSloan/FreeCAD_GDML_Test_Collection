@@ -1,0 +1,895 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<gdml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://service-spi.web.cern.ch/service-spi/app/releases/GDML/schema/gdml.xsd">
+  <define>
+    <constant name="HALFPI" value="pi/2"/>
+    <constant name="PI" value="1*pi"/>
+    <constant name="TWOPI" value="2*pi"/>
+    <position name="S_0" unit="mm" x="33.01464080810547" y="-5.014638900756836" z="24.71343994140625"/>
+    <position name="S_1" unit="mm" x="31.142993927001953" y="-19.142993927001953" z="17.44112777709961"/>
+    <position name="S_2" unit="mm" x="35.741756439208984" y="-7.741755962371826" z="29.30970573425293"/>
+    <position name="S_3" unit="mm" x="33.87010955810547" y="-21.8701114654541" z="22.03739356994629"/>
+    <position name="S_4" unit="mm" x="33.86973571777344" y="-22.319225311279297" z="21.771142959594727"/>
+    <position name="S_5" unit="mm" x="31.14261817932129" y="-19.59210777282715" z="17.174877166748047"/>
+    <position name="S_6" unit="mm" x="33.98973846435547" y="-22.721790313720703" z="21.46108627319336"/>
+    <position name="S_7" unit="mm" x="31.26262092590332" y="-19.994672775268555" z="16.86482048034668"/>
+    <position name="S_8" unit="mm" x="34.22194290161133" y="-23.050369262695312" z="21.128355026245117"/>
+    <position name="S_9" unit="mm" x="31.49482536315918" y="-20.323251724243164" z="16.532089233398438"/>
+    <position name="S_10" unit="mm" x="34.55052185058594" y="-23.282573699951172" z="20.795623779296875"/>
+    <position name="S_11" unit="mm" x="31.823406219482422" y="-20.555456161499023" z="16.199357986450195"/>
+    <position name="S_12" unit="mm" x="32.22596740722656" y="-20.675458908081055" z="15.889301300048828"/>
+    <position name="S_13" unit="mm" x="34.953086853027344" y="-23.402576446533203" z="20.485567092895508"/>
+    <position name="S_14" unit="mm" x="35.402198791503906" y="-23.40220069885254" z="20.219316482543945"/>
+    <position name="S_15" unit="mm" x="32.67508316040039" y="-20.67508316040039" z="15.62304973602295"/>
+    <position name="S_16" unit="mm" x="32.83953857421875" y="-4.771390438079834" z="24.285930633544922"/>
+    <position name="S_17" unit="mm" x="30.967893600463867" y="-18.89974594116211" z="17.01361846923828"/>
+    <position name="S_18" unit="mm" x="32.79672622680664" y="-4.528775215148926" z="23.825607299804688"/>
+    <position name="S_19" unit="mm" x="30.925079345703125" y="-18.65713119506836" z="16.553295135498047"/>
+    <position name="S_20" unit="mm" x="32.88911437988281" y="-4.303327560424805" z="23.36383819580078"/>
+    <position name="S_21" unit="mm" x="31.01746940612793" y="-18.431682586669922" z="16.09152603149414"/>
+    <position name="S_22" unit="mm" x="33.110408782958984" y="-4.110410213470459" z="22.932092666625977"/>
+    <position name="S_23" unit="mm" x="31.238765716552734" y="-18.238765716552734" z="15.659780502319336"/>
+    <position name="S_24" unit="mm" x="33.445533752441406" y="-3.9631712436676025" z="22.55979347229004"/>
+    <position name="S_25" unit="mm" x="31.573888778686523" y="-18.09152603149414" z="15.287481307983398"/>
+    <position name="S_26" unit="mm" x="33.87164306640625" y="-3.8716444969177246" z="22.27231216430664"/>
+    <position name="S_27" unit="mm" x="32.0" y="-18.0" z="15.0"/>
+    <position name="S_28" unit="mm" x="36.037208557128906" y="-7.96906042098999" z="29.675264358520508"/>
+    <position name="S_29" unit="mm" x="34.165565490722656" y="-22.097415924072266" z="22.4029541015625"/>
+    <position name="S_30" unit="mm" x="36.43288040161133" y="-8.164931297302246" z="29.953962326049805"/>
+    <position name="S_31" unit="mm" x="34.56123733520508" y="-22.29328727722168" z="22.681650161743164"/>
+    <position name="S_32" unit="mm" x="36.90180587768555" y="-8.316019058227539" z="30.12680435180664"/>
+    <position name="S_33" unit="mm" x="35.0301628112793" y="-22.444374084472656" z="22.854494094848633"/>
+    <position name="S_34" unit="mm" x="37.41202926635742" y="-8.412029266357422" z="30.18201446533203"/>
+    <position name="S_35" unit="mm" x="35.54038619995117" y="-22.54038429260254" z="22.90970230102539"/>
+    <position name="S_36" unit="mm" x="37.92877960205078" y="-8.446416854858398" z="30.115827560424805"/>
+    <position name="S_37" unit="mm" x="36.057132720947266" y="-22.574771881103516" z="22.843517303466797"/>
+    <position name="S_38" unit="mm" x="38.416839599609375" y="-8.416839599609375" z="29.932756423950195"/>
+    <position name="S_39" unit="mm" x="36.545196533203125" y="-22.545194625854492" z="22.660444259643555"/>
+    <position name="S_40" unit="mm" x="33.13536834716797" y="-4.549581050872803" z="24.917741775512695"/>
+    <position name="S_41" unit="mm" x="35.862483978271484" y="-7.276698112487793" z="29.514007568359375"/>
+    <position name="S_42" unit="mm" x="33.368221282958984" y="-4.1002726554870605" z="25.046171188354492"/>
+    <position name="S_43" unit="mm" x="36.0953369140625" y="-6.827389717102051" z="29.642436981201172"/>
+    <position name="S_44" unit="mm" x="33.69733428955078" y="-3.6973328590393066" z="25.089975357055664"/>
+    <position name="S_45" unit="mm" x="36.4244499206543" y="-6.424449920654297" z="29.686243057250977"/>
+    <position name="S_46" unit="mm" x="34.10027313232422" y="-3.3682217597961426" z="25.046171188354492"/>
+    <position name="S_47" unit="mm" x="36.827388763427734" y="-6.095338821411133" z="29.642436981201172"/>
+    <position name="S_48" unit="mm" x="34.54957962036133" y="-3.1353676319122314" z="24.917741775512695"/>
+    <position name="S_49" unit="mm" x="37.27669906616211" y="-5.862484455108643" z="29.514007568359375"/>
+    <position name="S_50" unit="mm" x="37.741756439208984" y="-5.741755962371826" z="29.30970573425293"/>
+    <position name="S_51" unit="mm" x="35.01464080810547" y="-3.014638900756836" z="24.71343994140625"/>
+    <position name="S_52" unit="mm" x="32.447776794433594" y="-20.37963104248047" z="15.257491111755371"/>
+    <position name="S_53" unit="mm" x="31.494163513183594" y="-18.201269149780273" z="15.308491706848145"/>
+    <position name="S_54" unit="mm" x="31.525413513183594" y="-18.35666847229004" z="15.197747230529785"/>
+    <position name="S_55" unit="mm" x="31.60747528076172" y="-18.481508255004883" z="15.07498550415039"/>
+    <position name="S_56" unit="mm" x="31.14386749267578" y="-18.625173568725586" z="15.63565731048584"/>
+    <position name="S_57" unit="mm" x="31.732315063476562" y="-18.563570022583008" z="14.952224731445312"/>
+    <position name="S_58" unit="mm" x="31.25297737121582" y="-18.895017623901367" z="15.410811424255371"/>
+    <position name="S_59" unit="mm" x="30.933940887451172" y="-18.78516960144043" z="16.242876052856445"/>
+    <position name="S_60" unit="mm" x="31.887712478637695" y="-18.594820022583008" z="14.841479301452637"/>
+    <position name="S_61" unit="mm" x="31.970422744750977" y="-18.488059997558594" z="14.816927909851074"/>
+    <position name="S_62" unit="mm" x="32.00481033325195" y="-19.004810333251953" z="14.750741958618164"/>
+    <position name="S_63" unit="mm" x="31.452205657958984" y="-19.0942440032959" z="15.174394607543945"/>
+    <position name="S_64" unit="mm" x="31.015756607055664" y="-19.192007064819336" z="15.952943801879883"/>
+    <position name="S_65" unit="mm" x="31.722049713134766" y="-19.203353881835938" z="14.949548721313477"/>
+    <position name="S_66" unit="mm" x="32.1008186340332" y="-19.515033721923828" z="14.805951118469238"/>
+    <position name="S_67" unit="mm" x="31.2305965423584" y="-19.518842697143555" z="15.631549835205078"/>
+    <position name="S_68" unit="mm" x="30.961971282958984" y="-19.35877227783203" z="16.61372184753418"/>
+    <position name="S_69" unit="mm" x="31.557432174682617" y="-19.73368263244629" z="15.310155868530273"/>
+    <position name="S_70" unit="mm" x="31.138513565063477" y="-19.79538917541504" z="16.24991226196289"/>
+    <position name="S_71" unit="mm" x="31.96426773071289" y="-19.81549835205078" z="15.020222663879395"/>
+    <position name="S_72" unit="mm" x="32.25190734863281" y="-19.983959197998047" z="14.978793144226074"/>
+    <position name="S_73" unit="mm" x="31.46087074279785" y="-20.117746353149414" z="15.867382049560547"/>
+    <position name="S_74" unit="mm" x="31.89748764038086" y="-20.29429054260254" z="15.503573417663574"/>
+    <position name="S_75" unit="mm" x="35.645450592041016" y="-23.577301025390625" z="20.646825790405273"/>
+    <position name="S_76" unit="mm" x="35.950374603271484" y="-22.657482147216797" z="22.8189640045166"/>
+    <position name="S_77" unit="mm" x="35.981624603271484" y="-22.81287956237793" z="22.708219528198242"/>
+    <position name="S_78" unit="mm" x="36.06368637084961" y="-22.937719345092773" z="22.585458755493164"/>
+    <position name="S_79" unit="mm" x="35.34183883666992" y="-22.823144912719727" z="22.710895538330078"/>
+    <position name="S_80" unit="mm" x="36.18852615356445" y="-23.0197811126709" z="22.462697982788086"/>
+    <position name="S_81" unit="mm" x="35.450950622558594" y="-23.092988967895508" z="22.48604965209961"/>
+    <position name="S_82" unit="mm" x="34.729698181152344" y="-22.5809268951416" z="22.640222549438477"/>
+    <position name="S_83" unit="mm" x="36.34392547607422" y="-23.0510311126709" z="22.351951599121094"/>
+    <position name="S_84" unit="mm" x="36.45366668701172" y="-22.97130584716797" z="22.372962951660156"/>
+    <position name="S_85" unit="mm" x="36.306427001953125" y="-23.306428909301758" z="22.00066375732422"/>
+    <position name="S_86" unit="mm" x="35.650177001953125" y="-23.292217254638672" z="22.2496337890625"/>
+    <position name="S_87" unit="mm" x="34.8115119934082" y="-22.987762451171875" z="22.35028839111328"/>
+    <position name="S_88" unit="mm" x="35.920021057128906" y="-23.40132713317871" z="22.02478790283203"/>
+    <position name="S_89" unit="mm" x="36.11351013183594" y="-23.527725219726562" z="21.568918228149414"/>
+    <position name="S_90" unit="mm" x="35.02635192871094" y="-23.314598083496094" z="22.028894424438477"/>
+    <position name="S_91" unit="mm" x="34.25090408325195" y="-22.647706985473633" z="22.156869888305664"/>
+    <position name="S_92" unit="mm" x="35.353187561035156" y="-23.529438018798828" z="21.707500457763672"/>
+    <position name="S_93" unit="mm" x="34.42744827270508" y="-23.08432388305664" z="21.793062210083008"/>
+    <position name="S_94" unit="mm" x="35.76002502441406" y="-23.61125373840332" z="21.41756820678711"/>
+    <position name="S_95" unit="mm" x="35.888065338134766" y="-23.620115280151367" z="21.107149124145508"/>
+    <position name="S_96" unit="mm" x="34.74980545043945" y="-23.406681060791016" z="21.410531997680664"/>
+    <position name="S_97" unit="mm" x="35.18642044067383" y="-23.58322525024414" z="21.046724319458008"/>
+    <position name="S_98" unit="mm" x="58.36077880859375" y="-20.36077880859375" z="8.401810646057129"/>
+    <position name="S_99" unit="mm" x="55.63365936279297" y="-17.6336612701416" z="3.8055434226989746"/>
+    <position name="S_100" unit="mm" x="56.830223083496094" y="-0.8302221894264221" z="10.454805374145508"/>
+    <position name="S_101" unit="mm" x="54.95857620239258" y="-14.958578109741211" z="3.1824936866760254"/>
+    <position name="S_102" unit="mm" x="34.77138900756836" y="-2.839538812637329" z="24.285930633544922"/>
+    <position name="S_103" unit="mm" x="33.388427734375" y="-3.902169942855835" z="22.668691635131836"/>
+    <position name="S_104" unit="mm" x="33.462703704833984" y="-3.732792615890503" z="22.72511863708496"/>
+    <position name="S_105" unit="mm" x="33.581363677978516" y="-3.581362247467041" z="22.74456214904785"/>
+    <position name="S_106" unit="mm" x="33.100502014160156" y="-3.8552639484405518" z="23.238197326660156"/>
+    <position name="S_107" unit="mm" x="33.732791900634766" y="-3.4627017974853516" z="22.72511863708496"/>
+    <position name="S_108" unit="mm" x="33.28628158569336" y="-3.5463545322418213" z="23.31125259399414"/>
+    <position name="S_109" unit="mm" x="32.864803314208984" y="-4.2098002433776855" z="23.745281219482422"/>
+    <position name="S_110" unit="mm" x="33.90216827392578" y="-3.3884267807006836" z="22.668691635131836"/>
+    <position name="S_111" unit="mm" x="33.963172912597656" y="-3.445533275604248" z="22.55979347229004"/>
+    <position name="S_112" unit="mm" x="34.110408782958984" y="-3.110410451889038" z="22.932092666625977"/>
+    <position name="S_113" unit="mm" x="33.546356201171875" y="-3.286281108856201" z="23.31125259399414"/>
+    <position name="S_114" unit="mm" x="33.05925750732422" y="-3.766364574432373" z="23.893009185791016"/>
+    <position name="S_115" unit="mm" x="33.855262756347656" y="-3.100501298904419" z="23.238197326660156"/>
+    <position name="S_116" unit="mm" x="34.30332565307617" y="-2.8891139030456543" z="23.36383819580078"/>
+    <position name="S_117" unit="mm" x="33.36991500854492" y="-3.3699147701263428" z="23.94391441345215"/>
+    <position name="S_118" unit="mm" x="32.97113037109375" y="-4.192362308502197" z="24.420352935791016"/>
+    <position name="S_119" unit="mm" x="33.76636505126953" y="-3.059257984161377" z="23.893009185791016"/>
+    <position name="S_120" unit="mm" x="33.271728515625" y="-3.6925363540649414" z="24.53856086730957"/>
+    <position name="S_121" unit="mm" x="34.209800720214844" y="-2.8648030757904053" z="23.745281219482422"/>
+    <position name="S_122" unit="mm" x="34.52877426147461" y="-2.796724557876587" z="23.825607299804688"/>
+    <position name="S_123" unit="mm" x="33.692535400390625" y="-3.271728515625" z="24.53856086730957"/>
+    <position name="S_124" unit="mm" x="34.19236373901367" y="-2.971130609512329" z="24.420352935791016"/>
+    <position name="S_125" unit="mm" x="61.37541580200195" y="-5.3754167556762695" z="18.115249633789062"/>
+    <position name="S_126" unit="mm" x="59.5037727355957" y="-19.503772735595703" z="10.842938423156738"/>
+    <position name="S_127" unit="mm" x="38.446414947509766" y="-7.928778648376465" z="30.115827560424805"/>
+    <position name="S_128" unit="mm" x="37.2352294921875" y="-5.943542003631592" z="29.616727828979492"/>
+    <position name="S_129" unit="mm" x="37.371578216552734" y="-6.020138263702393" z="29.730443954467773"/>
+    <position name="S_130" unit="mm" x="37.54304122924805" y="-6.077945709228516" z="29.798620223999023"/>
+    <position name="S_131" unit="mm" x="36.87493896484375" y="-6.374939441680908" z="29.922544479370117"/>
+    <position name="S_132" unit="mm" x="37.73283767700195" y="-6.111305236816406" z="29.814584732055664"/>
+    <position name="S_133" unit="mm" x="37.17133712768555" y="-6.504357814788818" z="30.097692489624023"/>
+    <position name="S_134" unit="mm" x="36.34919357299805" y="-6.771735191345215" z="29.85525894165039"/>
+    <position name="S_135" unit="mm" x="37.92238235473633" y="-6.116951942443848" z="29.776771545410156"/>
+    <position name="S_136" unit="mm" x="37.969058990478516" y="-6.0372090339660645" z="29.675264358520508"/>
+    <position name="S_137" unit="mm" x="38.16493225097656" y="-6.432880401611328" z="29.953962326049805"/>
+    <position name="S_138" unit="mm" x="37.519195556640625" y="-6.592143535614014" z="30.178712844848633"/>
+    <position name="S_139" unit="mm" x="36.70615768432617" y="-6.972267150878906" z="30.152973175048828"/>
+    <position name="S_140" unit="mm" x="37.884464263916016" y="-6.629703044891357" z="30.157672882080078"/>
+    <position name="S_141" unit="mm" x="38.31602096557617" y="-6.901805877685547" z="30.12680435180664"/>
+    <position name="S_142" unit="mm" x="37.15505599975586" y="-7.123608589172363" z="30.33146095275879"/>
+    <position name="S_143" unit="mm" x="36.249855041503906" y="-7.440837383270264" z="29.954078674316406"/>
+    <position name="S_144" unit="mm" x="37.65194320678711" y="-7.210945129394531" z="30.373254776000977"/>
+    <position name="S_145" unit="mm" x="36.729434967041016" y="-7.650240898132324" z="30.237472534179688"/>
+    <position name="S_146" unit="mm" x="38.1481819152832" y="-7.2257280349731445" z="30.274259567260742"/>
+    <position name="S_147" unit="mm" x="38.41202926635742" y="-7.412028789520264" z="30.18201446533203"/>
+    <position name="S_148" unit="mm" x="37.29228210449219" y="-7.792281150817871" z="30.36856460571289"/>
+    <position name="S_149" unit="mm" x="37.88330078125" y="-7.853053569793701" z="30.334522247314453"/>
+    <position name="S_150" unit="mm" x="60.70033264160156" y="-2.700333595275879" z="17.492198944091797"/>
+    <position name="S_151" unit="mm" x="57.97321701049805" y="0.026783272624015808" z="12.895933151245117"/>
+    <position name="S_152" unit="mm" x="55.40635681152344" y="-17.338207244873047" z="3.4399845600128174"/>
+    <position name="S_153" unit="mm" x="55.210487365722656" y="-16.942537307739258" z="3.161287307739258"/>
+    <position name="S_154" unit="mm" x="55.05939865112305" y="-16.47361183166504" z="2.9884443283081055"/>
+    <position name="S_155" unit="mm" x="54.96338653564453" y="-15.963388442993164" z="2.9332351684570312"/>
+    <position name="S_156" unit="mm" x="54.92900085449219" y="-15.446638107299805" z="2.9994215965270996"/>
+    <position name="S_157" unit="mm" x="58.604026794433594" y="-20.535877227783203" z="8.82931900024414"/>
+    <position name="S_158" unit="mm" x="58.846641540527344" y="-20.578691482543945" z="9.289642333984375"/>
+    <position name="S_159" unit="mm" x="59.07209014892578" y="-20.486303329467773" z="9.751412391662598"/>
+    <position name="S_160" unit="mm" x="59.26500701904297" y="-20.26500701904297" z="10.183157920837402"/>
+    <position name="S_161" unit="mm" x="59.41224670410156" y="-19.92988395690918" z="10.55545711517334"/>
+    <position name="S_162" unit="mm" x="60.36077880859375" y="-18.36077880859375" z="8.401810646057129"/>
+    <position name="S_163" unit="mm" x="60.24005126953125" y="-18.825836181640625" z="8.197507858276367"/>
+    <position name="S_164" unit="mm" x="57.63365936279297" y="-15.633661270141602" z="3.8055434226989746"/>
+    <position name="S_165" unit="mm" x="57.51293182373047" y="-16.098718643188477" z="3.6012415885925293"/>
+    <position name="S_166" unit="mm" x="60.00719451904297" y="-19.275144577026367" z="8.06907844543457"/>
+    <position name="S_167" unit="mm" x="57.28007888793945" y="-16.54802703857422" z="3.4728121757507324"/>
+    <position name="S_168" unit="mm" x="59.67808532714844" y="-19.678083419799805" z="8.025274276733398"/>
+    <position name="S_169" unit="mm" x="56.950965881347656" y="-16.95096778869629" z="3.4290072917938232"/>
+    <position name="S_170" unit="mm" x="59.275142669677734" y="-20.00719451904297" z="8.06907844543457"/>
+    <position name="S_171" unit="mm" x="56.54802703857422" y="-17.280078887939453" z="3.4728121757507324"/>
+    <position name="S_172" unit="mm" x="56.09872055053711" y="-17.51293182373047" z="3.6012415885925293"/>
+    <position name="S_173" unit="mm" x="58.825836181640625" y="-20.240049362182617" z="8.197507858276367"/>
+    <position name="S_174" unit="mm" x="57.7299690246582" y="0.20188336074352264" z="12.468424797058105"/>
+    <position name="S_175" unit="mm" x="57.48735427856445" y="0.2446976602077484" z="12.008100509643555"/>
+    <position name="S_176" unit="mm" x="57.261905670166016" y="0.15230843424797058" z="11.546331405639648"/>
+    <position name="S_177" unit="mm" x="57.06898880004883" y="-0.0689881220459938" z="11.114585876464844"/>
+    <position name="S_178" unit="mm" x="56.921749114990234" y="-0.40411102771759033" z="10.742286682128906"/>
+    <position name="S_179" unit="mm" x="59.20985412597656" y="-1.278000831604004" z="10.712296485900879"/>
+    <position name="S_180" unit="mm" x="57.33820724487305" y="-15.406356811523438" z="3.4399845600128174"/>
+    <position name="S_181" unit="mm" x="59.505306243896484" y="-1.5053056478500366" z="11.077855110168457"/>
+    <position name="S_182" unit="mm" x="58.81418228149414" y="-1.0821301937103271" z="10.433598518371582"/>
+    <position name="S_183" unit="mm" x="56.942535400390625" y="-15.210485458374023" z="3.161287307739258"/>
+    <position name="S_184" unit="mm" x="58.34525680541992" y="-0.9310420155525208" z="10.260756492614746"/>
+    <position name="S_185" unit="mm" x="56.473609924316406" y="-15.05939769744873" z="2.9884443283081055"/>
+    <position name="S_186" unit="mm" x="57.83503341674805" y="-0.83503258228302" z="10.205546379089355"/>
+    <position name="S_187" unit="mm" x="55.96338653564453" y="-14.963388442993164" z="2.9332351684570312"/>
+    <position name="S_188" unit="mm" x="57.31828308105469" y="-0.8006448149681091" z="10.271733283996582"/>
+    <position name="S_189" unit="mm" x="55.44664001464844" y="-14.928999900817871" z="2.9994215965270996"/>
+    <position name="S_190" unit="mm" x="60.92763900756836" y="-2.995786666870117" z="17.857759475708008"/>
+    <position name="S_191" unit="mm" x="61.12350845336914" y="-3.39145827293396" z="18.136455535888672"/>
+    <position name="S_192" unit="mm" x="61.27459716796875" y="-3.8603837490081787" z="18.30929946899414"/>
+    <position name="S_193" unit="mm" x="61.37060546875" y="-4.370606422424316" z="18.3645076751709"/>
+    <position name="S_194" unit="mm" x="61.40499496459961" y="-4.887356281280518" z="18.298320770263672"/>
+    <position name="S_195" unit="mm" x="62.40752410888672" y="-4.47567081451416" z="16.10163116455078"/>
+    <position name="S_196" unit="mm" x="60.5358772277832" y="-18.604026794433594" z="8.82931900024414"/>
+    <position name="S_197" unit="mm" x="62.232421875" y="-4.232422351837158" z="15.674121856689453"/>
+    <position name="S_198" unit="mm" x="62.45033645629883" y="-4.718286037445068" z="16.561954498291016"/>
+    <position name="S_199" unit="mm" x="60.57869338989258" y="-18.846641540527344" z="9.289642333984375"/>
+    <position name="S_200" unit="mm" x="62.357948303222656" y="-4.943734169006348" z="17.023723602294922"/>
+    <position name="S_201" unit="mm" x="60.48630142211914" y="-19.07209014892578" z="9.751412391662598"/>
+    <position name="S_202" unit="mm" x="62.13665008544922" y="-5.136651039123535" z="17.455469131469727"/>
+    <position name="S_203" unit="mm" x="60.26500701904297" y="-19.26500701904297" z="10.183157920837402"/>
+    <position name="S_204" unit="mm" x="61.80152893066406" y="-5.283890247344971" z="17.827768325805664"/>
+    <position name="S_205" unit="mm" x="59.92988204956055" y="-19.41224479675293" z="10.55545711517334"/>
+    <position name="S_206" unit="mm" x="59.505680084228516" y="-1.0561915636062622" z="11.344106674194336"/>
+    <position name="S_207" unit="mm" x="62.2327995300293" y="-3.783308267593384" z="15.940373420715332"/>
+    <position name="S_208" unit="mm" x="59.385677337646484" y="-0.6536275148391724" z="11.654162406921387"/>
+    <position name="S_209" unit="mm" x="62.112796783447266" y="-3.380744457244873" z="16.250429153442383"/>
+    <position name="S_210" unit="mm" x="59.153472900390625" y="-0.3250476121902466" z="11.986893653869629"/>
+    <position name="S_211" unit="mm" x="61.880592346191406" y="-3.0521645545959473" z="16.583160400390625"/>
+    <position name="S_212" unit="mm" x="58.824893951416016" y="-0.09284403920173645" z="12.319625854492188"/>
+    <position name="S_213" unit="mm" x="61.5520133972168" y="-2.819960832595825" z="16.915891647338867"/>
+    <position name="S_214" unit="mm" x="58.42232894897461" y="0.02715892158448696" z="12.629681587219238"/>
+    <position name="S_215" unit="mm" x="61.14944839477539" y="-2.699957847595215" z="17.225948333740234"/>
+    <position name="S_216" unit="mm" x="55.53077697753906" y="-15.017035484313965" z="2.9360854625701904"/>
+    <position name="S_217" unit="mm" x="55.456504821777344" y="-15.186412811279297" z="2.8796582221984863"/>
+    <position name="S_218" unit="mm" x="55.33784484863281" y="-15.33784294128418" z="2.8602147102355957"/>
+    <position name="S_219" unit="mm" x="56.076942443847656" y="-15.322179794311523" z="2.801814317703247"/>
+    <position name="S_220" unit="mm" x="55.1864128112793" y="-15.456502914428711" z="2.8796582221984863"/>
+    <position name="S_221" unit="mm" x="55.89116287231445" y="-15.631089210510254" z="2.728757619857788"/>
+    <position name="S_222" unit="mm" x="56.71485900878906" y="-15.369860649108887" z="2.972623348236084"/>
+    <position name="S_223" unit="mm" x="55.01703643798828" y="-15.530778884887695" z="2.9360854625701904"/>
+    <position name="S_224" unit="mm" x="55.63108825683594" y="-15.891162872314453" z="2.728757619857788"/>
+    <position name="S_225" unit="mm" x="56.52040100097656" y="-15.8132963180542" z="2.824894905090332"/>
+    <position name="S_226" unit="mm" x="55.322181701660156" y="-16.076942443847656" z="2.801814317703247"/>
+    <position name="S_227" unit="mm" x="56.209747314453125" y="-16.209745407104492" z="2.773991107940674"/>
+    <position name="S_228" unit="mm" x="57.115352630615234" y="-15.894121170043945" z="3.151747703552246"/>
+    <position name="S_229" unit="mm" x="55.813297271728516" y="-16.520402908325195" z="2.824894905090332"/>
+    <position name="S_230" unit="mm" x="56.814754486083984" y="-16.39394760131836" z="3.033539295196533"/>
+    <position name="S_231" unit="mm" x="55.3698616027832" y="-16.71485710144043" z="2.972623348236084"/>
+    <position name="S_232" unit="mm" x="56.39394760131836" y="-16.814754486083984" z="3.033539295196533"/>
+    <position name="S_233" unit="mm" x="55.89411926269531" y="-17.115352630615234" z="3.151747703552246"/>
+    <position name="S_234" unit="mm" x="59.98699188232422" y="-19.473247528076172" z="10.446557998657227"/>
+    <position name="S_235" unit="mm" x="59.912715911865234" y="-19.642623901367188" z="10.390130996704102"/>
+    <position name="S_236" unit="mm" x="59.7940559387207" y="-19.79405403137207" z="10.370687484741211"/>
+    <position name="S_237" unit="mm" x="60.27491760253906" y="-19.520153045654297" z="9.877053260803223"/>
+    <position name="S_238" unit="mm" x="59.64262390136719" y="-19.912715911865234" z="10.390130996704102"/>
+    <position name="S_239" unit="mm" x="60.089134216308594" y="-19.82906150817871" z="9.803996086120605"/>
+    <position name="S_240" unit="mm" x="60.51061248779297" y="-19.165616989135742" z="9.36996841430664"/>
+    <position name="S_241" unit="mm" x="59.47324752807617" y="-19.986989974975586" z="10.446557998657227"/>
+    <position name="S_242" unit="mm" x="59.829063415527344" y="-20.089136123657227" z="9.803996086120605"/>
+    <position name="S_243" unit="mm" x="60.316158294677734" y="-19.609052658081055" z="9.22223949432373"/>
+    <position name="S_244" unit="mm" x="59.5201530456543" y="-20.27491569519043" z="9.877053260803223"/>
+    <position name="S_245" unit="mm" x="60.00550079345703" y="-20.005502700805664" z="9.17133617401123"/>
+    <position name="S_246" unit="mm" x="60.4042854309082" y="-19.183053970336914" z="8.694897651672363"/>
+    <position name="S_247" unit="mm" x="59.60905075073242" y="-20.316158294677734" z="9.22223949432373"/>
+    <position name="S_248" unit="mm" x="60.10368728637695" y="-19.682880401611328" z="8.576688766479492"/>
+    <position name="S_249" unit="mm" x="59.16561508178711" y="-20.5106143951416" z="9.36996841430664"/>
+    <position name="S_250" unit="mm" x="59.68288040161133" y="-20.103689193725586" z="8.576688766479492"/>
+    <position name="S_251" unit="mm" x="59.18305587768555" y="-20.404287338256836" z="8.694897651672363"/>
+    <position name="S_252" unit="mm" x="57.42504119873047" y="-0.7179353833198547" z="10.296284675598145"/>
+    <position name="S_253" unit="mm" x="57.39379119873047" y="-0.5625375509262085" z="10.407029151916504"/>
+    <position name="S_254" unit="mm" x="57.311729431152344" y="-0.43769773840904236" z="10.529790878295898"/>
+    <position name="S_255" unit="mm" x="58.03357696533203" y="-0.5522714853286743" z="10.404354095458984"/>
+    <position name="S_256" unit="mm" x="57.1868896484375" y="-0.3556360602378845" z="10.652552604675293"/>
+    <position name="S_257" unit="mm" x="57.92446517944336" y="-0.2824273705482483" z="10.629199981689453"/>
+    <position name="S_258" unit="mm" x="58.645721435546875" y="-0.7944904565811157" z="10.475027084350586"/>
+    <position name="S_259" unit="mm" x="57.031490325927734" y="-0.32438531517982483" z="10.763297080993652"/>
+    <position name="S_260" unit="mm" x="57.72523880004883" y="-0.08319951593875885" z="10.865616798400879"/>
+    <position name="S_261" unit="mm" x="58.56390380859375" y="-0.387653648853302" z="10.764961242675781"/>
+    <position name="S_262" unit="mm" x="57.45539474487305" y="0.025910314172506332" z="11.090462684631348"/>
+    <position name="S_263" unit="mm" x="58.349063873291016" y="-0.06081867218017578" z="11.086355209350586"/>
+    <position name="S_264" unit="mm" x="59.12451171875" y="-0.727710485458374" z="10.958378791809082"/>
+    <position name="S_265" unit="mm" x="58.0222282409668" y="0.15402157604694366" z="11.407748222351074"/>
+    <position name="S_266" unit="mm" x="58.947967529296875" y="-0.29109352827072144" z="11.322187423706055"/>
+    <position name="S_267" unit="mm" x="57.61539077758789" y="0.23583705723285675" z="11.69768238067627"/>
+    <position name="S_268" unit="mm" x="58.6256103515625" y="0.03126392513513565" z="11.704717636108398"/>
+    <position name="S_269" unit="mm" x="58.188995361328125" y="0.20780733227729797" z="12.068526268005371"/>
+    <position name="S_270" unit="mm" x="61.271846771240234" y="-2.759307622909546" z="17.244319915771484"/>
+    <position name="S_271" unit="mm" x="61.302669525146484" y="-2.8498833179473877" z="17.412355422973633"/>
+    <position name="S_272" unit="mm" x="61.27341079711914" y="-2.93428111076355" z="17.58384895324707"/>
+    <position name="S_273" unit="mm" x="61.808013916015625" y="-3.071946859359741" z="17.088703155517578"/>
+    <position name="S_274" unit="mm" x="61.18693542480469" y="-3.004239559173584" z="17.74201774597168"/>
+    <position name="S_275" unit="mm" x="61.80952072143555" y="-3.2404308319091797" z="17.415637969970703"/>
+    <position name="S_276" unit="mm" x="62.13010787963867" y="-3.3564257621765137" z="16.585004806518555"/>
+    <position name="S_277" unit="mm" x="61.05170440673828" y="-3.052910327911377" z="17.87137794494629"/>
+    <position name="S_278" unit="mm" x="61.69807815551758" y="-3.3890621662139893" z="17.733074188232422"/>
+    <position name="S_279" unit="mm" x="62.2108039855957" y="-3.5935561656951904" z="17.02492332458496"/>
+    <position name="S_280" unit="mm" x="61.484596252441406" y="-3.503291606903076" z="18.009939193725586"/>
+    <position name="S_281" unit="mm" x="62.13420486450195" y="-3.814512252807617" z="17.47390365600586"/>
+    <position name="S_282" unit="mm" x="62.403236389160156" y="-3.9761853218078613" z="16.49210548400879"/>
+    <position name="S_283" unit="mm" x="61.907806396484375" y="-3.9976656436920166" z="17.88799285888672"/>
+    <position name="S_284" unit="mm" x="62.40567398071289" y="-4.248798370361328" z="17.021099090576172"/>
+    <position name="S_285" unit="mm" x="61.553775787353516" y="-4.125087738037109" z="18.226659774780273"/>
+    <position name="S_286" unit="mm" x="62.22535705566406" y="-4.489288806915283" z="17.53472137451172"/>
+    <position name="S_287" unit="mm" x="61.87993621826172" y="-4.674116134643555" z="17.982696533203125"/>
+    <position name="center" x="0" y="0" z="0" unit="mm"/>
+    <rotation name="identity" x="0" y="0" z="0"/>
+  </define>
+  <materials/>
+  <solids>
+    <box name="WorldBox" x="400.0" y="400.0" z="400.0" lunit="mm"/>
+    <tessellated name="S">
+      <triangular vertex1="S_53" vertex2="S_23" vertex3="S_25" type="ABSOLUTE"/>
+      <triangular vertex1="S_25" vertex2="S_27" vertex3="S_53" type="ABSOLUTE"/>
+      <triangular vertex1="S_61" vertex2="S_62" vertex3="S_60" type="ABSOLUTE"/>
+      <triangular vertex1="S_60" vertex2="S_27" vertex3="S_61" type="ABSOLUTE"/>
+      <triangular vertex1="S_37" vertex2="S_35" vertex3="S_76" type="ABSOLUTE"/>
+      <triangular vertex1="S_76" vertex2="S_39" vertex3="S_37" type="ABSOLUTE"/>
+      <triangular vertex1="S_83" vertex2="S_85" vertex3="S_84" type="ABSOLUTE"/>
+      <triangular vertex1="S_84" vertex2="S_39" vertex3="S_83" type="ABSOLUTE"/>
+      <triangular vertex1="S_24" vertex2="S_22" vertex3="S_103" type="ABSOLUTE"/>
+      <triangular vertex1="S_103" vertex2="S_26" vertex3="S_24" type="ABSOLUTE"/>
+      <triangular vertex1="S_110" vertex2="S_112" vertex3="S_111" type="ABSOLUTE"/>
+      <triangular vertex1="S_111" vertex2="S_26" vertex3="S_110" type="ABSOLUTE"/>
+      <triangular vertex1="S_49" vertex2="S_47" vertex3="S_128" type="ABSOLUTE"/>
+      <triangular vertex1="S_128" vertex2="S_50" vertex3="S_49" type="ABSOLUTE"/>
+      <triangular vertex1="S_135" vertex2="S_137" vertex3="S_136" type="ABSOLUTE"/>
+      <triangular vertex1="S_136" vertex2="S_50" vertex3="S_135" type="ABSOLUTE"/>
+      <triangular vertex1="S_189" vertex2="S_187" vertex3="S_216" type="ABSOLUTE"/>
+      <triangular vertex1="S_216" vertex2="S_101" vertex3="S_189" type="ABSOLUTE"/>
+      <triangular vertex1="S_223" vertex2="S_155" vertex3="S_156" type="ABSOLUTE"/>
+      <triangular vertex1="S_156" vertex2="S_101" vertex3="S_223" type="ABSOLUTE"/>
+      <triangular vertex1="S_234" vertex2="S_203" vertex3="S_205" type="ABSOLUTE"/>
+      <triangular vertex1="S_205" vertex2="S_126" vertex3="S_234" type="ABSOLUTE"/>
+      <triangular vertex1="S_161" vertex2="S_160" vertex3="S_241" type="ABSOLUTE"/>
+      <triangular vertex1="S_241" vertex2="S_126" vertex3="S_161" type="ABSOLUTE"/>
+      <triangular vertex1="S_252" vertex2="S_186" vertex3="S_188" type="ABSOLUTE"/>
+      <triangular vertex1="S_188" vertex2="S_100" vertex3="S_252" type="ABSOLUTE"/>
+      <triangular vertex1="S_178" vertex2="S_177" vertex3="S_259" type="ABSOLUTE"/>
+      <triangular vertex1="S_259" vertex2="S_100" vertex3="S_178" type="ABSOLUTE"/>
+      <triangular vertex1="S_270" vertex2="S_213" vertex3="S_215" type="ABSOLUTE"/>
+      <triangular vertex1="S_215" vertex2="S_150" vertex3="S_270" type="ABSOLUTE"/>
+      <triangular vertex1="S_190" vertex2="S_191" vertex3="S_277" type="ABSOLUTE"/>
+      <triangular vertex1="S_277" vertex2="S_150" vertex3="S_190" type="ABSOLUTE"/>
+      <triangular vertex1="S_0" vertex2="S_1" vertex3="S_3" type="ABSOLUTE"/>
+      <triangular vertex1="S_0" vertex2="S_3" vertex3="S_2" type="ABSOLUTE"/>
+      <triangular vertex1="S_3" vertex2="S_1" vertex3="S_5" type="ABSOLUTE"/>
+      <triangular vertex1="S_3" vertex2="S_5" vertex3="S_4" type="ABSOLUTE"/>
+      <triangular vertex1="S_7" vertex2="S_6" vertex3="S_4" type="ABSOLUTE"/>
+      <triangular vertex1="S_7" vertex2="S_4" vertex3="S_5" type="ABSOLUTE"/>
+      <triangular vertex1="S_9" vertex2="S_8" vertex3="S_6" type="ABSOLUTE"/>
+      <triangular vertex1="S_9" vertex2="S_6" vertex3="S_7" type="ABSOLUTE"/>
+      <triangular vertex1="S_11" vertex2="S_12" vertex3="S_13" type="ABSOLUTE"/>
+      <triangular vertex1="S_11" vertex2="S_13" vertex3="S_10" type="ABSOLUTE"/>
+      <triangular vertex1="S_15" vertex2="S_14" vertex3="S_12" type="ABSOLUTE"/>
+      <triangular vertex1="S_14" vertex2="S_13" vertex3="S_12" type="ABSOLUTE"/>
+      <triangular vertex1="S_17" vertex2="S_1" vertex3="S_16" type="ABSOLUTE"/>
+      <triangular vertex1="S_1" vertex2="S_0" vertex3="S_16" type="ABSOLUTE"/>
+      <triangular vertex1="S_19" vertex2="S_17" vertex3="S_18" type="ABSOLUTE"/>
+      <triangular vertex1="S_17" vertex2="S_16" vertex3="S_18" type="ABSOLUTE"/>
+      <triangular vertex1="S_23" vertex2="S_21" vertex3="S_20" type="ABSOLUTE"/>
+      <triangular vertex1="S_23" vertex2="S_20" vertex3="S_22" type="ABSOLUTE"/>
+      <triangular vertex1="S_25" vertex2="S_23" vertex3="S_22" type="ABSOLUTE"/>
+      <triangular vertex1="S_25" vertex2="S_22" vertex3="S_24" type="ABSOLUTE"/>
+      <triangular vertex1="S_27" vertex2="S_25" vertex3="S_24" type="ABSOLUTE"/>
+      <triangular vertex1="S_27" vertex2="S_24" vertex3="S_26" type="ABSOLUTE"/>
+      <triangular vertex1="S_29" vertex2="S_28" vertex3="S_3" type="ABSOLUTE"/>
+      <triangular vertex1="S_28" vertex2="S_2" vertex3="S_3" type="ABSOLUTE"/>
+      <triangular vertex1="S_31" vertex2="S_30" vertex3="S_29" type="ABSOLUTE"/>
+      <triangular vertex1="S_30" vertex2="S_28" vertex3="S_29" type="ABSOLUTE"/>
+      <triangular vertex1="S_35" vertex2="S_34" vertex3="S_33" type="ABSOLUTE"/>
+      <triangular vertex1="S_34" vertex2="S_32" vertex3="S_33" type="ABSOLUTE"/>
+      <triangular vertex1="S_37" vertex2="S_36" vertex3="S_34" type="ABSOLUTE"/>
+      <triangular vertex1="S_37" vertex2="S_34" vertex3="S_35" type="ABSOLUTE"/>
+      <triangular vertex1="S_39" vertex2="S_38" vertex3="S_36" type="ABSOLUTE"/>
+      <triangular vertex1="S_39" vertex2="S_36" vertex3="S_37" type="ABSOLUTE"/>
+      <triangular vertex1="S_0" vertex2="S_2" vertex3="S_41" type="ABSOLUTE"/>
+      <triangular vertex1="S_0" vertex2="S_41" vertex3="S_40" type="ABSOLUTE"/>
+      <triangular vertex1="S_40" vertex2="S_41" vertex3="S_43" type="ABSOLUTE"/>
+      <triangular vertex1="S_40" vertex2="S_43" vertex3="S_42" type="ABSOLUTE"/>
+      <triangular vertex1="S_44" vertex2="S_45" vertex3="S_46" type="ABSOLUTE"/>
+      <triangular vertex1="S_45" vertex2="S_47" vertex3="S_46" type="ABSOLUTE"/>
+      <triangular vertex1="S_46" vertex2="S_47" vertex3="S_49" type="ABSOLUTE"/>
+      <triangular vertex1="S_46" vertex2="S_49" vertex3="S_48" type="ABSOLUTE"/>
+      <triangular vertex1="S_51" vertex2="S_48" vertex3="S_50" type="ABSOLUTE"/>
+      <triangular vertex1="S_48" vertex2="S_49" vertex3="S_50" type="ABSOLUTE"/>
+      <triangular vertex1="S_53" vertex2="S_27" vertex3="S_54" type="ABSOLUTE"/>
+      <triangular vertex1="S_27" vertex2="S_55" vertex3="S_54" type="ABSOLUTE"/>
+      <triangular vertex1="S_23" vertex2="S_53" vertex3="S_56" type="ABSOLUTE"/>
+      <triangular vertex1="S_53" vertex2="S_54" vertex3="S_56" type="ABSOLUTE"/>
+      <triangular vertex1="S_55" vertex2="S_58" vertex3="S_54" type="ABSOLUTE"/>
+      <triangular vertex1="S_58" vertex2="S_56" vertex3="S_54" type="ABSOLUTE"/>
+      <triangular vertex1="S_20" vertex2="S_21" vertex3="S_59" type="ABSOLUTE"/>
+      <triangular vertex1="S_20" vertex2="S_59" vertex3="S_19" type="ABSOLUTE"/>
+      <triangular vertex1="S_23" vertex2="S_56" vertex3="S_21" type="ABSOLUTE"/>
+      <triangular vertex1="S_56" vertex2="S_59" vertex3="S_21" type="ABSOLUTE"/>
+      <triangular vertex1="S_55" vertex2="S_27" vertex3="S_57" type="ABSOLUTE"/>
+      <triangular vertex1="S_27" vertex2="S_60" vertex3="S_57" type="ABSOLUTE"/>
+      <triangular vertex1="S_58" vertex2="S_55" vertex3="S_63" type="ABSOLUTE"/>
+      <triangular vertex1="S_55" vertex2="S_57" vertex3="S_63" type="ABSOLUTE"/>
+      <triangular vertex1="S_58" vertex2="S_64" vertex3="S_56" type="ABSOLUTE"/>
+      <triangular vertex1="S_64" vertex2="S_59" vertex3="S_56" type="ABSOLUTE"/>
+      <triangular vertex1="S_66" vertex2="S_65" vertex3="S_62" type="ABSOLUTE"/>
+      <triangular vertex1="S_65" vertex2="S_60" vertex3="S_62" type="ABSOLUTE"/>
+      <triangular vertex1="S_63" vertex2="S_57" vertex3="S_65" type="ABSOLUTE"/>
+      <triangular vertex1="S_57" vertex2="S_60" vertex3="S_65" type="ABSOLUTE"/>
+      <triangular vertex1="S_63" vertex2="S_67" vertex3="S_58" type="ABSOLUTE"/>
+      <triangular vertex1="S_67" vertex2="S_64" vertex3="S_58" type="ABSOLUTE"/>
+      <triangular vertex1="S_17" vertex2="S_19" vertex3="S_68" type="ABSOLUTE"/>
+      <triangular vertex1="S_19" vertex2="S_59" vertex3="S_68" type="ABSOLUTE"/>
+      <triangular vertex1="S_1" vertex2="S_17" vertex3="S_68" type="ABSOLUTE"/>
+      <triangular vertex1="S_1" vertex2="S_68" vertex3="S_5" type="ABSOLUTE"/>
+      <triangular vertex1="S_65" vertex2="S_69" vertex3="S_63" type="ABSOLUTE"/>
+      <triangular vertex1="S_69" vertex2="S_67" vertex3="S_63" type="ABSOLUTE"/>
+      <triangular vertex1="S_5" vertex2="S_68" vertex3="S_70" type="ABSOLUTE"/>
+      <triangular vertex1="S_5" vertex2="S_70" vertex3="S_7" type="ABSOLUTE"/>
+      <triangular vertex1="S_59" vertex2="S_64" vertex3="S_68" type="ABSOLUTE"/>
+      <triangular vertex1="S_64" vertex2="S_70" vertex3="S_68" type="ABSOLUTE"/>
+      <triangular vertex1="S_72" vertex2="S_71" vertex3="S_65" type="ABSOLUTE"/>
+      <triangular vertex1="S_72" vertex2="S_65" vertex3="S_66" type="ABSOLUTE"/>
+      <triangular vertex1="S_10" vertex2="S_9" vertex3="S_73" type="ABSOLUTE"/>
+      <triangular vertex1="S_10" vertex2="S_73" vertex3="S_11" type="ABSOLUTE"/>
+      <triangular vertex1="S_7" vertex2="S_70" vertex3="S_73" type="ABSOLUTE"/>
+      <triangular vertex1="S_7" vertex2="S_73" vertex3="S_9" type="ABSOLUTE"/>
+      <triangular vertex1="S_64" vertex2="S_67" vertex3="S_70" type="ABSOLUTE"/>
+      <triangular vertex1="S_67" vertex2="S_73" vertex3="S_70" type="ABSOLUTE"/>
+      <triangular vertex1="S_12" vertex2="S_11" vertex3="S_73" type="ABSOLUTE"/>
+      <triangular vertex1="S_12" vertex2="S_73" vertex3="S_74" type="ABSOLUTE"/>
+      <triangular vertex1="S_15" vertex2="S_12" vertex3="S_74" type="ABSOLUTE"/>
+      <triangular vertex1="S_15" vertex2="S_74" vertex3="S_52" type="ABSOLUTE"/>
+      <triangular vertex1="S_52" vertex2="S_74" vertex3="S_72" type="ABSOLUTE"/>
+      <triangular vertex1="S_74" vertex2="S_71" vertex3="S_72" type="ABSOLUTE"/>
+      <triangular vertex1="S_65" vertex2="S_71" vertex3="S_74" type="ABSOLUTE"/>
+      <triangular vertex1="S_65" vertex2="S_74" vertex3="S_69" type="ABSOLUTE"/>
+      <triangular vertex1="S_67" vertex2="S_69" vertex3="S_73" type="ABSOLUTE"/>
+      <triangular vertex1="S_69" vertex2="S_74" vertex3="S_73" type="ABSOLUTE"/>
+      <triangular vertex1="S_76" vertex2="S_77" vertex3="S_39" type="ABSOLUTE"/>
+      <triangular vertex1="S_77" vertex2="S_78" vertex3="S_39" type="ABSOLUTE"/>
+      <triangular vertex1="S_35" vertex2="S_79" vertex3="S_76" type="ABSOLUTE"/>
+      <triangular vertex1="S_79" vertex2="S_77" vertex3="S_76" type="ABSOLUTE"/>
+      <triangular vertex1="S_78" vertex2="S_77" vertex3="S_81" type="ABSOLUTE"/>
+      <triangular vertex1="S_77" vertex2="S_79" vertex3="S_81" type="ABSOLUTE"/>
+      <triangular vertex1="S_32" vertex2="S_31" vertex3="S_82" type="ABSOLUTE"/>
+      <triangular vertex1="S_32" vertex2="S_82" vertex3="S_33" type="ABSOLUTE"/>
+      <triangular vertex1="S_35" vertex2="S_33" vertex3="S_79" type="ABSOLUTE"/>
+      <triangular vertex1="S_33" vertex2="S_82" vertex3="S_79" type="ABSOLUTE"/>
+      <triangular vertex1="S_78" vertex2="S_80" vertex3="S_39" type="ABSOLUTE"/>
+      <triangular vertex1="S_80" vertex2="S_83" vertex3="S_39" type="ABSOLUTE"/>
+      <triangular vertex1="S_81" vertex2="S_86" vertex3="S_78" type="ABSOLUTE"/>
+      <triangular vertex1="S_86" vertex2="S_80" vertex3="S_78" type="ABSOLUTE"/>
+      <triangular vertex1="S_81" vertex2="S_79" vertex3="S_87" type="ABSOLUTE"/>
+      <triangular vertex1="S_79" vertex2="S_82" vertex3="S_87" type="ABSOLUTE"/>
+      <triangular vertex1="S_89" vertex2="S_85" vertex3="S_88" type="ABSOLUTE"/>
+      <triangular vertex1="S_85" vertex2="S_83" vertex3="S_88" type="ABSOLUTE"/>
+      <triangular vertex1="S_86" vertex2="S_88" vertex3="S_80" type="ABSOLUTE"/>
+      <triangular vertex1="S_88" vertex2="S_83" vertex3="S_80" type="ABSOLUTE"/>
+      <triangular vertex1="S_86" vertex2="S_81" vertex3="S_90" type="ABSOLUTE"/>
+      <triangular vertex1="S_81" vertex2="S_87" vertex3="S_90" type="ABSOLUTE"/>
+      <triangular vertex1="S_29" vertex2="S_91" vertex3="S_31" type="ABSOLUTE"/>
+      <triangular vertex1="S_91" vertex2="S_82" vertex3="S_31" type="ABSOLUTE"/>
+      <triangular vertex1="S_3" vertex2="S_4" vertex3="S_91" type="ABSOLUTE"/>
+      <triangular vertex1="S_3" vertex2="S_91" vertex3="S_29" type="ABSOLUTE"/>
+      <triangular vertex1="S_88" vertex2="S_86" vertex3="S_92" type="ABSOLUTE"/>
+      <triangular vertex1="S_86" vertex2="S_90" vertex3="S_92" type="ABSOLUTE"/>
+      <triangular vertex1="S_4" vertex2="S_6" vertex3="S_93" type="ABSOLUTE"/>
+      <triangular vertex1="S_4" vertex2="S_93" vertex3="S_91" type="ABSOLUTE"/>
+      <triangular vertex1="S_82" vertex2="S_91" vertex3="S_87" type="ABSOLUTE"/>
+      <triangular vertex1="S_91" vertex2="S_93" vertex3="S_87" type="ABSOLUTE"/>
+      <triangular vertex1="S_95" vertex2="S_89" vertex3="S_88" type="ABSOLUTE"/>
+      <triangular vertex1="S_95" vertex2="S_88" vertex3="S_94" type="ABSOLUTE"/>
+      <triangular vertex1="S_9" vertex2="S_10" vertex3="S_96" type="ABSOLUTE"/>
+      <triangular vertex1="S_9" vertex2="S_96" vertex3="S_8" type="ABSOLUTE"/>
+      <triangular vertex1="S_6" vertex2="S_8" vertex3="S_96" type="ABSOLUTE"/>
+      <triangular vertex1="S_6" vertex2="S_96" vertex3="S_93" type="ABSOLUTE"/>
+      <triangular vertex1="S_87" vertex2="S_93" vertex3="S_90" type="ABSOLUTE"/>
+      <triangular vertex1="S_93" vertex2="S_96" vertex3="S_90" type="ABSOLUTE"/>
+      <triangular vertex1="S_13" vertex2="S_97" vertex3="S_96" type="ABSOLUTE"/>
+      <triangular vertex1="S_13" vertex2="S_96" vertex3="S_10" type="ABSOLUTE"/>
+      <triangular vertex1="S_14" vertex2="S_75" vertex3="S_97" type="ABSOLUTE"/>
+      <triangular vertex1="S_14" vertex2="S_97" vertex3="S_13" type="ABSOLUTE"/>
+      <triangular vertex1="S_75" vertex2="S_95" vertex3="S_97" type="ABSOLUTE"/>
+      <triangular vertex1="S_95" vertex2="S_94" vertex3="S_97" type="ABSOLUTE"/>
+      <triangular vertex1="S_88" vertex2="S_92" vertex3="S_97" type="ABSOLUTE"/>
+      <triangular vertex1="S_88" vertex2="S_97" vertex3="S_94" type="ABSOLUTE"/>
+      <triangular vertex1="S_90" vertex2="S_96" vertex3="S_92" type="ABSOLUTE"/>
+      <triangular vertex1="S_96" vertex2="S_97" vertex3="S_92" type="ABSOLUTE"/>
+      <triangular vertex1="S_14" vertex2="S_15" vertex3="S_98" type="ABSOLUTE"/>
+      <triangular vertex1="S_15" vertex2="S_99" vertex3="S_98" type="ABSOLUTE"/>
+      <triangular vertex1="S_26" vertex2="S_100" vertex3="S_27" type="ABSOLUTE"/>
+      <triangular vertex1="S_100" vertex2="S_101" vertex3="S_27" type="ABSOLUTE"/>
+      <triangular vertex1="S_103" vertex2="S_104" vertex3="S_26" type="ABSOLUTE"/>
+      <triangular vertex1="S_104" vertex2="S_105" vertex3="S_26" type="ABSOLUTE"/>
+      <triangular vertex1="S_22" vertex2="S_106" vertex3="S_103" type="ABSOLUTE"/>
+      <triangular vertex1="S_106" vertex2="S_104" vertex3="S_103" type="ABSOLUTE"/>
+      <triangular vertex1="S_105" vertex2="S_104" vertex3="S_108" type="ABSOLUTE"/>
+      <triangular vertex1="S_104" vertex2="S_106" vertex3="S_108" type="ABSOLUTE"/>
+      <triangular vertex1="S_19" vertex2="S_18" vertex3="S_109" type="ABSOLUTE"/>
+      <triangular vertex1="S_19" vertex2="S_109" vertex3="S_20" type="ABSOLUTE"/>
+      <triangular vertex1="S_22" vertex2="S_20" vertex3="S_106" type="ABSOLUTE"/>
+      <triangular vertex1="S_20" vertex2="S_109" vertex3="S_106" type="ABSOLUTE"/>
+      <triangular vertex1="S_105" vertex2="S_107" vertex3="S_26" type="ABSOLUTE"/>
+      <triangular vertex1="S_107" vertex2="S_110" vertex3="S_26" type="ABSOLUTE"/>
+      <triangular vertex1="S_108" vertex2="S_113" vertex3="S_105" type="ABSOLUTE"/>
+      <triangular vertex1="S_113" vertex2="S_107" vertex3="S_105" type="ABSOLUTE"/>
+      <triangular vertex1="S_108" vertex2="S_106" vertex3="S_114" type="ABSOLUTE"/>
+      <triangular vertex1="S_106" vertex2="S_109" vertex3="S_114" type="ABSOLUTE"/>
+      <triangular vertex1="S_116" vertex2="S_112" vertex3="S_115" type="ABSOLUTE"/>
+      <triangular vertex1="S_112" vertex2="S_110" vertex3="S_115" type="ABSOLUTE"/>
+      <triangular vertex1="S_113" vertex2="S_115" vertex3="S_107" type="ABSOLUTE"/>
+      <triangular vertex1="S_115" vertex2="S_110" vertex3="S_107" type="ABSOLUTE"/>
+      <triangular vertex1="S_113" vertex2="S_108" vertex3="S_117" type="ABSOLUTE"/>
+      <triangular vertex1="S_108" vertex2="S_114" vertex3="S_117" type="ABSOLUTE"/>
+      <triangular vertex1="S_16" vertex2="S_118" vertex3="S_18" type="ABSOLUTE"/>
+      <triangular vertex1="S_118" vertex2="S_109" vertex3="S_18" type="ABSOLUTE"/>
+      <triangular vertex1="S_0" vertex2="S_40" vertex3="S_118" type="ABSOLUTE"/>
+      <triangular vertex1="S_0" vertex2="S_118" vertex3="S_16" type="ABSOLUTE"/>
+      <triangular vertex1="S_115" vertex2="S_113" vertex3="S_119" type="ABSOLUTE"/>
+      <triangular vertex1="S_113" vertex2="S_117" vertex3="S_119" type="ABSOLUTE"/>
+      <triangular vertex1="S_43" vertex2="S_44" vertex3="S_120" type="ABSOLUTE"/>
+      <triangular vertex1="S_43" vertex2="S_120" vertex3="S_42" type="ABSOLUTE"/>
+      <triangular vertex1="S_40" vertex2="S_42" vertex3="S_120" type="ABSOLUTE"/>
+      <triangular vertex1="S_40" vertex2="S_120" vertex3="S_118" type="ABSOLUTE"/>
+      <triangular vertex1="S_109" vertex2="S_118" vertex3="S_114" type="ABSOLUTE"/>
+      <triangular vertex1="S_118" vertex2="S_120" vertex3="S_114" type="ABSOLUTE"/>
+      <triangular vertex1="S_122" vertex2="S_116" vertex3="S_115" type="ABSOLUTE"/>
+      <triangular vertex1="S_122" vertex2="S_115" vertex3="S_121" type="ABSOLUTE"/>
+      <triangular vertex1="S_46" vertex2="S_123" vertex3="S_120" type="ABSOLUTE"/>
+      <triangular vertex1="S_46" vertex2="S_120" vertex3="S_44" type="ABSOLUTE"/>
+      <triangular vertex1="S_114" vertex2="S_120" vertex3="S_117" type="ABSOLUTE"/>
+      <triangular vertex1="S_120" vertex2="S_123" vertex3="S_117" type="ABSOLUTE"/>
+      <triangular vertex1="S_48" vertex2="S_124" vertex3="S_123" type="ABSOLUTE"/>
+      <triangular vertex1="S_48" vertex2="S_123" vertex3="S_46" type="ABSOLUTE"/>
+      <triangular vertex1="S_51" vertex2="S_102" vertex3="S_124" type="ABSOLUTE"/>
+      <triangular vertex1="S_51" vertex2="S_124" vertex3="S_48" type="ABSOLUTE"/>
+      <triangular vertex1="S_102" vertex2="S_122" vertex3="S_124" type="ABSOLUTE"/>
+      <triangular vertex1="S_122" vertex2="S_121" vertex3="S_124" type="ABSOLUTE"/>
+      <triangular vertex1="S_115" vertex2="S_119" vertex3="S_124" type="ABSOLUTE"/>
+      <triangular vertex1="S_115" vertex2="S_124" vertex3="S_121" type="ABSOLUTE"/>
+      <triangular vertex1="S_117" vertex2="S_123" vertex3="S_119" type="ABSOLUTE"/>
+      <triangular vertex1="S_123" vertex2="S_124" vertex3="S_119" type="ABSOLUTE"/>
+      <triangular vertex1="S_38" vertex2="S_39" vertex3="S_125" type="ABSOLUTE"/>
+      <triangular vertex1="S_39" vertex2="S_126" vertex3="S_125" type="ABSOLUTE"/>
+      <triangular vertex1="S_128" vertex2="S_129" vertex3="S_50" type="ABSOLUTE"/>
+      <triangular vertex1="S_129" vertex2="S_130" vertex3="S_50" type="ABSOLUTE"/>
+      <triangular vertex1="S_47" vertex2="S_131" vertex3="S_128" type="ABSOLUTE"/>
+      <triangular vertex1="S_131" vertex2="S_129" vertex3="S_128" type="ABSOLUTE"/>
+      <triangular vertex1="S_130" vertex2="S_129" vertex3="S_133" type="ABSOLUTE"/>
+      <triangular vertex1="S_129" vertex2="S_131" vertex3="S_133" type="ABSOLUTE"/>
+      <triangular vertex1="S_44" vertex2="S_43" vertex3="S_134" type="ABSOLUTE"/>
+      <triangular vertex1="S_44" vertex2="S_134" vertex3="S_45" type="ABSOLUTE"/>
+      <triangular vertex1="S_47" vertex2="S_45" vertex3="S_131" type="ABSOLUTE"/>
+      <triangular vertex1="S_45" vertex2="S_134" vertex3="S_131" type="ABSOLUTE"/>
+      <triangular vertex1="S_130" vertex2="S_132" vertex3="S_50" type="ABSOLUTE"/>
+      <triangular vertex1="S_132" vertex2="S_135" vertex3="S_50" type="ABSOLUTE"/>
+      <triangular vertex1="S_133" vertex2="S_138" vertex3="S_130" type="ABSOLUTE"/>
+      <triangular vertex1="S_138" vertex2="S_132" vertex3="S_130" type="ABSOLUTE"/>
+      <triangular vertex1="S_133" vertex2="S_131" vertex3="S_139" type="ABSOLUTE"/>
+      <triangular vertex1="S_131" vertex2="S_134" vertex3="S_139" type="ABSOLUTE"/>
+      <triangular vertex1="S_141" vertex2="S_137" vertex3="S_140" type="ABSOLUTE"/>
+      <triangular vertex1="S_137" vertex2="S_135" vertex3="S_140" type="ABSOLUTE"/>
+      <triangular vertex1="S_138" vertex2="S_140" vertex3="S_132" type="ABSOLUTE"/>
+      <triangular vertex1="S_140" vertex2="S_135" vertex3="S_132" type="ABSOLUTE"/>
+      <triangular vertex1="S_138" vertex2="S_133" vertex3="S_142" type="ABSOLUTE"/>
+      <triangular vertex1="S_133" vertex2="S_139" vertex3="S_142" type="ABSOLUTE"/>
+      <triangular vertex1="S_41" vertex2="S_143" vertex3="S_43" type="ABSOLUTE"/>
+      <triangular vertex1="S_143" vertex2="S_134" vertex3="S_43" type="ABSOLUTE"/>
+      <triangular vertex1="S_2" vertex2="S_28" vertex3="S_143" type="ABSOLUTE"/>
+      <triangular vertex1="S_2" vertex2="S_143" vertex3="S_41" type="ABSOLUTE"/>
+      <triangular vertex1="S_140" vertex2="S_138" vertex3="S_144" type="ABSOLUTE"/>
+      <triangular vertex1="S_138" vertex2="S_142" vertex3="S_144" type="ABSOLUTE"/>
+      <triangular vertex1="S_31" vertex2="S_32" vertex3="S_145" type="ABSOLUTE"/>
+      <triangular vertex1="S_31" vertex2="S_145" vertex3="S_30" type="ABSOLUTE"/>
+      <triangular vertex1="S_28" vertex2="S_30" vertex3="S_145" type="ABSOLUTE"/>
+      <triangular vertex1="S_28" vertex2="S_145" vertex3="S_143" type="ABSOLUTE"/>
+      <triangular vertex1="S_134" vertex2="S_143" vertex3="S_139" type="ABSOLUTE"/>
+      <triangular vertex1="S_143" vertex2="S_145" vertex3="S_139" type="ABSOLUTE"/>
+      <triangular vertex1="S_147" vertex2="S_141" vertex3="S_140" type="ABSOLUTE"/>
+      <triangular vertex1="S_147" vertex2="S_140" vertex3="S_146" type="ABSOLUTE"/>
+      <triangular vertex1="S_34" vertex2="S_148" vertex3="S_145" type="ABSOLUTE"/>
+      <triangular vertex1="S_34" vertex2="S_145" vertex3="S_32" type="ABSOLUTE"/>
+      <triangular vertex1="S_139" vertex2="S_145" vertex3="S_142" type="ABSOLUTE"/>
+      <triangular vertex1="S_145" vertex2="S_148" vertex3="S_142" type="ABSOLUTE"/>
+      <triangular vertex1="S_36" vertex2="S_149" vertex3="S_148" type="ABSOLUTE"/>
+      <triangular vertex1="S_36" vertex2="S_148" vertex3="S_34" type="ABSOLUTE"/>
+      <triangular vertex1="S_38" vertex2="S_127" vertex3="S_149" type="ABSOLUTE"/>
+      <triangular vertex1="S_38" vertex2="S_149" vertex3="S_36" type="ABSOLUTE"/>
+      <triangular vertex1="S_127" vertex2="S_147" vertex3="S_149" type="ABSOLUTE"/>
+      <triangular vertex1="S_147" vertex2="S_146" vertex3="S_149" type="ABSOLUTE"/>
+      <triangular vertex1="S_140" vertex2="S_144" vertex3="S_149" type="ABSOLUTE"/>
+      <triangular vertex1="S_140" vertex2="S_149" vertex3="S_146" type="ABSOLUTE"/>
+      <triangular vertex1="S_142" vertex2="S_148" vertex3="S_144" type="ABSOLUTE"/>
+      <triangular vertex1="S_148" vertex2="S_149" vertex3="S_144" type="ABSOLUTE"/>
+      <triangular vertex1="S_50" vertex2="S_150" vertex3="S_151" type="ABSOLUTE"/>
+      <triangular vertex1="S_50" vertex2="S_151" vertex3="S_51" type="ABSOLUTE"/>
+      <triangular vertex1="S_52" vertex2="S_152" vertex3="S_99" type="ABSOLUTE"/>
+      <triangular vertex1="S_52" vertex2="S_99" vertex3="S_15" type="ABSOLUTE"/>
+      <triangular vertex1="S_72" vertex2="S_153" vertex3="S_52" type="ABSOLUTE"/>
+      <triangular vertex1="S_153" vertex2="S_152" vertex3="S_52" type="ABSOLUTE"/>
+      <triangular vertex1="S_72" vertex2="S_66" vertex3="S_154" type="ABSOLUTE"/>
+      <triangular vertex1="S_72" vertex2="S_154" vertex3="S_153" type="ABSOLUTE"/>
+      <triangular vertex1="S_62" vertex2="S_155" vertex3="S_154" type="ABSOLUTE"/>
+      <triangular vertex1="S_62" vertex2="S_154" vertex3="S_66" type="ABSOLUTE"/>
+      <triangular vertex1="S_61" vertex2="S_156" vertex3="S_155" type="ABSOLUTE"/>
+      <triangular vertex1="S_61" vertex2="S_155" vertex3="S_62" type="ABSOLUTE"/>
+      <triangular vertex1="S_61" vertex2="S_27" vertex3="S_101" type="ABSOLUTE"/>
+      <triangular vertex1="S_61" vertex2="S_101" vertex3="S_156" type="ABSOLUTE"/>
+      <triangular vertex1="S_75" vertex2="S_14" vertex3="S_157" type="ABSOLUTE"/>
+      <triangular vertex1="S_14" vertex2="S_98" vertex3="S_157" type="ABSOLUTE"/>
+      <triangular vertex1="S_95" vertex2="S_75" vertex3="S_157" type="ABSOLUTE"/>
+      <triangular vertex1="S_95" vertex2="S_157" vertex3="S_158" type="ABSOLUTE"/>
+      <triangular vertex1="S_95" vertex2="S_158" vertex3="S_159" type="ABSOLUTE"/>
+      <triangular vertex1="S_95" vertex2="S_159" vertex3="S_89" type="ABSOLUTE"/>
+      <triangular vertex1="S_85" vertex2="S_89" vertex3="S_159" type="ABSOLUTE"/>
+      <triangular vertex1="S_85" vertex2="S_159" vertex3="S_160" type="ABSOLUTE"/>
+      <triangular vertex1="S_84" vertex2="S_85" vertex3="S_160" type="ABSOLUTE"/>
+      <triangular vertex1="S_84" vertex2="S_160" vertex3="S_161" type="ABSOLUTE"/>
+      <triangular vertex1="S_84" vertex2="S_161" vertex3="S_126" type="ABSOLUTE"/>
+      <triangular vertex1="S_84" vertex2="S_126" vertex3="S_39" type="ABSOLUTE"/>
+      <triangular vertex1="S_162" vertex2="S_163" vertex3="S_165" type="ABSOLUTE"/>
+      <triangular vertex1="S_162" vertex2="S_165" vertex3="S_164" type="ABSOLUTE"/>
+      <triangular vertex1="S_167" vertex2="S_165" vertex3="S_163" type="ABSOLUTE"/>
+      <triangular vertex1="S_167" vertex2="S_163" vertex3="S_166" type="ABSOLUTE"/>
+      <triangular vertex1="S_169" vertex2="S_167" vertex3="S_166" type="ABSOLUTE"/>
+      <triangular vertex1="S_169" vertex2="S_166" vertex3="S_168" type="ABSOLUTE"/>
+      <triangular vertex1="S_171" vertex2="S_170" vertex3="S_173" type="ABSOLUTE"/>
+      <triangular vertex1="S_171" vertex2="S_173" vertex3="S_172" type="ABSOLUTE"/>
+      <triangular vertex1="S_99" vertex2="S_172" vertex3="S_173" type="ABSOLUTE"/>
+      <triangular vertex1="S_99" vertex2="S_173" vertex3="S_98" type="ABSOLUTE"/>
+      <triangular vertex1="S_102" vertex2="S_51" vertex3="S_151" type="ABSOLUTE"/>
+      <triangular vertex1="S_102" vertex2="S_151" vertex3="S_174" type="ABSOLUTE"/>
+      <triangular vertex1="S_122" vertex2="S_102" vertex3="S_175" type="ABSOLUTE"/>
+      <triangular vertex1="S_102" vertex2="S_174" vertex3="S_175" type="ABSOLUTE"/>
+      <triangular vertex1="S_122" vertex2="S_175" vertex3="S_116" type="ABSOLUTE"/>
+      <triangular vertex1="S_175" vertex2="S_176" vertex3="S_116" type="ABSOLUTE"/>
+      <triangular vertex1="S_112" vertex2="S_116" vertex3="S_176" type="ABSOLUTE"/>
+      <triangular vertex1="S_112" vertex2="S_176" vertex3="S_177" type="ABSOLUTE"/>
+      <triangular vertex1="S_111" vertex2="S_112" vertex3="S_177" type="ABSOLUTE"/>
+      <triangular vertex1="S_111" vertex2="S_177" vertex3="S_178" type="ABSOLUTE"/>
+      <triangular vertex1="S_111" vertex2="S_178" vertex3="S_26" type="ABSOLUTE"/>
+      <triangular vertex1="S_178" vertex2="S_100" vertex3="S_26" type="ABSOLUTE"/>
+      <triangular vertex1="S_180" vertex2="S_179" vertex3="S_181" type="ABSOLUTE"/>
+      <triangular vertex1="S_180" vertex2="S_181" vertex3="S_164" type="ABSOLUTE"/>
+      <triangular vertex1="S_183" vertex2="S_182" vertex3="S_179" type="ABSOLUTE"/>
+      <triangular vertex1="S_183" vertex2="S_179" vertex3="S_180" type="ABSOLUTE"/>
+      <triangular vertex1="S_187" vertex2="S_186" vertex3="S_184" type="ABSOLUTE"/>
+      <triangular vertex1="S_187" vertex2="S_184" vertex3="S_185" type="ABSOLUTE"/>
+      <triangular vertex1="S_189" vertex2="S_188" vertex3="S_186" type="ABSOLUTE"/>
+      <triangular vertex1="S_189" vertex2="S_186" vertex3="S_187" type="ABSOLUTE"/>
+      <triangular vertex1="S_101" vertex2="S_100" vertex3="S_188" type="ABSOLUTE"/>
+      <triangular vertex1="S_101" vertex2="S_188" vertex3="S_189" type="ABSOLUTE"/>
+      <triangular vertex1="S_136" vertex2="S_190" vertex3="S_50" type="ABSOLUTE"/>
+      <triangular vertex1="S_190" vertex2="S_150" vertex3="S_50" type="ABSOLUTE"/>
+      <triangular vertex1="S_137" vertex2="S_191" vertex3="S_136" type="ABSOLUTE"/>
+      <triangular vertex1="S_191" vertex2="S_190" vertex3="S_136" type="ABSOLUTE"/>
+      <triangular vertex1="S_141" vertex2="S_192" vertex3="S_191" type="ABSOLUTE"/>
+      <triangular vertex1="S_141" vertex2="S_191" vertex3="S_137" type="ABSOLUTE"/>
+      <triangular vertex1="S_141" vertex2="S_147" vertex3="S_192" type="ABSOLUTE"/>
+      <triangular vertex1="S_147" vertex2="S_193" vertex3="S_192" type="ABSOLUTE"/>
+      <triangular vertex1="S_127" vertex2="S_194" vertex3="S_147" type="ABSOLUTE"/>
+      <triangular vertex1="S_194" vertex2="S_193" vertex3="S_147" type="ABSOLUTE"/>
+      <triangular vertex1="S_127" vertex2="S_38" vertex3="S_125" type="ABSOLUTE"/>
+      <triangular vertex1="S_127" vertex2="S_125" vertex3="S_194" type="ABSOLUTE"/>
+      <triangular vertex1="S_196" vertex2="S_162" vertex3="S_195" type="ABSOLUTE"/>
+      <triangular vertex1="S_162" vertex2="S_197" vertex3="S_195" type="ABSOLUTE"/>
+      <triangular vertex1="S_199" vertex2="S_196" vertex3="S_198" type="ABSOLUTE"/>
+      <triangular vertex1="S_196" vertex2="S_195" vertex3="S_198" type="ABSOLUTE"/>
+      <triangular vertex1="S_203" vertex2="S_201" vertex3="S_200" type="ABSOLUTE"/>
+      <triangular vertex1="S_203" vertex2="S_200" vertex3="S_202" type="ABSOLUTE"/>
+      <triangular vertex1="S_205" vertex2="S_203" vertex3="S_204" type="ABSOLUTE"/>
+      <triangular vertex1="S_203" vertex2="S_202" vertex3="S_204" type="ABSOLUTE"/>
+      <triangular vertex1="S_126" vertex2="S_205" vertex3="S_125" type="ABSOLUTE"/>
+      <triangular vertex1="S_205" vertex2="S_204" vertex3="S_125" type="ABSOLUTE"/>
+      <triangular vertex1="S_181" vertex2="S_206" vertex3="S_207" type="ABSOLUTE"/>
+      <triangular vertex1="S_181" vertex2="S_207" vertex3="S_197" type="ABSOLUTE"/>
+      <triangular vertex1="S_206" vertex2="S_208" vertex3="S_207" type="ABSOLUTE"/>
+      <triangular vertex1="S_208" vertex2="S_209" vertex3="S_207" type="ABSOLUTE"/>
+      <triangular vertex1="S_210" vertex2="S_212" vertex3="S_213" type="ABSOLUTE"/>
+      <triangular vertex1="S_210" vertex2="S_213" vertex3="S_211" type="ABSOLUTE"/>
+      <triangular vertex1="S_212" vertex2="S_214" vertex3="S_215" type="ABSOLUTE"/>
+      <triangular vertex1="S_212" vertex2="S_215" vertex3="S_213" type="ABSOLUTE"/>
+      <triangular vertex1="S_151" vertex2="S_150" vertex3="S_215" type="ABSOLUTE"/>
+      <triangular vertex1="S_151" vertex2="S_215" vertex3="S_214" type="ABSOLUTE"/>
+      <triangular vertex1="S_216" vertex2="S_217" vertex3="S_101" type="ABSOLUTE"/>
+      <triangular vertex1="S_217" vertex2="S_218" vertex3="S_101" type="ABSOLUTE"/>
+      <triangular vertex1="S_187" vertex2="S_219" vertex3="S_216" type="ABSOLUTE"/>
+      <triangular vertex1="S_219" vertex2="S_217" vertex3="S_216" type="ABSOLUTE"/>
+      <triangular vertex1="S_218" vertex2="S_217" vertex3="S_221" type="ABSOLUTE"/>
+      <triangular vertex1="S_217" vertex2="S_219" vertex3="S_221" type="ABSOLUTE"/>
+      <triangular vertex1="S_184" vertex2="S_183" vertex3="S_222" type="ABSOLUTE"/>
+      <triangular vertex1="S_184" vertex2="S_222" vertex3="S_185" type="ABSOLUTE"/>
+      <triangular vertex1="S_187" vertex2="S_185" vertex3="S_219" type="ABSOLUTE"/>
+      <triangular vertex1="S_185" vertex2="S_222" vertex3="S_219" type="ABSOLUTE"/>
+      <triangular vertex1="S_218" vertex2="S_220" vertex3="S_101" type="ABSOLUTE"/>
+      <triangular vertex1="S_220" vertex2="S_223" vertex3="S_101" type="ABSOLUTE"/>
+      <triangular vertex1="S_221" vertex2="S_224" vertex3="S_218" type="ABSOLUTE"/>
+      <triangular vertex1="S_224" vertex2="S_220" vertex3="S_218" type="ABSOLUTE"/>
+      <triangular vertex1="S_221" vertex2="S_219" vertex3="S_225" type="ABSOLUTE"/>
+      <triangular vertex1="S_219" vertex2="S_222" vertex3="S_225" type="ABSOLUTE"/>
+      <triangular vertex1="S_154" vertex2="S_155" vertex3="S_226" type="ABSOLUTE"/>
+      <triangular vertex1="S_155" vertex2="S_223" vertex3="S_226" type="ABSOLUTE"/>
+      <triangular vertex1="S_224" vertex2="S_226" vertex3="S_220" type="ABSOLUTE"/>
+      <triangular vertex1="S_226" vertex2="S_223" vertex3="S_220" type="ABSOLUTE"/>
+      <triangular vertex1="S_224" vertex2="S_221" vertex3="S_227" type="ABSOLUTE"/>
+      <triangular vertex1="S_221" vertex2="S_225" vertex3="S_227" type="ABSOLUTE"/>
+      <triangular vertex1="S_180" vertex2="S_228" vertex3="S_183" type="ABSOLUTE"/>
+      <triangular vertex1="S_228" vertex2="S_222" vertex3="S_183" type="ABSOLUTE"/>
+      <triangular vertex1="S_164" vertex2="S_165" vertex3="S_228" type="ABSOLUTE"/>
+      <triangular vertex1="S_164" vertex2="S_228" vertex3="S_180" type="ABSOLUTE"/>
+      <triangular vertex1="S_226" vertex2="S_224" vertex3="S_229" type="ABSOLUTE"/>
+      <triangular vertex1="S_224" vertex2="S_227" vertex3="S_229" type="ABSOLUTE"/>
+      <triangular vertex1="S_165" vertex2="S_167" vertex3="S_230" type="ABSOLUTE"/>
+      <triangular vertex1="S_165" vertex2="S_230" vertex3="S_228" type="ABSOLUTE"/>
+      <triangular vertex1="S_222" vertex2="S_228" vertex3="S_225" type="ABSOLUTE"/>
+      <triangular vertex1="S_228" vertex2="S_230" vertex3="S_225" type="ABSOLUTE"/>
+      <triangular vertex1="S_153" vertex2="S_154" vertex3="S_226" type="ABSOLUTE"/>
+      <triangular vertex1="S_153" vertex2="S_226" vertex3="S_231" type="ABSOLUTE"/>
+      <triangular vertex1="S_170" vertex2="S_171" vertex3="S_232" type="ABSOLUTE"/>
+      <triangular vertex1="S_170" vertex2="S_232" vertex3="S_169" type="ABSOLUTE"/>
+      <triangular vertex1="S_167" vertex2="S_169" vertex3="S_232" type="ABSOLUTE"/>
+      <triangular vertex1="S_167" vertex2="S_232" vertex3="S_230" type="ABSOLUTE"/>
+      <triangular vertex1="S_225" vertex2="S_230" vertex3="S_227" type="ABSOLUTE"/>
+      <triangular vertex1="S_230" vertex2="S_232" vertex3="S_227" type="ABSOLUTE"/>
+      <triangular vertex1="S_172" vertex2="S_233" vertex3="S_232" type="ABSOLUTE"/>
+      <triangular vertex1="S_172" vertex2="S_232" vertex3="S_171" type="ABSOLUTE"/>
+      <triangular vertex1="S_99" vertex2="S_152" vertex3="S_233" type="ABSOLUTE"/>
+      <triangular vertex1="S_99" vertex2="S_233" vertex3="S_172" type="ABSOLUTE"/>
+      <triangular vertex1="S_152" vertex2="S_153" vertex3="S_233" type="ABSOLUTE"/>
+      <triangular vertex1="S_153" vertex2="S_231" vertex3="S_233" type="ABSOLUTE"/>
+      <triangular vertex1="S_226" vertex2="S_229" vertex3="S_233" type="ABSOLUTE"/>
+      <triangular vertex1="S_226" vertex2="S_233" vertex3="S_231" type="ABSOLUTE"/>
+      <triangular vertex1="S_227" vertex2="S_232" vertex3="S_229" type="ABSOLUTE"/>
+      <triangular vertex1="S_232" vertex2="S_233" vertex3="S_229" type="ABSOLUTE"/>
+      <triangular vertex1="S_234" vertex2="S_126" vertex3="S_235" type="ABSOLUTE"/>
+      <triangular vertex1="S_126" vertex2="S_236" vertex3="S_235" type="ABSOLUTE"/>
+      <triangular vertex1="S_203" vertex2="S_234" vertex3="S_237" type="ABSOLUTE"/>
+      <triangular vertex1="S_234" vertex2="S_235" vertex3="S_237" type="ABSOLUTE"/>
+      <triangular vertex1="S_236" vertex2="S_239" vertex3="S_235" type="ABSOLUTE"/>
+      <triangular vertex1="S_239" vertex2="S_237" vertex3="S_235" type="ABSOLUTE"/>
+      <triangular vertex1="S_200" vertex2="S_201" vertex3="S_240" type="ABSOLUTE"/>
+      <triangular vertex1="S_200" vertex2="S_240" vertex3="S_199" type="ABSOLUTE"/>
+      <triangular vertex1="S_203" vertex2="S_237" vertex3="S_201" type="ABSOLUTE"/>
+      <triangular vertex1="S_237" vertex2="S_240" vertex3="S_201" type="ABSOLUTE"/>
+      <triangular vertex1="S_236" vertex2="S_126" vertex3="S_238" type="ABSOLUTE"/>
+      <triangular vertex1="S_126" vertex2="S_241" vertex3="S_238" type="ABSOLUTE"/>
+      <triangular vertex1="S_239" vertex2="S_236" vertex3="S_242" type="ABSOLUTE"/>
+      <triangular vertex1="S_236" vertex2="S_238" vertex3="S_242" type="ABSOLUTE"/>
+      <triangular vertex1="S_239" vertex2="S_243" vertex3="S_237" type="ABSOLUTE"/>
+      <triangular vertex1="S_243" vertex2="S_240" vertex3="S_237" type="ABSOLUTE"/>
+      <triangular vertex1="S_159" vertex2="S_244" vertex3="S_160" type="ABSOLUTE"/>
+      <triangular vertex1="S_244" vertex2="S_241" vertex3="S_160" type="ABSOLUTE"/>
+      <triangular vertex1="S_242" vertex2="S_238" vertex3="S_244" type="ABSOLUTE"/>
+      <triangular vertex1="S_238" vertex2="S_241" vertex3="S_244" type="ABSOLUTE"/>
+      <triangular vertex1="S_242" vertex2="S_245" vertex3="S_239" type="ABSOLUTE"/>
+      <triangular vertex1="S_245" vertex2="S_243" vertex3="S_239" type="ABSOLUTE"/>
+      <triangular vertex1="S_196" vertex2="S_199" vertex3="S_246" type="ABSOLUTE"/>
+      <triangular vertex1="S_199" vertex2="S_240" vertex3="S_246" type="ABSOLUTE"/>
+      <triangular vertex1="S_162" vertex2="S_196" vertex3="S_246" type="ABSOLUTE"/>
+      <triangular vertex1="S_162" vertex2="S_246" vertex3="S_163" type="ABSOLUTE"/>
+      <triangular vertex1="S_244" vertex2="S_247" vertex3="S_242" type="ABSOLUTE"/>
+      <triangular vertex1="S_247" vertex2="S_245" vertex3="S_242" type="ABSOLUTE"/>
+      <triangular vertex1="S_163" vertex2="S_246" vertex3="S_248" type="ABSOLUTE"/>
+      <triangular vertex1="S_163" vertex2="S_248" vertex3="S_166" type="ABSOLUTE"/>
+      <triangular vertex1="S_240" vertex2="S_243" vertex3="S_246" type="ABSOLUTE"/>
+      <triangular vertex1="S_243" vertex2="S_248" vertex3="S_246" type="ABSOLUTE"/>
+      <triangular vertex1="S_158" vertex2="S_249" vertex3="S_244" type="ABSOLUTE"/>
+      <triangular vertex1="S_158" vertex2="S_244" vertex3="S_159" type="ABSOLUTE"/>
+      <triangular vertex1="S_169" vertex2="S_168" vertex3="S_250" type="ABSOLUTE"/>
+      <triangular vertex1="S_169" vertex2="S_250" vertex3="S_170" type="ABSOLUTE"/>
+      <triangular vertex1="S_166" vertex2="S_248" vertex3="S_250" type="ABSOLUTE"/>
+      <triangular vertex1="S_166" vertex2="S_250" vertex3="S_168" type="ABSOLUTE"/>
+      <triangular vertex1="S_243" vertex2="S_245" vertex3="S_248" type="ABSOLUTE"/>
+      <triangular vertex1="S_245" vertex2="S_250" vertex3="S_248" type="ABSOLUTE"/>
+      <triangular vertex1="S_173" vertex2="S_170" vertex3="S_250" type="ABSOLUTE"/>
+      <triangular vertex1="S_173" vertex2="S_250" vertex3="S_251" type="ABSOLUTE"/>
+      <triangular vertex1="S_98" vertex2="S_173" vertex3="S_251" type="ABSOLUTE"/>
+      <triangular vertex1="S_98" vertex2="S_251" vertex3="S_157" type="ABSOLUTE"/>
+      <triangular vertex1="S_157" vertex2="S_251" vertex3="S_158" type="ABSOLUTE"/>
+      <triangular vertex1="S_251" vertex2="S_249" vertex3="S_158" type="ABSOLUTE"/>
+      <triangular vertex1="S_244" vertex2="S_249" vertex3="S_251" type="ABSOLUTE"/>
+      <triangular vertex1="S_244" vertex2="S_251" vertex3="S_247" type="ABSOLUTE"/>
+      <triangular vertex1="S_245" vertex2="S_247" vertex3="S_250" type="ABSOLUTE"/>
+      <triangular vertex1="S_247" vertex2="S_251" vertex3="S_250" type="ABSOLUTE"/>
+      <triangular vertex1="S_181" vertex2="S_197" vertex3="S_162" type="ABSOLUTE"/>
+      <triangular vertex1="S_181" vertex2="S_162" vertex3="S_164" type="ABSOLUTE"/>
+      <triangular vertex1="S_252" vertex2="S_100" vertex3="S_253" type="ABSOLUTE"/>
+      <triangular vertex1="S_100" vertex2="S_254" vertex3="S_253" type="ABSOLUTE"/>
+      <triangular vertex1="S_186" vertex2="S_252" vertex3="S_255" type="ABSOLUTE"/>
+      <triangular vertex1="S_252" vertex2="S_253" vertex3="S_255" type="ABSOLUTE"/>
+      <triangular vertex1="S_254" vertex2="S_257" vertex3="S_253" type="ABSOLUTE"/>
+      <triangular vertex1="S_257" vertex2="S_255" vertex3="S_253" type="ABSOLUTE"/>
+      <triangular vertex1="S_183" vertex2="S_184" vertex3="S_258" type="ABSOLUTE"/>
+      <triangular vertex1="S_183" vertex2="S_258" vertex3="S_182" type="ABSOLUTE"/>
+      <triangular vertex1="S_186" vertex2="S_255" vertex3="S_184" type="ABSOLUTE"/>
+      <triangular vertex1="S_255" vertex2="S_258" vertex3="S_184" type="ABSOLUTE"/>
+      <triangular vertex1="S_254" vertex2="S_100" vertex3="S_256" type="ABSOLUTE"/>
+      <triangular vertex1="S_100" vertex2="S_259" vertex3="S_256" type="ABSOLUTE"/>
+      <triangular vertex1="S_257" vertex2="S_254" vertex3="S_260" type="ABSOLUTE"/>
+      <triangular vertex1="S_254" vertex2="S_256" vertex3="S_260" type="ABSOLUTE"/>
+      <triangular vertex1="S_257" vertex2="S_261" vertex3="S_255" type="ABSOLUTE"/>
+      <triangular vertex1="S_261" vertex2="S_258" vertex3="S_255" type="ABSOLUTE"/>
+      <triangular vertex1="S_176" vertex2="S_262" vertex3="S_177" type="ABSOLUTE"/>
+      <triangular vertex1="S_262" vertex2="S_259" vertex3="S_177" type="ABSOLUTE"/>
+      <triangular vertex1="S_260" vertex2="S_256" vertex3="S_262" type="ABSOLUTE"/>
+      <triangular vertex1="S_256" vertex2="S_259" vertex3="S_262" type="ABSOLUTE"/>
+      <triangular vertex1="S_260" vertex2="S_263" vertex3="S_257" type="ABSOLUTE"/>
+      <triangular vertex1="S_263" vertex2="S_261" vertex3="S_257" type="ABSOLUTE"/>
+      <triangular vertex1="S_179" vertex2="S_182" vertex3="S_264" type="ABSOLUTE"/>
+      <triangular vertex1="S_182" vertex2="S_258" vertex3="S_264" type="ABSOLUTE"/>
+      <triangular vertex1="S_181" vertex2="S_179" vertex3="S_264" type="ABSOLUTE"/>
+      <triangular vertex1="S_181" vertex2="S_264" vertex3="S_206" type="ABSOLUTE"/>
+      <triangular vertex1="S_262" vertex2="S_265" vertex3="S_260" type="ABSOLUTE"/>
+      <triangular vertex1="S_265" vertex2="S_263" vertex3="S_260" type="ABSOLUTE"/>
+      <triangular vertex1="S_209" vertex2="S_208" vertex3="S_266" type="ABSOLUTE"/>
+      <triangular vertex1="S_209" vertex2="S_266" vertex3="S_210" type="ABSOLUTE"/>
+      <triangular vertex1="S_206" vertex2="S_264" vertex3="S_266" type="ABSOLUTE"/>
+      <triangular vertex1="S_206" vertex2="S_266" vertex3="S_208" type="ABSOLUTE"/>
+      <triangular vertex1="S_258" vertex2="S_261" vertex3="S_264" type="ABSOLUTE"/>
+      <triangular vertex1="S_261" vertex2="S_266" vertex3="S_264" type="ABSOLUTE"/>
+      <triangular vertex1="S_175" vertex2="S_267" vertex3="S_262" type="ABSOLUTE"/>
+      <triangular vertex1="S_175" vertex2="S_262" vertex3="S_176" type="ABSOLUTE"/>
+      <triangular vertex1="S_212" vertex2="S_210" vertex3="S_266" type="ABSOLUTE"/>
+      <triangular vertex1="S_212" vertex2="S_266" vertex3="S_268" type="ABSOLUTE"/>
+      <triangular vertex1="S_261" vertex2="S_263" vertex3="S_266" type="ABSOLUTE"/>
+      <triangular vertex1="S_263" vertex2="S_268" vertex3="S_266" type="ABSOLUTE"/>
+      <triangular vertex1="S_214" vertex2="S_212" vertex3="S_268" type="ABSOLUTE"/>
+      <triangular vertex1="S_214" vertex2="S_268" vertex3="S_269" type="ABSOLUTE"/>
+      <triangular vertex1="S_151" vertex2="S_214" vertex3="S_269" type="ABSOLUTE"/>
+      <triangular vertex1="S_151" vertex2="S_269" vertex3="S_174" type="ABSOLUTE"/>
+      <triangular vertex1="S_174" vertex2="S_269" vertex3="S_175" type="ABSOLUTE"/>
+      <triangular vertex1="S_269" vertex2="S_267" vertex3="S_175" type="ABSOLUTE"/>
+      <triangular vertex1="S_262" vertex2="S_267" vertex3="S_269" type="ABSOLUTE"/>
+      <triangular vertex1="S_262" vertex2="S_269" vertex3="S_265" type="ABSOLUTE"/>
+      <triangular vertex1="S_263" vertex2="S_265" vertex3="S_268" type="ABSOLUTE"/>
+      <triangular vertex1="S_265" vertex2="S_269" vertex3="S_268" type="ABSOLUTE"/>
+      <triangular vertex1="S_270" vertex2="S_150" vertex3="S_271" type="ABSOLUTE"/>
+      <triangular vertex1="S_150" vertex2="S_272" vertex3="S_271" type="ABSOLUTE"/>
+      <triangular vertex1="S_213" vertex2="S_270" vertex3="S_273" type="ABSOLUTE"/>
+      <triangular vertex1="S_270" vertex2="S_271" vertex3="S_273" type="ABSOLUTE"/>
+      <triangular vertex1="S_272" vertex2="S_275" vertex3="S_271" type="ABSOLUTE"/>
+      <triangular vertex1="S_275" vertex2="S_273" vertex3="S_271" type="ABSOLUTE"/>
+      <triangular vertex1="S_210" vertex2="S_211" vertex3="S_276" type="ABSOLUTE"/>
+      <triangular vertex1="S_210" vertex2="S_276" vertex3="S_209" type="ABSOLUTE"/>
+      <triangular vertex1="S_213" vertex2="S_273" vertex3="S_211" type="ABSOLUTE"/>
+      <triangular vertex1="S_273" vertex2="S_276" vertex3="S_211" type="ABSOLUTE"/>
+      <triangular vertex1="S_272" vertex2="S_150" vertex3="S_274" type="ABSOLUTE"/>
+      <triangular vertex1="S_150" vertex2="S_277" vertex3="S_274" type="ABSOLUTE"/>
+      <triangular vertex1="S_275" vertex2="S_272" vertex3="S_278" type="ABSOLUTE"/>
+      <triangular vertex1="S_272" vertex2="S_274" vertex3="S_278" type="ABSOLUTE"/>
+      <triangular vertex1="S_275" vertex2="S_279" vertex3="S_273" type="ABSOLUTE"/>
+      <triangular vertex1="S_279" vertex2="S_276" vertex3="S_273" type="ABSOLUTE"/>
+      <triangular vertex1="S_192" vertex2="S_280" vertex3="S_191" type="ABSOLUTE"/>
+      <triangular vertex1="S_280" vertex2="S_277" vertex3="S_191" type="ABSOLUTE"/>
+      <triangular vertex1="S_278" vertex2="S_274" vertex3="S_280" type="ABSOLUTE"/>
+      <triangular vertex1="S_274" vertex2="S_277" vertex3="S_280" type="ABSOLUTE"/>
+      <triangular vertex1="S_278" vertex2="S_281" vertex3="S_275" type="ABSOLUTE"/>
+      <triangular vertex1="S_281" vertex2="S_279" vertex3="S_275" type="ABSOLUTE"/>
+      <triangular vertex1="S_207" vertex2="S_209" vertex3="S_282" type="ABSOLUTE"/>
+      <triangular vertex1="S_209" vertex2="S_276" vertex3="S_282" type="ABSOLUTE"/>
+      <triangular vertex1="S_197" vertex2="S_207" vertex3="S_282" type="ABSOLUTE"/>
+      <triangular vertex1="S_197" vertex2="S_282" vertex3="S_195" type="ABSOLUTE"/>
+      <triangular vertex1="S_280" vertex2="S_283" vertex3="S_278" type="ABSOLUTE"/>
+      <triangular vertex1="S_283" vertex2="S_281" vertex3="S_278" type="ABSOLUTE"/>
+      <triangular vertex1="S_199" vertex2="S_198" vertex3="S_284" type="ABSOLUTE"/>
+      <triangular vertex1="S_199" vertex2="S_284" vertex3="S_200" type="ABSOLUTE"/>
+      <triangular vertex1="S_195" vertex2="S_282" vertex3="S_284" type="ABSOLUTE"/>
+      <triangular vertex1="S_195" vertex2="S_284" vertex3="S_198" type="ABSOLUTE"/>
+      <triangular vertex1="S_276" vertex2="S_279" vertex3="S_282" type="ABSOLUTE"/>
+      <triangular vertex1="S_279" vertex2="S_284" vertex3="S_282" type="ABSOLUTE"/>
+      <triangular vertex1="S_193" vertex2="S_285" vertex3="S_280" type="ABSOLUTE"/>
+      <triangular vertex1="S_193" vertex2="S_280" vertex3="S_192" type="ABSOLUTE"/>
+      <triangular vertex1="S_202" vertex2="S_200" vertex3="S_284" type="ABSOLUTE"/>
+      <triangular vertex1="S_202" vertex2="S_284" vertex3="S_286" type="ABSOLUTE"/>
+      <triangular vertex1="S_279" vertex2="S_281" vertex3="S_284" type="ABSOLUTE"/>
+      <triangular vertex1="S_281" vertex2="S_286" vertex3="S_284" type="ABSOLUTE"/>
+      <triangular vertex1="S_204" vertex2="S_202" vertex3="S_286" type="ABSOLUTE"/>
+      <triangular vertex1="S_204" vertex2="S_286" vertex3="S_287" type="ABSOLUTE"/>
+      <triangular vertex1="S_125" vertex2="S_204" vertex3="S_287" type="ABSOLUTE"/>
+      <triangular vertex1="S_125" vertex2="S_287" vertex3="S_194" type="ABSOLUTE"/>
+      <triangular vertex1="S_194" vertex2="S_287" vertex3="S_193" type="ABSOLUTE"/>
+      <triangular vertex1="S_287" vertex2="S_285" vertex3="S_193" type="ABSOLUTE"/>
+      <triangular vertex1="S_280" vertex2="S_285" vertex3="S_287" type="ABSOLUTE"/>
+      <triangular vertex1="S_280" vertex2="S_287" vertex3="S_283" type="ABSOLUTE"/>
+      <triangular vertex1="S_281" vertex2="S_283" vertex3="S_286" type="ABSOLUTE"/>
+      <triangular vertex1="S_283" vertex2="S_287" vertex3="S_286" type="ABSOLUTE"/>
+    </tessellated>
+  </solids>
+  <structure>
+    <volume name="Vol">
+      <materialref ref="G4_A-150_TISSUE"/>
+      <solidref ref="S"/>
+      <auxiliary auxtype="Color" auxvalue="#adb5bd00"/>
+    </volume>
+    <volume name="worldVOL">
+      <materialref ref="G4_AIR"/>
+      <solidref ref="WorldBox"/>
+      <physvol name="PV_Vol">
+        <volumeref ref="Vol"/>
+        <positionref ref="center"/>
+        <rotationref ref="identity"/>
+      </physvol>
+    </volume>
+  </structure>
+  <setup name="Default" version="1.0">
+    <world ref="worldVOL"/>
+  </setup>
+</gdml>

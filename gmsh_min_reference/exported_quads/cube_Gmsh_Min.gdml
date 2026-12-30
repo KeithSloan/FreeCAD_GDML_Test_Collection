@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<gdml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://service-spi.web.cern.ch/service-spi/app/releases/GDML/schema/gdml.xsd">
+  <define>
+    <constant name="HALFPI" value="pi/2"/>
+    <constant name="PI" value="1*pi"/>
+    <constant name="TWOPI" value="2*pi"/>
+    <position name="S_0" unit="mm" x="30.0" y="-20.0" z="15.0"/>
+    <position name="S_1" unit="mm" x="34.545196533203125" y="-24.545194625854492" z="22.660444259643555"/>
+    <position name="S_2" unit="mm" x="35.71497344970703" y="-15.714972496032715" z="27.205638885498047"/>
+    <position name="S_3" unit="mm" x="31.169776916503906" y="-11.169777870178223" z="19.545194625854492"/>
+    <position name="S_4" unit="mm" x="38.830223083496094" y="-18.830223083496094" z="10.454805374145508"/>
+    <position name="S_5" unit="mm" x="40.0" y="-10.0" z="15.0"/>
+    <position name="S_6" unit="mm" x="44.545196533203125" y="-14.545194625854492" z="22.660444259643555"/>
+    <position name="S_7" unit="mm" x="38.830223083496094" y="-18.830223083496094" z="10.454805374145508"/>
+    <position name="S_8" unit="mm" x="44.545196533203125" y="-14.545194625854492" z="22.660444259643555"/>
+    <position name="S_9" unit="mm" x="43.37541580200195" y="-23.375417709350586" z="18.115249633789062"/>
+    <position name="S_10" unit="mm" x="38.830223083496094" y="-18.830223083496094" z="10.454805374145508"/>
+    <position name="S_11" unit="mm" x="43.37541580200195" y="-23.375417709350586" z="18.115249633789062"/>
+    <position name="S_12" unit="mm" x="34.545196533203125" y="-24.545194625854492" z="22.660444259643555"/>
+    <position name="S_13" unit="mm" x="30.0" y="-20.0" z="15.0"/>
+    <position name="S_14" unit="mm" x="40.0" y="-10.0" z="15.0"/>
+    <position name="S_15" unit="mm" x="31.169776916503906" y="-11.169777870178223" z="19.545194625854492"/>
+    <position name="S_16" unit="mm" x="35.71497344970703" y="-15.714972496032715" z="27.205638885498047"/>
+    <position name="S_17" unit="mm" x="44.545196533203125" y="-14.545194625854492" z="22.660444259643555"/>
+    <position name="S_18" unit="mm" x="31.169776916503906" y="-11.169777870178223" z="19.545194625854492"/>
+    <position name="S_19" unit="mm" x="40.0" y="-10.0" z="15.0"/>
+    <position name="S_20" unit="mm" x="38.830223083496094" y="-18.830223083496094" z="10.454805374145508"/>
+    <position name="S_21" unit="mm" x="30.0" y="-20.0" z="15.0"/>
+    <position name="S_22" unit="mm" x="35.71497344970703" y="-15.714972496032715" z="27.205638885498047"/>
+    <position name="S_23" unit="mm" x="34.545196533203125" y="-24.545194625854492" z="22.660444259643555"/>
+    <position name="S_24" unit="mm" x="43.37541580200195" y="-23.375417709350586" z="18.115249633789062"/>
+    <position name="S_25" unit="mm" x="44.545196533203125" y="-14.545194625854492" z="22.660444259643555"/>
+    <position name="center" x="0" y="0" z="0" unit="mm"/>
+    <rotation name="identity" x="0" y="0" z="0"/>
+  </define>
+  <materials/>
+  <solids>
+    <box name="WorldBox" x="400.0" y="400.0" z="400.0" lunit="mm"/>
+    <tessellated name="S">
+      <quadrangular vertex1="S_0" vertex2="S_1" vertex3="S_2" vertex4="S_3" type="ABSOLUTE"/>
+      <triangular vertex1="S_4" vertex2="S_5" vertex3="S_6" type="ABSOLUTE"/>
+      <triangular vertex1="S_7" vertex2="S_8" vertex3="S_9" type="ABSOLUTE"/>
+      <quadrangular vertex1="S_10" vertex2="S_11" vertex3="S_12" vertex4="S_13" type="ABSOLUTE"/>
+      <quadrangular vertex1="S_14" vertex2="S_15" vertex3="S_16" vertex4="S_17" type="ABSOLUTE"/>
+      <quadrangular vertex1="S_18" vertex2="S_19" vertex3="S_20" vertex4="S_21" type="ABSOLUTE"/>
+      <quadrangular vertex1="S_22" vertex2="S_23" vertex3="S_24" vertex4="S_25" type="ABSOLUTE"/>
+    </tessellated>
+  </solids>
+  <structure>
+    <volume name="Vol">
+      <materialref ref="G4_A-150_TISSUE"/>
+      <solidref ref="S"/>
+      <auxiliary auxtype="Color" auxvalue="#adb5bd00"/>
+    </volume>
+    <volume name="worldVOL">
+      <materialref ref="G4_AIR"/>
+      <solidref ref="WorldBox"/>
+      <physvol name="PV_Vol">
+        <volumeref ref="Vol"/>
+        <positionref ref="center"/>
+        <rotationref ref="identity"/>
+      </physvol>
+    </volume>
+  </structure>
+  <setup name="Default" version="1.0">
+    <world ref="worldVOL"/>
+  </setup>
+</gdml>

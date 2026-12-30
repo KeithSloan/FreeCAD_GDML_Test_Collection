@@ -13,7 +13,7 @@ import Part
 from FreeCAD import Placement, Rotation, Vector
 from PySide import QtCore, QtWidgets
 
-from harness import (CASES, KNOWN, Failed, case, modalDialog, needGmsh,
+from harness import (CASES, DISABLED, KNOWN, Failed, case, modalDialog, needGmsh,
                      pump)
 
 PLACED = Placement(Vector(30, -20, 15), Rotation(Vector(1, 1, 0), 40))
@@ -59,11 +59,31 @@ def _(t):
     for name in menuCommands():
         if not t.check(name in known, f"{name} is in the menu, not registered"):
             continue
-    for group in ("GmshGroup", "Mesh2TessGroup"):
-        from freecad.gdml import GDMLCommands
-        for name in getattr(GDMLCommands, group)().GetCommands():
-            t.check(name in known, f"{group} offers {name}, which does not "
-                                   "exist")
+    from freecad.gdml import GDMLCommands
+    for name in GDMLCommands.Mesh2TessGroup().GetCommands():
+        t.check(name in known, f"Mesh2TessGroup offers {name}, which does "
+                               "not exist")
+
+
+@case("Menu", "Gmsh Min is greyed out")
+def _(t):
+    """Shown, but it cannot be used: see benchmark/BENCHMARK.md in the
+    workbench."""
+    doc, world = t.newDoc()
+    b = gd().makeBox(10, 10, 10, material="G4_Al")
+    for name in DISABLED:
+        t.check(name in menuCommands(), f"{name} is in the menu")
+        command = FreeCADGui.Command.get(name)
+        t.check(not command.isActive(), f"{name} is greyed out")
+        t.check("Disabled" in command.getInfo()["toolTip"],
+                f"{name}: the tooltip says why")
+        FreeCADGui.Selection.clearSelection()
+        FreeCADGui.Selection.addSelection(b)
+        FreeCADGui.runCommand(name, 0)
+        pump(20)
+        t.check(not FreeCADGui.Control.activeDialog(), f"{name} does nothing")
+    t.check(FreeCADGui.Command.get("TessellateGmshCommand").isActive(),
+            "Gmsh Tessellate is not greyed out")
 
 
 @case("Menu", "every command has a test")
@@ -83,7 +103,7 @@ def _(t):
 @case("Menu", "nothing selected")
 def _(t):
     """Without a selection a command must do nothing, or say what it needs."""
-    skip = {"AddMaterialCommand", "Draft_ArrayTools", "GmshGroupCommand",
+    skip = {"AddMaterialCommand", "Draft_ArrayTools",
             "Mesh2TessGroupCommand", "Mesh2TessCommand",
             "SetBorderSurfaceCommand", "Mesh_FromPartShape",
             "Mesh_Evaluation"}
@@ -570,6 +590,9 @@ def exportTess(t, doc, source, rel):
     solids = [s.tag for s in root.find("solids")]
     t.check(solids.count("tessellated") == 1,
             f"one tessellated solid is exported: {solids}")
+    quads = len(list(root.iter("quadrangular")))
+    t.check(quads == 0, f"{quads} quads are exported: Geant4 refuses those "
+                        "that are not quite flat, and is slower with them")
     vols = [t.volumeOf(s) for s, _m in t.reimport().values()]
     t.near(sum(vols), source.Shape.Volume,
            "volume after export and import", rel)
@@ -789,7 +812,7 @@ gmshCases("TessGmshMinQuadCommand", "AddMinTessellateWidget",
           {"surfaceDeviation": 0.1, "angularDeviation": 15}, True)
 
 
-@case("GmshGroupCommand", "a tessellated solid whose original is gone")
+@case("TessellateGmshCommand", "a tessellated solid whose original is gone")
 def _(t):
     """Says that it cannot be meshed again, and opens no panel."""
     doc, world = t.newDoc()
@@ -806,7 +829,7 @@ def _(t):
         t.check(not FreeCADGui.Control.activeDialog(), "no panel is open")
 
 
-@case("GmshGroupCommand", "the tessellated solid is deleted")
+@case("TessellateGmshCommand", "the tessellated solid is deleted")
 def _(t):
     """The export warns that the original is left out; it can be meshed
     again."""
@@ -827,7 +850,7 @@ def _(t):
                     "the export warns about it")
 
 
-@case("GmshGroupCommand", "a volume with others inside it")
+@case("TessellateGmshCommand", "a volume with others inside it")
 def _(t):
     """The tessellation takes the place of the solid that holds them."""
     doc, world = t.newDoc()
@@ -846,7 +869,7 @@ def _(t):
     t.check(tags == ["box", "box", "tessellated"], f"solids: {tags}")
 
 
-@case("GmshGroupCommand", "one Gmsh command after another")
+@case("TessellateGmshCommand", "one Gmsh command after another")
 def _(t):
     """Any of them can mesh again what another one made."""
     doc, world = t.newDoc()
@@ -879,16 +902,28 @@ def _(t):
     n = [len(f) for f in o.Proxy.facets]
     t.check(n.count(4) > len(n) / 2,
             f"{n.count(4)} of {len(n)} facets are quads")
-    root = exportTess(t, doc, p, 0.02)
-    t.check(len(list(root.iter("quadrangular"))) > 0, "quads are exported")
+    exportTess(t, doc, p, 0.02)
 
 
-@case("GmshGroupCommand", "offers the Gmsh commands")
+@case("TessellateGmshCommand", "quads that are not convex or not flat")
 def _(t):
-    from freecad.gdml import GDMLCommands
-    offered = GDMLCommands.GmshGroup().GetCommands()
-    for name in ("TessellateGmshCommand", "TessGmshMinCommand"):
-        t.check(name in offered, f"{name} is offered")
+    """Exported as two triangles, cut so that they do not fold over."""
+    from freecad.gdml.exportGDML import splitQuad
+    square = [Vector(0, 0, 0), Vector(1, 0, 0), Vector(1, 1, 0),
+              Vector(0, 1, 0)]
+    for name, i, corner in (("flat", 2, square[2]),
+                            ("concave", 2, Vector(0.2, 0.2, 0)),
+                            ("concave", 1, Vector(0.2, 0.8, 0)),
+                            ("three in a line", 2, Vector(0.5, 0.5, 0)),
+                            ("not flat", 3, Vector(0, 1, 0.3))):
+        p = list(square)
+        p[i] = corner
+        cut = splitQuad(p)
+        t.check(sorted({c for f in cut for c in f}) == [0, 1, 2, 3],
+                f"{name}: all corners are used")
+        z = [(p[b] - p[a]).cross(p[c] - p[a]).z for a, b, c in cut]
+        t.check(min(z) > 0.01, f"{name}: both triangles face the same way: "
+                               f"{z}")
 
 
 # ---------------------------------------------------------------- decimate

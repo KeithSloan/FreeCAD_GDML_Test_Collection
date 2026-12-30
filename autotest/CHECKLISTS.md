@@ -50,8 +50,7 @@ C and the Geant4 stage can run with FreeCAD open.
       (from `~/Workbenches/GDML`).
 - [ ] Menu commands: `AT_GMSH=require autotest/run_commands.sh` ends with no `FAIL`, `CRASH` or
       `TIMEOUT`; anything `FIXED` is deleted from `commands/known_bugs.py`.
-- [ ] Gmsh commands (Gmsh Tessellate, Gmsh Min Tessellate) work on one file
-      in each FreeCAD.
+- [ ] Gmsh Tessellate works on one file in each FreeCAD.
 
 **Release**
 - [ ] `package.xml`: `<version>` bumped and `<date>` set (every push to Main).

@@ -1,0 +1,211 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<gdml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://service-spi.web.cern.ch/service-spi/app/releases/GDML/schema/gdml.xsd">
+  <define>
+    <constant name="HALFPI" value="pi/2"/>
+    <constant name="PI" value="1*pi"/>
+    <constant name="TWOPI" value="2*pi"/>
+    <position name="S_0" unit="mm" x="52.524349212646484" y="-30.765592575073242" z="34.41019821166992"/>
+    <position name="S_1" unit="mm" x="52.46580505371094" y="-32.46580505371094" z="33.43613815307617"/>
+    <position name="S_2" unit="mm" x="38.830223083496094" y="-18.830223083496094" z="10.454805374145508"/>
+    <position name="S_3" unit="mm" x="38.888763427734375" y="-17.130008697509766" z="11.428863525390625"/>
+    <position name="S_4" unit="mm" x="52.24129867553711" y="-29.175670623779297" z="35.52149200439453"/>
+    <position name="S_5" unit="mm" x="38.605716705322266" y="-15.54008674621582" z="12.54015827178955"/>
+    <position name="S_6" unit="mm" x="37.9919548034668" y="-14.121556282043457" z="13.745983123779297"/>
+    <position name="S_7" unit="mm" x="51.627540588378906" y="-27.75714111328125" z="36.727317810058594"/>
+    <position name="S_8" unit="mm" x="50.7066535949707" y="-26.564516067504883" z="37.9813346862793"/>
+    <position name="S_9" unit="mm" x="37.071067810058594" y="-12.928932189941406" z="15.0"/>
+    <position name="S_10" unit="mm" x="35.87844467163086" y="-12.008045196533203" z="16.254016876220703"/>
+    <position name="S_11" unit="mm" x="49.5140266418457" y="-25.64362907409668" z="39.2353515625"/>
+    <position name="S_12" unit="mm" x="34.45991516113281" y="-11.39428424835205" z="17.459840774536133"/>
+    <position name="S_13" unit="mm" x="48.095497131347656" y="-25.029869079589844" z="40.4411735534668"/>
+    <position name="S_14" unit="mm" x="32.869991302490234" y="-11.111235618591309" z="18.571136474609375"/>
+    <position name="S_15" unit="mm" x="44.805362701416016" y="-24.805362701416016" z="42.526527404785156"/>
+    <position name="S_16" unit="mm" x="43.06019592285156" y="-25.203245162963867" z="43.3259162902832"/>
+    <position name="S_17" unit="mm" x="29.424610137939453" y="-11.567660331726074" z="20.34458351135254"/>
+    <position name="S_18" unit="mm" x="27.701553344726562" y="-12.289592742919922" z="20.938583374023438"/>
+    <position name="S_19" unit="mm" x="41.33713912963867" y="-25.9251766204834" z="43.919918060302734"/>
+    <position name="S_20" unit="mm" x="39.70241165161133" y="-26.943416595458984" z="44.28569793701172"/>
+    <position name="S_21" unit="mm" x="26.06682586669922" y="-13.307832717895508" z="21.304367065429688"/>
+    <position name="S_22" unit="mm" x="24.583248138427734" y="-14.583248138427734" z="21.427875518798828"/>
+    <position name="S_23" unit="mm" x="38.218833923339844" y="-28.21883201599121" z="44.409210205078125"/>
+    <position name="S_24" unit="mm" x="36.943416595458984" y="-29.702409744262695" z="44.28569793701172"/>
+    <position name="S_25" unit="mm" x="23.307832717895508" y="-16.06682586669922" z="21.304367065429688"/>
+    <position name="S_26" unit="mm" x="22.289592742919922" y="-17.701553344726562" z="20.938583374023438"/>
+    <position name="S_27" unit="mm" x="35.92517852783203" y="-31.337139129638672" z="43.919918060302734"/>
+    <position name="S_28" unit="mm" x="35.203243255615234" y="-33.06019592285156" z="43.3259162902832"/>
+    <position name="S_29" unit="mm" x="21.56766128540039" y="-19.424610137939453" z="20.34458351135254"/>
+    <position name="S_30" unit="mm" x="34.805362701416016" y="-34.805362701416016" z="42.526527404785156"/>
+    <position name="S_31" unit="mm" x="21.169776916503906" y="-21.169776916503906" z="19.545194625854492"/>
+    <position name="S_32" unit="mm" x="34.74681854248047" y="-36.505577087402344" z="41.55247116088867"/>
+    <position name="S_33" unit="mm" x="21.111236572265625" y="-22.869991302490234" z="18.571136474609375"/>
+    <position name="S_34" unit="mm" x="21.394283294677734" y="-24.45991325378418" z="17.459840774536133"/>
+    <position name="S_35" unit="mm" x="35.029869079589844" y="-38.095497131347656" z="40.4411735534668"/>
+    <position name="S_36" unit="mm" x="35.64363098144531" y="-39.5140266418457" z="39.2353515625"/>
+    <position name="S_37" unit="mm" x="22.008045196533203" y="-25.878442764282227" z="16.254016876220703"/>
+    <position name="S_38" unit="mm" x="22.928932189941406" y="-27.071067810058594" z="15.0"/>
+    <position name="S_39" unit="mm" x="36.564517974853516" y="-40.7066535949707" z="37.9813346862793"/>
+    <position name="S_40" unit="mm" x="37.75714111328125" y="-41.627540588378906" z="36.727317810058594"/>
+    <position name="S_41" unit="mm" x="24.121557235717773" y="-27.991954803466797" z="13.745983123779297"/>
+    <position name="S_42" unit="mm" x="25.54008674621582" y="-28.605716705322266" z="12.54015827178955"/>
+    <position name="S_43" unit="mm" x="39.1756706237793" y="-42.24129867553711" z="35.52149200439453"/>
+    <position name="S_44" unit="mm" x="40.765594482421875" y="-42.524349212646484" z="34.41019821166992"/>
+    <position name="S_45" unit="mm" x="27.130008697509766" y="-28.888763427734375" z="11.428863525390625"/>
+    <position name="S_46" unit="mm" x="44.210975646972656" y="-42.06792449951172" z="32.636749267578125"/>
+    <position name="S_47" unit="mm" x="30.575389862060547" y="-28.43233871459961" z="9.655416488647461"/>
+    <position name="S_48" unit="mm" x="45.93402862548828" y="-41.34599304199219" z="32.04275131225586"/>
+    <position name="S_49" unit="mm" x="32.29844665527344" y="-27.710407257080078" z="9.061416625976562"/>
+    <position name="S_50" unit="mm" x="33.93317413330078" y="-26.692167282104492" z="8.695633888244629"/>
+    <position name="S_51" unit="mm" x="47.56875991821289" y="-40.32775115966797" z="31.67696762084961"/>
+    <position name="S_52" unit="mm" x="49.052337646484375" y="-39.052337646484375" z="31.553457260131836"/>
+    <position name="S_53" unit="mm" x="35.416751861572266" y="-25.416751861572266" z="8.572123527526855"/>
+    <position name="S_54" unit="mm" x="36.692169189453125" y="-23.93317413330078" z="8.695633888244629"/>
+    <position name="S_55" unit="mm" x="50.32775115966797" y="-37.56875991821289" z="31.67696762084961"/>
+    <position name="S_56" unit="mm" x="51.34599304199219" y="-35.93402862548828" z="32.04275131225586"/>
+    <position name="S_57" unit="mm" x="37.71040725708008" y="-22.298446655273438" z="9.061416625976562"/>
+    <position name="S_58" unit="mm" x="38.43233871459961" y="-20.575389862060547" z="9.655416488647461"/>
+    <position name="S_59" unit="mm" x="52.06792449951172" y="-34.210975646972656" z="32.636749267578125"/>
+    <position name="center" x="0" y="0" z="0" unit="mm"/>
+    <rotation name="identity" x="0" y="0" z="0"/>
+  </define>
+  <materials/>
+  <solids>
+    <box name="WorldBox" x="400.0" y="400.0" z="400.0" lunit="mm"/>
+    <tessellated name="S">
+      <triangular vertex1="S_22" vertex2="S_24" vertex3="S_27" type="ABSOLUTE"/>
+      <triangular vertex1="S_27" vertex2="S_23" vertex3="S_22" type="ABSOLUTE"/>
+      <triangular vertex1="S_54" vertex2="S_55" vertex3="S_51" type="ABSOLUTE"/>
+      <triangular vertex1="S_51" vertex2="S_52" vertex3="S_54" type="ABSOLUTE"/>
+      <triangular vertex1="S_24" vertex2="S_22" vertex3="S_47" type="ABSOLUTE"/>
+      <triangular vertex1="S_47" vertex2="S_25" vertex3="S_24" type="ABSOLUTE"/>
+      <triangular vertex1="S_52" vertex2="S_53" vertex3="S_47" type="ABSOLUTE"/>
+      <triangular vertex1="S_47" vertex2="S_54" vertex3="S_52" type="ABSOLUTE"/>
+      <triangular vertex1="S_1" vertex2="S_2" vertex3="S_3" type="ABSOLUTE"/>
+      <triangular vertex1="S_1" vertex2="S_3" vertex3="S_0" type="ABSOLUTE"/>
+      <triangular vertex1="S_5" vertex2="S_4" vertex3="S_0" type="ABSOLUTE"/>
+      <triangular vertex1="S_5" vertex2="S_0" vertex3="S_3" type="ABSOLUTE"/>
+      <triangular vertex1="S_5" vertex2="S_6" vertex3="S_4" type="ABSOLUTE"/>
+      <triangular vertex1="S_6" vertex2="S_7" vertex3="S_4" type="ABSOLUTE"/>
+      <triangular vertex1="S_9" vertex2="S_8" vertex3="S_7" type="ABSOLUTE"/>
+      <triangular vertex1="S_9" vertex2="S_7" vertex3="S_6" type="ABSOLUTE"/>
+      <triangular vertex1="S_9" vertex2="S_10" vertex3="S_8" type="ABSOLUTE"/>
+      <triangular vertex1="S_10" vertex2="S_11" vertex3="S_8" type="ABSOLUTE"/>
+      <triangular vertex1="S_10" vertex2="S_12" vertex3="S_13" type="ABSOLUTE"/>
+      <triangular vertex1="S_10" vertex2="S_13" vertex3="S_11" type="ABSOLUTE"/>
+      <triangular vertex1="S_17" vertex2="S_18" vertex3="S_19" type="ABSOLUTE"/>
+      <triangular vertex1="S_17" vertex2="S_19" vertex3="S_16" type="ABSOLUTE"/>
+      <triangular vertex1="S_19" vertex2="S_18" vertex3="S_20" type="ABSOLUTE"/>
+      <triangular vertex1="S_18" vertex2="S_21" vertex3="S_20" type="ABSOLUTE"/>
+      <triangular vertex1="S_21" vertex2="S_22" vertex3="S_23" type="ABSOLUTE"/>
+      <triangular vertex1="S_21" vertex2="S_23" vertex3="S_20" type="ABSOLUTE"/>
+      <triangular vertex1="S_25" vertex2="S_26" vertex3="S_24" type="ABSOLUTE"/>
+      <triangular vertex1="S_26" vertex2="S_27" vertex3="S_24" type="ABSOLUTE"/>
+      <triangular vertex1="S_27" vertex2="S_26" vertex3="S_29" type="ABSOLUTE"/>
+      <triangular vertex1="S_27" vertex2="S_29" vertex3="S_28" type="ABSOLUTE"/>
+      <triangular vertex1="S_28" vertex2="S_29" vertex3="S_31" type="ABSOLUTE"/>
+      <triangular vertex1="S_28" vertex2="S_31" vertex3="S_30" type="ABSOLUTE"/>
+      <triangular vertex1="S_30" vertex2="S_31" vertex3="S_32" type="ABSOLUTE"/>
+      <triangular vertex1="S_31" vertex2="S_33" vertex3="S_32" type="ABSOLUTE"/>
+      <triangular vertex1="S_33" vertex2="S_34" vertex3="S_32" type="ABSOLUTE"/>
+      <triangular vertex1="S_34" vertex2="S_35" vertex3="S_32" type="ABSOLUTE"/>
+      <triangular vertex1="S_35" vertex2="S_34" vertex3="S_37" type="ABSOLUTE"/>
+      <triangular vertex1="S_35" vertex2="S_37" vertex3="S_36" type="ABSOLUTE"/>
+      <triangular vertex1="S_37" vertex2="S_38" vertex3="S_39" type="ABSOLUTE"/>
+      <triangular vertex1="S_37" vertex2="S_39" vertex3="S_36" type="ABSOLUTE"/>
+      <triangular vertex1="S_39" vertex2="S_38" vertex3="S_40" type="ABSOLUTE"/>
+      <triangular vertex1="S_38" vertex2="S_41" vertex3="S_40" type="ABSOLUTE"/>
+      <triangular vertex1="S_41" vertex2="S_42" vertex3="S_43" type="ABSOLUTE"/>
+      <triangular vertex1="S_41" vertex2="S_43" vertex3="S_40" type="ABSOLUTE"/>
+      <triangular vertex1="S_45" vertex2="S_44" vertex3="S_42" type="ABSOLUTE"/>
+      <triangular vertex1="S_44" vertex2="S_43" vertex3="S_42" type="ABSOLUTE"/>
+      <triangular vertex1="S_49" vertex2="S_48" vertex3="S_47" type="ABSOLUTE"/>
+      <triangular vertex1="S_48" vertex2="S_46" vertex3="S_47" type="ABSOLUTE"/>
+      <triangular vertex1="S_49" vertex2="S_50" vertex3="S_51" type="ABSOLUTE"/>
+      <triangular vertex1="S_49" vertex2="S_51" vertex3="S_48" type="ABSOLUTE"/>
+      <triangular vertex1="S_53" vertex2="S_52" vertex3="S_51" type="ABSOLUTE"/>
+      <triangular vertex1="S_53" vertex2="S_51" vertex3="S_50" type="ABSOLUTE"/>
+      <triangular vertex1="S_57" vertex2="S_56" vertex3="S_54" type="ABSOLUTE"/>
+      <triangular vertex1="S_56" vertex2="S_55" vertex3="S_54" type="ABSOLUTE"/>
+      <triangular vertex1="S_57" vertex2="S_58" vertex3="S_56" type="ABSOLUTE"/>
+      <triangular vertex1="S_58" vertex2="S_59" vertex3="S_56" type="ABSOLUTE"/>
+      <triangular vertex1="S_2" vertex2="S_1" vertex3="S_59" type="ABSOLUTE"/>
+      <triangular vertex1="S_2" vertex2="S_59" vertex3="S_58" type="ABSOLUTE"/>
+      <triangular vertex1="S_40" vertex2="S_43" vertex3="S_39" type="ABSOLUTE"/>
+      <triangular vertex1="S_43" vertex2="S_44" vertex3="S_39" type="ABSOLUTE"/>
+      <triangular vertex1="S_28" vertex2="S_30" vertex3="S_27" type="ABSOLUTE"/>
+      <triangular vertex1="S_30" vertex2="S_32" vertex3="S_27" type="ABSOLUTE"/>
+      <triangular vertex1="S_36" vertex2="S_39" vertex3="S_23" type="ABSOLUTE"/>
+      <triangular vertex1="S_36" vertex2="S_23" vertex3="S_35" type="ABSOLUTE"/>
+      <triangular vertex1="S_32" vertex2="S_35" vertex3="S_23" type="ABSOLUTE"/>
+      <triangular vertex1="S_32" vertex2="S_23" vertex3="S_27" type="ABSOLUTE"/>
+      <triangular vertex1="S_48" vertex2="S_51" vertex3="S_55" type="ABSOLUTE"/>
+      <triangular vertex1="S_48" vertex2="S_55" vertex3="S_46" type="ABSOLUTE"/>
+      <triangular vertex1="S_55" vertex2="S_56" vertex3="S_1" type="ABSOLUTE"/>
+      <triangular vertex1="S_56" vertex2="S_59" vertex3="S_1" type="ABSOLUTE"/>
+      <triangular vertex1="S_46" vertex2="S_55" vertex3="S_1" type="ABSOLUTE"/>
+      <triangular vertex1="S_46" vertex2="S_1" vertex3="S_44" type="ABSOLUTE"/>
+      <triangular vertex1="S_15" vertex2="S_16" vertex3="S_13" type="ABSOLUTE"/>
+      <triangular vertex1="S_16" vertex2="S_19" vertex3="S_13" type="ABSOLUTE"/>
+      <triangular vertex1="S_39" vertex2="S_44" vertex3="S_8" type="ABSOLUTE"/>
+      <triangular vertex1="S_39" vertex2="S_8" vertex3="S_23" type="ABSOLUTE"/>
+      <triangular vertex1="S_20" vertex2="S_23" vertex3="S_8" type="ABSOLUTE"/>
+      <triangular vertex1="S_20" vertex2="S_8" vertex3="S_19" type="ABSOLUTE"/>
+      <triangular vertex1="S_0" vertex2="S_8" vertex3="S_44" type="ABSOLUTE"/>
+      <triangular vertex1="S_0" vertex2="S_44" vertex3="S_1" type="ABSOLUTE"/>
+      <triangular vertex1="S_11" vertex2="S_13" vertex3="S_19" type="ABSOLUTE"/>
+      <triangular vertex1="S_11" vertex2="S_19" vertex3="S_8" type="ABSOLUTE"/>
+      <triangular vertex1="S_4" vertex2="S_7" vertex3="S_8" type="ABSOLUTE"/>
+      <triangular vertex1="S_4" vertex2="S_8" vertex3="S_0" type="ABSOLUTE"/>
+      <triangular vertex1="S_41" vertex2="S_38" vertex3="S_45" type="ABSOLUTE"/>
+      <triangular vertex1="S_41" vertex2="S_45" vertex3="S_42" type="ABSOLUTE"/>
+      <triangular vertex1="S_29" vertex2="S_26" vertex3="S_33" type="ABSOLUTE"/>
+      <triangular vertex1="S_29" vertex2="S_33" vertex3="S_31" type="ABSOLUTE"/>
+      <triangular vertex1="S_37" vertex2="S_34" vertex3="S_25" type="ABSOLUTE"/>
+      <triangular vertex1="S_37" vertex2="S_25" vertex3="S_38" type="ABSOLUTE"/>
+      <triangular vertex1="S_38" vertex2="S_25" vertex3="S_45" type="ABSOLUTE"/>
+      <triangular vertex1="S_25" vertex2="S_47" vertex3="S_45" type="ABSOLUTE"/>
+      <triangular vertex1="S_33" vertex2="S_26" vertex3="S_25" type="ABSOLUTE"/>
+      <triangular vertex1="S_33" vertex2="S_25" vertex3="S_34" type="ABSOLUTE"/>
+      <triangular vertex1="S_49" vertex2="S_47" vertex3="S_50" type="ABSOLUTE"/>
+      <triangular vertex1="S_47" vertex2="S_53" vertex3="S_50" type="ABSOLUTE"/>
+      <triangular vertex1="S_57" vertex2="S_54" vertex3="S_47" type="ABSOLUTE"/>
+      <triangular vertex1="S_57" vertex2="S_47" vertex3="S_58" type="ABSOLUTE"/>
+      <triangular vertex1="S_2" vertex2="S_58" vertex3="S_3" type="ABSOLUTE"/>
+      <triangular vertex1="S_58" vertex2="S_5" vertex3="S_3" type="ABSOLUTE"/>
+      <triangular vertex1="S_21" vertex2="S_18" vertex3="S_12" type="ABSOLUTE"/>
+      <triangular vertex1="S_21" vertex2="S_12" vertex3="S_22" type="ABSOLUTE"/>
+      <triangular vertex1="S_18" vertex2="S_17" vertex3="S_12" type="ABSOLUTE"/>
+      <triangular vertex1="S_17" vertex2="S_14" vertex3="S_12" type="ABSOLUTE"/>
+      <triangular vertex1="S_22" vertex2="S_9" vertex3="S_58" type="ABSOLUTE"/>
+      <triangular vertex1="S_22" vertex2="S_58" vertex3="S_47" type="ABSOLUTE"/>
+      <triangular vertex1="S_10" vertex2="S_9" vertex3="S_22" type="ABSOLUTE"/>
+      <triangular vertex1="S_10" vertex2="S_22" vertex3="S_12" type="ABSOLUTE"/>
+      <triangular vertex1="S_5" vertex2="S_58" vertex3="S_6" type="ABSOLUTE"/>
+      <triangular vertex1="S_58" vertex2="S_9" vertex3="S_6" type="ABSOLUTE"/>
+      <triangular vertex1="S_13" vertex2="S_12" vertex3="S_15" type="ABSOLUTE"/>
+      <triangular vertex1="S_12" vertex2="S_14" vertex3="S_15" type="ABSOLUTE"/>
+      <triangular vertex1="S_17" vertex2="S_16" vertex3="S_14" type="ABSOLUTE"/>
+      <triangular vertex1="S_16" vertex2="S_15" vertex3="S_14" type="ABSOLUTE"/>
+      <triangular vertex1="S_45" vertex2="S_47" vertex3="S_44" type="ABSOLUTE"/>
+      <triangular vertex1="S_47" vertex2="S_46" vertex3="S_44" type="ABSOLUTE"/>
+    </tessellated>
+  </solids>
+  <structure>
+    <volume name="Vol">
+      <materialref ref="G4_A-150_TISSUE"/>
+      <solidref ref="S"/>
+      <auxiliary auxtype="Color" auxvalue="#adb5bd00"/>
+    </volume>
+    <volume name="worldVOL">
+      <materialref ref="G4_AIR"/>
+      <solidref ref="WorldBox"/>
+      <physvol name="PV_Vol">
+        <volumeref ref="Vol"/>
+        <positionref ref="center"/>
+        <rotationref ref="identity"/>
+      </physvol>
+    </volume>
+  </structure>
+  <setup name="Default" version="1.0">
+    <world ref="worldVOL"/>
+  </setup>
+</gdml>
