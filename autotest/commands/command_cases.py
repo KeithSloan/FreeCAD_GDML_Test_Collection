@@ -106,7 +106,7 @@ def _(t):
     skip = {"AddMaterialCommand", "Draft_ArrayTools",
             "Mesh2TessGroupCommand", "Mesh2TessCommand",
             "SetBorderSurfaceCommand", "Mesh_FromPartShape",
-            "Mesh_Evaluation"}
+            "Mesh_Evaluation", "MeshSizeCommand"}
     solids = {"BoxCommand", "ConeCommand", "ElTubeCommand", "SphereCommand",
               "EllipsoidCommand", "TorusCommand", "TrapCommand", "TubeCommand",
               "CutTubeCommand"}
@@ -1216,13 +1216,19 @@ def tetraVolume(root):
     return total
 
 
-def tetrahedra(t, doc, source):
+def tetrahedra(t, doc, source, **values):
+    """Open the panel for source, set its fields and press Mesh."""
     needGmsh()
-    before = t.names(doc)
     t.run("TetrahedronCommand", [source])
-    o = t.ofType(t.new(doc, before), "GDMLTetrahedron")
-    t.need(len(o) == 1, "one GDMLTetrahedron is made")
+    w = t.panel("AddTetrahedronWidget")
+    for k, v in values.items():
+        getattr(w, k).setValue(v)
+    t.press(w.buttonMesh)
+    t.closePanel()
+    o = t.ofType(source.InList[0].Group, "GDMLTetrahedron")
+    t.need(len(o) == 1, f"one GDMLTetrahedron in the volume, not {len(o)}")
     t.check(len(o[0].Proxy.Tetra) > 0, "it has tetrahedra")
+    t.check(o[0].tetra == len(o[0].Proxy.Tetra), "the property is up to date")
     return o[0]
 
 
@@ -1280,6 +1286,245 @@ def _(t):
     t.check(tags.count("tet") == n and tags.count("tube") == 1,
             f"{tags.count('tet')} tet, should be {n}; "
             f"{tags.count('tube')} tube")
+
+
+@case("TetrahedronCommand", "a reasonable number by default")
+def _(t):
+    """Some hundreds for a plain solid, not many thousands because of small
+    holes, and the volume not far off."""
+    plate = Part.makeBox(100, 60, 5)
+    for i in range(5):
+        for j in range(3):
+            plate = plate.cut(Part.makeCylinder(
+                2, 5, Vector(10 + 20 * i, 10 + 20 * j, 0)))
+    for name, shape, least, most, rel in (
+            ("Block", Part.makeBox(30, 20, 10), 50, 500, 1e-6),
+            ("Tiny", Part.makeBox(0.1, 0.1, 0.1), 50, 1000, 1e-6),
+            ("Large", Part.makeBox(5000, 3000, 2000), 50, 500, 1e-6),
+            ("Rod", Part.makeCylinder(5, 40), 100, 1500, 0.05),
+            ("Plate", plate, 500, 5000, 0.01)):
+        doc, world = t.newDoc()
+        p = t.part(world, name, shape)
+        o = tetrahedra(t, doc, p)
+        t.check(least <= o.tetra <= most,
+                f"{name}: {o.tetra} tetrahedra, not {least} to {most}")
+        from freecad.gdml.GDMLMeshSize import tetraVolume as volume
+        t.near(volume(o.Proxy.Tetra), shape.Volume, f"{name}: volume", rel)
+
+
+@case("TetrahedronCommand", "meshed again with another size")
+def _(t):
+    """In place, from the solid or from its tetrahedra."""
+    doc, world = t.newDoc()
+    b = gd().makeBox(30, 20, 10, material="G4_Cu", position=(5, 6, 7))
+    few = tetrahedra(t, doc, b, size=100)
+    t.check(few.tetra < 50, f"{few.tetra} tetrahedra with a large size")
+    checkTetra(t, doc, few.tetra, 6000, "G4_Cu")
+    n = few.tetra
+    more = tetrahedra(t, doc, b, size=5)
+    t.check(more == few and more.tetra > n, f"{more.tetra} with a small one")
+    checkTetra(t, doc, more.tetra, 6000, "G4_Cu")
+    t.run("TetrahedronCommand", [more])
+    w = t.panel("AddTetrahedronWidget")
+    t.check(w.size.value() == 5, f"the panel shows {w.size.value()}, not 5")
+    t.check(f"{more.tetra} tetrahedra" in w.info.text(), w.info.text())
+    t.closePanel()
+    tetrahedra(t, doc, more, size=100)
+    checkTetra(t, doc, n, 6000, "G4_Cu")
+
+
+@case("TetrahedronCommand", "segments round a circle")
+def _(t):
+    doc, world = t.newDoc()
+    b = gd().makeTube(0, 10, 20, material="G4_Cu")
+    volume = b.Shape.Volume
+    from freecad.gdml.GDMLMeshSize import tetraVolume as total
+    off = [1 - total(tetrahedra(t, doc, b, size=20, segments=n).Proxy.Tetra) / volume
+           for n in (6, 12, 24)]
+    t.check(off[0] > off[1] > off[2] > 0 and off[2] < 0.02,
+            f"volume missing: {[round(x, 4) for x in off]}")
+
+
+@case("TetrahedronCommand", "very many: it asks first")
+def _(t):
+    needGmsh()
+    doc, world = t.newDoc()
+    b = gd().makeBox(30, 20, 10, material="G4_Cu")
+    before = t.names(doc)
+    t.run("TetrahedronCommand", [b])
+    w = t.panel("AddTetrahedronWidget")
+    w.size.setValue(1)
+    said = []
+
+    def no():
+        d = modalDialog()
+        if d is not None:
+            said.append(d.text())
+            d.button(QtWidgets.QMessageBox.No).click()
+
+    timer = QtCore.QTimer()
+    timer.timeout.connect(no)
+    timer.start(50)
+    try:
+        t.press(w.buttonMesh)
+    finally:
+        timer.stop()
+    t.closePanel()
+    t.check(len(said) == 1 and "anyway?" in said[0], f"it asks: {said}")
+    t.check(not t.new(doc, before), "with No, nothing is made")
+    t.check(getattr(b, "exportFlag", True), "the solid is still exported")
+
+
+@case("TetrahedronCommand", "from before 2.2.23, meshed again")
+def _(t):
+    """They have no link to the solid they were made from."""
+    doc, world = t.newDoc()
+    p = t.part(world, "Block", Part.makeBox(30, 20, 10), PLACED)
+    o = tetrahedra(t, doc, p)
+    for name in ("meshSize", "meshSegments"):
+        o.removeProperty(name)
+    p.removeProperty("tetrahedra")
+    for source in (o, p):
+        t.check(tetrahedra(t, doc, source, size=100) == o, "the same object")
+        t.check(p.tetrahedra == o, "it is linked now")
+        checkTetra(t, doc, o.tetra, 6000, o.material)
+        p.removeProperty("tetrahedra")
+
+
+@case("TetrahedronCommand", "after Gmsh Tessellate, and before")
+def _(t):
+    """Only what was made last is exported."""
+    doc, world = t.newDoc()
+    b = gd().makeTube(0, 10, 20, material="G4_Cu")
+    full = ("TessellateGmshCommand", b, "AddTessellateWidget")
+    for _i in range(2):
+        gmsh(t, *full, t.names(doc))
+        tags = {s.tag for s in t.export(doc).find("solids")}
+        t.check(tags == {"box", "tessellated"}, f"tessellated: {tags}")
+        o = tetrahedra(t, doc, b)
+        tags = {s.tag for s in t.export(doc).find("solids")}
+        t.check(tags == {"box", "tet"}, f"tetrahedra: {tags}")
+        t.check(o.ViewObject.Visibility and not b.ViewObject.Visibility
+                and not b.tessellated.ViewObject.Visibility,
+                "only the tetrahedra are shown")
+
+
+@case("TetrahedronCommand", "what it cannot do")
+def _(t):
+    doc, world = t.newDoc()
+    b = gd().makeBox(30, 20, 10, material="G4_Cu")
+    p = t.part(world, "Face", Part.makePlane(10, 10))
+    said = []
+    hear = [lambda w: said.append(w.text())]
+    for source in (b.InList[0], p):
+        t.run("TetrahedronCommand", [source], hear, quiet=False)
+        t.check("is not a solid" in said[-1], f"it says: {said[-1]}")
+        t.check(not FreeCADGui.Control.activeDialog(), "no panel is open")
+    o = tetrahedra(t, doc, b)
+    doc.removeObject(o.Name)
+    t.export(doc, warnings=True)
+    with open(t.gdml + ".log", encoding="utf-8") as f:
+        t.check("tessellation that replaced it is gone" in f.read(),
+                "the export warns when the tetrahedra are deleted")
+    o = tetrahedra(t, doc, b)
+    doc.removeObject(b.Name)
+    t.run("TetrahedronCommand", [o], hear, quiet=False)
+    t.check("cannot be meshed again" in said[-1], f"it says: {said[-1]}")
+
+
+# ---------------------------------------------------------------- mesh size
+def meshSizes(t, select=()):
+    """The rows of the Mesh Size table, {object: {heading: text}}."""
+    rows = {}
+
+    def read(d):
+        x = d.table
+        heads = [x.horizontalHeaderItem(c).text()
+                 for c in range(x.columnCount())]
+        for r in range(x.rowCount()):
+            row = [x.item(r, c).text() for c in range(x.columnCount())]
+            rows[row[0]] = dict(zip(heads, row))
+
+    out = t.run("MeshSizeCommand", select, [read])
+    for name in rows:
+        t.check(any(f"Object {name}," in text for _k, text in out),
+                f"{name} is in the Report View")
+    return rows
+
+
+def checkSize(t, row, what, **want):
+    for k, v in want.items():
+        k = {"Short": "Min edge (mm)", "Long": "Max edge (mm)",
+             "Volume": "Volume (mm³)", "Change": "Volume change",
+             "From": "Made from"}.get(k, k)
+        t.check(row[k] == v, f"{what}: {k} is {row[k]}, should be {v}")
+
+
+@case("MeshSizeCommand", "each kind of mesh")
+def _(t):
+    """A box of 30 x 40 x 10: 8 points and 12 triangles, whose longest edge
+    is 50."""
+    doc, world = t.newDoc()
+    b = gd().makeBox(30, 40, 10, material="G4_Cu", position=(5, 6, 7))
+    before = t.names(doc)
+    t.run("TessellateCommand", [b])
+    tess = t.ofType(t.new(doc, before), "GDMLTessellated")[0]
+    m = doc.addObject("Mesh::Feature", "Plain")
+    m.Mesh = t.meshOf(tess)
+    doc.recompute()
+    rows = meshSizes(t, [m, tess])
+    t.need(set(rows) == {m.Label, tess.Label}, f"rows: {list(rows)}")
+    checkSize(t, rows[m.Label], "mesh", Kind="Mesh", Elements="12",
+              Points="8", Short="10", Long="50", Volume="12000")
+    checkSize(t, rows[tess.Label], "tessellated", Kind="Facets", Points="8",
+              Short="10", Volume="12000")
+
+    made = t.ofType(gmsh(t, "TessellateGmshCommand", b, "AddTessellateWidget",
+                         t.names(doc), maxLen=100, curveLen=12, pointLen=100),
+                    *GMSH)[0]
+    checkSize(t, meshSizes(t, [made])[made.Label], "Gmsh", Kind="Facets",
+              Elements=str(made.numFacets), Points=str(made.numVertex),
+              Volume="12000", Change="+0.00 %", From=b.Label)
+    tet = tetrahedra(t, doc, b, size=100)
+    checkSize(t, meshSizes(t, [tet])[tet.Label], "tetrahedra",
+              Kind="Tetrahedra", Elements=str(tet.tetra), Volume="12000",
+              Change="+0.00 %", From=b.Label)
+    # the solid stands for what was made from it; its volume and nothing at
+    # all for everything in them
+    for select, want in (([b], {made, tet}),
+                         ([b.InList[0]], {tess, made, tet}),
+                         ([], {tess, made, tet, m})):
+        rows = meshSizes(t, select)
+        t.check(set(rows) == {o.Label for o in want}, f"rows: {list(rows)}")
+
+
+@case("MeshSizeCommand", "opened again, and the volume that is missing")
+def _(t):
+    doc, world = t.newDoc()
+    b = gd().makeTube(0, 10, 20, material="G4_Cu")
+    gmsh(t, "TessellateGmshCommand", b, "AddTessellateWidget", t.names(doc))
+    tetrahedra(t, doc, b)
+    first = meshSizes(t)
+    t.need(len(first) == 2, f"rows: {list(first)}")
+    for name, row in first.items():
+        change = float(row["Volume change"].split()[0])
+        t.check(-15 < change < -0.5, f"{name}: volume change {change} %")
+    t.export(doc)
+    path = os.path.splitext(t.gdml)[0] + ".FCStd"
+    doc.saveAs(path)
+    FreeCAD.closeDocument(doc.Name)
+    FreeCAD.openDocument(path)
+    t.check(meshSizes(t) == first, "the same after opening it again")
+
+
+@case("MeshSizeCommand", "no mesh")
+def _(t):
+    doc, world = t.newDoc()
+    b = gd().makeBox(10, 10, 10, material="G4_Al")
+    for select, where in (([], "document"), ([b], "selection")):
+        said = []
+        t.run("MeshSizeCommand", select, [lambda w: said.append(w.text())])
+        t.check(f"no mesh in the {where}" in " ".join(said), f"{said}")
 
 
 # ---------------------------------------------------------------- compound
