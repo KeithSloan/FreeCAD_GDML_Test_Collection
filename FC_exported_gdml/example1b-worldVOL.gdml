@@ -48,17 +48,13 @@
   <solids>
     <box name="WorldBox" x="120.0" y="120.0" z="120.0" lunit="mm"/>
     <sphere name="GDMLSphere" rmin="0.0" rmax="5.0" startphi="0.0" deltaphi="360.0" starttheta="0.0" deltatheta="180.0" aunit="deg" lunit="mm"/>
-    <trap name="Scint" z="10.0" theta="0.0" phi="0.0" x1="10.0" x2="10.0" x3="50.0" x4="50.0" y1="5.0" y2="50.0"/>
     <trap name="Scint" z="10.0" theta="0.0" phi="0.0" x1="10.0" x2="10.0" x3="50.0" x4="50.0" y1="5.0" y2="50.0" alpha1="0.0" alpha2="0.0" aunit="rad" lunit="mm"/>
     <box name="Det" x="50.0" y="50.0" z="2.0" lunit="mm"/>
     <box name="Det001" x="50.0" y="50.0" z="2.0" lunit="mm"/>
-    <trap name="Scint001" z="10.0" theta="0.0" phi="0.0" x1="10.0" x2="10.0" x3="50.0" x4="50.0" y1="5.0" y2="50.0"/>
     <trap name="Scint001" z="10.0" theta="0.0" phi="0.0" x1="10.0" x2="10.0" x3="50.0" x4="50.0" y1="5.0" y2="50.0" alpha1="0.0" alpha2="0.0" aunit="rad" lunit="mm"/>
     <box name="Det002" x="50.0" y="50.0" z="2.0" lunit="mm"/>
-    <trap name="Scint002" z="10.0" theta="0.0" phi="0.0" x1="10.0" x2="10.0" x3="50.0" x4="50.0" y1="5.0" y2="50.0"/>
     <trap name="Scint002" z="10.0" theta="0.0" phi="0.0" x1="10.0" x2="10.0" x3="50.0" x4="50.0" y1="5.0" y2="50.0" alpha1="0.0" alpha2="0.0" aunit="rad" lunit="mm"/>
     <box name="Det003" x="50.0" y="50.0" z="2.0" lunit="mm"/>
-    <trap name="Scint003" z="10.0" theta="0.0" phi="0.0" x1="10.0" x2="10.0" x3="50.0" x4="50.0" y1="5.0" y2="50.0"/>
     <trap name="Scint003" z="10.0" theta="0.0" phi="0.0" x1="10.0" x2="10.0" x3="50.0" x4="50.0" y1="5.0" y2="50.0" alpha1="0.0" alpha2="0.0" aunit="rad" lunit="mm"/>
     <opticalsurface name="ScintWrap" model="glisur" finish="0" type="0" value="1.0">
       <property name="EFFICIENCY" ref="EFFICIENCY"/>

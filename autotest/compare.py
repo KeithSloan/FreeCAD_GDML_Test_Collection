@@ -114,6 +114,24 @@ def gdmlSummary(path):
     return s
 
 
+def duplicateNames(path):
+    """Names defined more than once in a section of a GDML file.  Geant4 uses
+    the first and says nothing, so the second one is lost (GDML issue 186)."""
+    try:
+        root = ET.parse(path).getroot()
+    except Exception:
+        return []          # gdmlSummary reports it
+    out = []
+    for sec in ("define", "materials", "solids", "structure"):
+        seen = {}
+        for e in root.iterfind(sec + "/*"):
+            if e.get("name"):
+                seen.setdefault(e.get("name"), []).append(e.tag)
+        out += [f"{'/'.join(sorted(set(tags)))} {name} x{len(tags)}"
+                for name, tags in seen.items() if len(tags) > 1]
+    return out
+
+
 def diffSummary(a, b):
     out = []
     for k in sorted(set(a) | set(b)):
@@ -282,6 +300,9 @@ def main(runDir):
             if gpath and r.get("export", r.get("roundtrip", {})).get("ok"):
                 gfull[lab] = os.path.join(v["dir"], gpath)
                 sums[lab] = gdmlSummary(gfull[lab])
+                dup = duplicateNames(gfull[lab])
+                if dup:
+                    e["duplicate_names"] = dup
                 vBase = baselineGdml(gpath, baseGdml) if kind == "fc" else None
                 vSum = baseSum if vBase == baseGdml else gdmlSummary(vBase)
                 if vSum is not None:
@@ -305,6 +326,8 @@ def main(runDir):
                 entry["flags"].append(f"GDML structure differs from baseline in {lab}")
             if e.get("invalid_after_recompute"):
                 entry["flags"].append(f"invalid objects after recompute in {lab}")
+            if e.get("duplicate_names"):
+                entry["flags"].append(f"DUPLICATE NAMES in the export in {lab}")
             if e.get("export_log"):
                 n = len(e["export_log"])
                 entry["flags"].append(f"export log in {lab}: {e['export_log'][0][:200]}"
@@ -403,7 +426,7 @@ def renderMarkdown(rep, labels):
             bits = []
             if v.get("error"):
                 bits.append(f"error `{v['error']}`")
-            for fld in [x for x in v if x.startswith(("cog_vs", "gdml_vs"))] + ["invalid_after_recompute", "dialogs"]:
+            for fld in [x for x in v if x.startswith(("cog_vs", "gdml_vs"))] + ["duplicate_names", "invalid_after_recompute", "dialogs"]:
                 if v.get(fld):
                     items = v[fld][:6]
                     more = f" (+{len(v[fld]) - 6} more)" if len(v[fld]) > 6 else ""

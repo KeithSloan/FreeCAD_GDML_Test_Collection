@@ -47,7 +47,6 @@
     <cone name="c1" rmin1="0.0" rmin2="0.0" rmax1="22.0" rmax2="33.0" startphi="0.0" deltaphi="6.283185307179586" aunit="rad" z="111.0" lunit="mm"/>
     <para name="pa1" x="10.0" y="10.0" z="10.0" alpha="30.0" theta="30.0" phi="30.0" aunit="deg" lunit="mm"/>
     <sphere name="s1" rmin="10.0" rmax="50.0" startphi="0.0" deltaphi="90.0" starttheta="20.0" deltatheta="140.0" aunit="deg" lunit="mm"/>
-    <trap name="trap1" z="100.0" theta="60.0" phi="60.0" x1="10.0" x2="10.0" x3="10.0" x4="10.0" y1="10.0" y2="10.0"/>
     <trap name="trap1" z="100.0" theta="60.0" phi="60.0" x1="10.0" x2="10.0" x3="10.0" x4="10.0" y1="10.0" y2="10.0" alpha1="30.0" alpha2="30.0" aunit="deg" lunit="mm"/>
     <trd name="trd1" z="30.0" x1="10.0" x2="10.0" y1="10.0" y2="20.0" lunit="mm"/>
     <tube name="t100" rmin="0.0" rmax="10.0" startphi="0.0" deltaphi="6.283185307179586" aunit="rad" z="100.0" lunit="mm"/>
@@ -103,8 +102,6 @@
     <eltube name="testeltube" dx="30.0" dy="50.0" dz="40.0" lunit="mm"/>
     <elcone name="testelcone" dx="1.0" dy="1.5" zcut="1.5" zmax="2.0" lunit="mm"/>
     <arb8 name="arb81" v1x="-45.0" v1y="-45.0" v2x="-45.0" v2y="45.0" v3x="45.0" v3y="45.0" v4x="45.0" v4y="-45.0" v5x="-35.0" v5y="-35.0" v6x="-35.0" v6y="35.0" v7x="35.0" v7y="35.0" v8x="35.0" v8y="-35.0" dz="50.0" lunit="mm"/>
-    <arb8 name="arb81" v1x="-45.0" v1y="-45.0" v2x="-45.0" v2y="45.0" v3x="45.0" v3y="45.0" v4x="45.0" v4y="-45.0" v5x="-35.0" v5y="-35.0" v6x="-35.0" v6y="35.0" v7x="35.0" v7y="35.0" v8x="35.0" v8y="-35.0" dz="50.0" lunit="mm"/>
-    <arb8 name="arb82" v1x="-45.0" v1y="-45.0" v2x="-45.0" v2y="45.0" v3x="45.0" v3y="45.0" v4x="45.0" v4y="-45.0" v5x="-35.0" v5y="-35.0" v6x="-35.0" v6y="35.0" v7x="35.0" v7y="35.0" v8x="35.0" v8y="-15.0" dz="50.0" lunit="mm"/>
     <arb8 name="arb82" v1x="-45.0" v1y="-45.0" v2x="-45.0" v2y="45.0" v3x="45.0" v3y="45.0" v4x="45.0" v4y="-45.0" v5x="-35.0" v5y="-35.0" v6x="-35.0" v6y="35.0" v7x="35.0" v7y="35.0" v8x="35.0" v8y="-15.0" dz="50.0" lunit="mm"/>
   </solids>
   <structure>

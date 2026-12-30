@@ -138,6 +138,12 @@ COG tolerances (in `compare.py`): volume 0.1 %, centre of mass 0.1 % or
 GDML exports are compared structurally — solid types and counts, facets,
 materials, volumes, assemblies, physvols — not as text.
 
+**DUPLICATE NAMES**: something is defined twice in the export. Geant4 uses the
+first and says nothing. The other checks can miss it: a trap that lost its skew
+this way has the same volume and centre of mass
+([GDML issue 186](https://github.com/KeithSloan/GDML/issues/186)). It does not
+change a file's status in `report.md`; in `compare_headless.py` it does.
+
 **FreeCAD-side changes** are listed first: files whose COG differs between two
 versions (every pair is checked) while the exported GDML is numerically the
 same (numbers within 1e-6 absolute or 1e-9 relative). GDML wrote the same

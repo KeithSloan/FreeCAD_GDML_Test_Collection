@@ -6,8 +6,8 @@ headless_out: autotest_results/<run>/<label> of run_headless.sh
 gui_out:      autotest_results/<run>/<label> of run_versions.sh (exported_gdml/)
 
 Checks, per file: the 2nd export in the session equals the 1st; every
-solidref / volumeref / boolean operand in the file is defined in it; and,
-with gui_out, the headless export equals the GUI export (or differs only in
+solidref / volumeref / boolean operand in the file is defined in it, and
+nothing is defined twice (DUPLICATE_NAMES); and, with gui_out, the headless export equals the GUI export (or differs only in
 colour auxiliaries).  Prints markdown.  Pure standard library.
 """
 import difflib
@@ -16,6 +16,8 @@ import os
 import re
 import sys
 import xml.etree.ElementTree as ET
+
+from compare import duplicateNames
 
 COLOR_RE = re.compile(rb'\s*<auxiliary auxtype="Color" auxvalue="[^"]*"\s*/>')
 
@@ -84,6 +86,9 @@ def main():
         part = r.get("root_part")
         path = os.path.join(hl, "headless_gdml", f"{stem}-{part}.gdml") if part else None
         refs = danglingRefs(path) if path and os.path.isfile(path) else []
+        dup = duplicateNames(path) if path and os.path.isfile(path) else []
+        if dup:
+            st = "DUPLICATE_NAMES"
         if refs:
             st = "DANGLING_REFS"
         vsGui, note = "", ""
@@ -108,6 +113,8 @@ def main():
                     note = (note + "; " if note else "") + f"GUI export: {gref[0]}"
         if refs:
             note = (note + "; " if note else "") + ", ".join(refs[:3])
+        if dup:
+            note = (note + "; " if note else "") + "defined twice: " + ", ".join(dup[:3])
         if r.get("error"):
             note = (note + "; " if note else "") + r["error"].strip().splitlines()[-1][:160]
         key = st + (f" / {vsGui}" if vsGui else "")
