@@ -335,8 +335,31 @@ def _(t):
     t.check(said and "select" in said[0], "it says what to select")
     c = gd().makeBox(5, 5, 5, material="G4_Si", position=(0, 30, 0)).InList[0]
     before = t.names(doc)
-    t.run("SetBorderSurfaceCommand", [a, b, c])      # three parts, no surface
+    said = []                                        # three parts, no surface
+    t.run("SetBorderSurfaceCommand", [a, b, c],
+          [lambda d: said.append(d.text())])
+    t.check(said and "select" in said[0], "it says what to select")
     t.check(not t.new(doc, before), "nothing is added")
+
+
+@case("SetBorderSurfaceCommand", "volumes inside other, moved, volumes")
+def _(t):
+    """They touch, seen from the world; not if each is seen from the volume it
+    is in."""
+    doc, world = t.newDoc()
+    s = gd().makeOpticalSurface("Wrap")
+    inner = []
+    for x, y in ((-50, 45), (50, -45)):
+        outer = gd().makeBox(100, 100, 100, material="G4_AIR",
+                             position=(x, 0, 0)).InList[0]
+        inner.append(gd().makeBox(10, 10, 10, material="G4_Si", parent=outer,
+                                  position=(y, 0, 0)).InList[0])
+    doc.recompute()
+    before = t.names(doc)
+    t.run("SetBorderSurfaceCommand", [s] + inner)
+    t.need(len(t.new(doc, before)) == 1, "one border surface is added")
+    n = len(list(t.export(doc).iter("bordersurface")))
+    t.check(n == 1, f"{n} border surfaces exported")
 
 
 # ---------------------------------------------------------------- new solids
@@ -908,7 +931,7 @@ def _(t):
 @case("TessellateGmshCommand", "quads that are not convex or not flat")
 def _(t):
     """Exported as two triangles, cut so that they do not fold over."""
-    from freecad.gdml.exportGDML import splitQuad
+    from freecad.gdml.GDMLShared import splitQuad
     square = [Vector(0, 0, 0), Vector(1, 0, 0), Vector(1, 1, 0),
               Vector(0, 1, 0)]
     for name, i, corner in (("flat", 2, square[2]),
@@ -969,6 +992,24 @@ def _(t):
     t.closePanel()
     n = facetCount(o)
     t.check(0 < n <= 220, f"{n} facets, was {first}, asked for 200")
+
+
+@case("DecimateCommand", "a Gmsh tessellation")
+def _(t):
+    doc, world = t.newDoc()
+    p = t.part(world, "Ball", Part.makeSphere(20))
+    o = t.ofType(gmsh(t, "TessellateGmshCommand", p, "AddTessellateWidget",
+                      t.names(doc), maxLen=3, curveLen=20, pointLen=3),
+                 *GMSH)[0]
+    first = len(o.Proxy.facets)
+    t.run("DecimateCommand", [o])
+    w = t.panel("AddDecimateWidget")
+    w.targetSize.value.setText("200")
+    t.press(w.buttonToSize)
+    t.closePanel()
+    t.check(0 < len(o.Proxy.facets) <= 220,
+            f"{len(o.Proxy.facets)} facets, was {first}, asked for 200")
+    exportTess(t, doc, p, 0.1)
 
 
 @case("DecimateCommand", "a mesh")
@@ -1131,35 +1172,114 @@ def _(t):
 
 @case("Tess2MeshCommand", "a tessellated solid with quads, from a GDML file")
 def _(t):
-    doc, world = t.newDoc()
-    p = t.part(world, "Block", Part.makeBox(30, 20, 10))
-    gmsh(t, "TessGmshMinCommand", p, "AddMinTessellateWidget", t.names(doc))
-    root = t.export(doc)
-    t.need(len(list(root.iter("quadrangular"))) > 0, "a file with quads")
-    solid = list(t.reimport().values())[0][0]
-    doc = FreeCAD.ActiveDocument
+    from freecad.gdml import importGDML
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..",
+                        "gmsh_min_reference", "exported_quads",
+                        "block_with_hole_Gmsh_Min_Quad.gdml")
+    doc = FreeCAD.newDocument("Quads")
+    importGDML.processGDML(doc, False, path, False, 1, False)
+    doc.recompute()
+    solid = t.ofType(doc.Objects, "GDMLSampledTessellated")
+    t.need(len(solid) == 1 and 4 in solid[0].vertsPerFacet, "it has quads")
     before = t.names(doc)
-    t.run("Tess2MeshCommand", [solid])
+    t.run("Tess2MeshCommand", solid)
     m = [x for x in t.new(doc, before) if x.TypeId == "Mesh::Feature"]
     t.need(len(m) == 1, "one mesh is made")
-    t.near(m[0].Mesh.Volume, 6000, "volume")
+    t.near(m[0].Mesh.Volume, bracket().Volume, "volume", 0.01)
+    t.check(m[0].Mesh.isSolid(), "the mesh is closed")
+
+
+@case("Tess2MeshCommand", "a Gmsh tessellation")
+def _(t):
+    doc, world = t.newDoc()
+    p = t.part(world, "Arm_150", bracket(), PLACED)
+    o = t.ofType(gmsh(t, "TessellateGmshCommand", p, "AddTessellateWidget",
+                      t.names(doc), meshType="Quadrangular", maxLen=5,
+                      curveLen=5, pointLen=5), *GMSH)
+    before = t.names(doc)
+    t.run("Tess2MeshCommand", o)
+    m = [x for x in t.new(doc, before) if x.TypeId == "Mesh::Feature"]
+    t.need(len(m) == 1, "one mesh is made")
+    t.near(m[0].Mesh.Volume, bracket().Volume, "volume", 0.02)
+    t.nearBox(m[0].Mesh.BoundBox, t.where[p.Name], "place", 0.1)
 
 
 # ---------------------------------------------------------------- tetrahedra
-@case("TetrahedronCommand", "a Part shape")
-def _(t):
+def tetraVolume(root):
+    """Sum of the volumes of the tetrahedra in a GDML file."""
+    at = {p.get("name"): Vector(*(float(p.get(c)) for c in "xyz"))
+          for p in root.iter("position") if p.get("name")}
+    total = 0
+    for x in root.iter("tet"):
+        a, b, c, d = (at[x.get(f"vertex{i}")] for i in (1, 2, 3, 4))
+        total += abs((b - a).cross(c - a).dot(d - a)) / 6
+    return total
+
+
+def tetrahedra(t, doc, source):
     needGmsh()
-    doc, world = t.newDoc()
-    p = t.part(world, "Block", Part.makeBox(30, 20, 10))
     before = t.names(doc)
-    t.run("TetrahedronCommand", [p])
+    t.run("TetrahedronCommand", [source])
     o = t.ofType(t.new(doc, before), "GDMLTetrahedron")
     t.need(len(o) == 1, "one GDMLTetrahedron is made")
     t.check(len(o[0].Proxy.Tetra) > 0, "it has tetrahedra")
+    return o[0]
+
+
+def checkTetra(t, doc, number, volume, material):
     root = t.export(doc)
-    n = len(list(root.iter("tet")))
-    t.check(n == len(o[0].Proxy.Tetra),
-            f"{n} tet exported, should be {len(o[0].Proxy.Tetra)}")
+    solids = [s.tag for s in root.find("solids")]
+    t.check(solids == ["box"] + ["tet"] * number,
+            f"solids: {len(solids)}, should be the world and {number} tet")
+    t.near(tetraVolume(root), volume, "volume of the tetrahedra", 1e-6)
+    used = {m.get("ref") for v in root.iter("volume")
+            for m in v.iter("materialref")} - {"G4_AIR"}
+    t.check(used == {material}, f"materials: {used}")
+    return root
+
+
+@case("TetrahedronCommand", "a Part shape")
+def _(t):
+    doc, world = t.newDoc()
+    p = t.part(world, "Block", Part.makeBox(30, 20, 10), PLACED)
+    o = tetrahedra(t, doc, p)
+    root = checkTetra(t, doc, len(o.Proxy.Tetra), 6000, o.material)
+    placed = [v.find("volumeref").get("ref") for v in root.iter("physvol")]
+    t.check("Vol_Block" in placed, "the volume is in the world")
+
+
+@case("TetrahedronCommand", "a GDML solid, saved and opened again")
+def _(t):
+    doc, world = t.newDoc()
+    b = gd().makeBox(30, 20, 10, material="G4_Cu", position=(5, 6, 7))
+    o = tetrahedra(t, doc, b)
+    n, name = len(o.Proxy.Tetra), o.Name
+    checkTetra(t, doc, n, 6000, "G4_Cu")
+    path = os.path.splitext(t.gdml)[0] + ".FCStd"
+    doc.saveAs(path)
+    FreeCAD.closeDocument(doc.Name)
+    doc = FreeCAD.openDocument(path)
+    checkTetra(t, doc, n, 6000, "G4_Cu")
+    # a document from before they were saved: only the shape is left
+    o = doc.getObject(name)
+    del o.Proxy.Tetra
+    checkTetra(t, doc, n, 6000, "G4_Cu")
+
+
+@case("TetrahedronCommand", "two, one of them holding a volume")
+def _(t):
+    """Names must not clash, and the volume inside has to stay."""
+    doc, world = t.newDoc()
+    a = gd().makeBox(10, 10, 10, material="G4_Cu")
+    b = gd().makeBox(10, 10, 10, material="G4_Al", position=(50, 0, 0))
+    gd().makeTube(0, 1, 2, material="G4_Si", parent=b.InList[0],
+                  position=(0, 0, 30))
+    n = sum(len(tetrahedra(t, doc, x).Proxy.Tetra) for x in (a, b))
+    root = t.export(doc)
+    tags = [s.tag for s in root.find("solids")]
+    t.check(tags.count("tet") == n and tags.count("tube") == 1,
+            f"{tags.count('tet')} tet, should be {n}; "
+            f"{tags.count('tube')} tube")
 
 
 # ---------------------------------------------------------------- compound
@@ -1168,9 +1288,45 @@ def _(t):
     doc, world = t.newDoc()
     gd().makeBox(10, 10, 10, material="G4_Al")
     gd().makeBox(10, 10, 10, material="G4_Cu", position=(30, 0, 0))
+    t.export(doc)
+    with open(t.gdml, encoding="utf-8") as f:
+        first = f.read()
     before = t.names(doc)
     t.run("AddCompound", [world])
+    new = t.new(doc, before)
+    c = [o for o in new if o.TypeId == "Part::Compound"]
+    t.need(len(c) == 1, "one compound is made")
+    t.check(len(c[0].Shape.Solids) == 2, f"it has {len(c[0].Shape.Solids)} "
+                                         "solids, should be 2")
+    t.nearBox(c[0].Shape.BoundBox, FreeCAD.BoundBox(-5, -5, -5, 35, 5, 5),
+              "place")
+    density = {o.Material["Name"]:
+               FreeCAD.Units.Quantity(o.Material["Density"])
+               .getValueAs("kg/m^3").Value
+               for o in new if hasattr(o, "Material") and "Name" in o.Material}
+    t.need(set(density) == {"G4_Al", "G4_Cu"}, f"FEM materials: {density}")
+    t.near(density["G4_Al"], 2699, "density of G4_Al", 1e-3)
+    t.near(density["G4_Cu"], 8960, "density of G4_Cu", 1e-3)
+    t.export(doc)
+    with open(t.gdml, encoding="utf-8") as f:
+        t.check(f.read() == first, "the GDML export is the same as before")
+
+
+@case("AddCompound", "a volume with others inside it")
+def _(t):
+    doc, world = t.newDoc()
+    outer = gd().makeBox(50, 50, 50, material="G4_Al").InList[0]
+    gd().makeBox(10, 10, 10, material="G4_Cu", parent=outer,
+                 position=(15, 0, 0))
+    t.export(doc)
+    with open(t.gdml, encoding="utf-8") as f:
+        first = f.read()
+    before = t.names(doc)
+    t.run("AddCompound", [outer])
     c = [o for o in t.new(doc, before) if o.TypeId == "Part::Compound"]
     t.need(len(c) == 1, "one compound is made")
-    t.check(len(c[0].Links) == 2, f"it holds {len(c[0].Links)} solids, "
-                                  "should be 2")
+    t.check(len(c[0].Shape.Solids) == 2, f"it has {len(c[0].Shape.Solids)} "
+                                         "solids, should be 2")
+    t.export(doc)
+    with open(t.gdml, encoding="utf-8") as f:
+        t.check(f.read() == first, "the GDML export is the same as before")
