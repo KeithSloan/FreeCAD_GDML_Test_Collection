@@ -47,6 +47,8 @@ C and the Geant4 stage can run with FreeCAD open.
 - [ ] Unit test of repeat exports:
       `FREECAD_EXECUTABLE=/Applications/FreeCAD_26.3.app/Contents/Resources/bin/freecadcmd python3 -m unittest freecad/gdml/tests/export_rerun/test_export_rerun.py`
       (from `~/Workbenches/GDML`).
+- [ ] Menu commands: `autotest/run_commands.sh` ends with no `FAIL`, `CRASH` or
+      `TIMEOUT`; anything `FIXED` is deleted from `commands/known_bugs.py`.
 - [ ] Gmsh commands (Gmsh Tessellate, Gmsh Min Tessellate) work on one file
       in each FreeCAD.
 

@@ -48,6 +48,15 @@ dialog, so files come out `OK_WITH_DIALOGS`. `AT_ALLOW_RUNNING_FREECAD=1`
 overrides this. The Geant4 stage (`run_geant4.sh`) does not start FreeCAD
 and can run with it open.
 
+## Menu commands
+
+`run_commands.sh` tests the commands of the GDML menu, from Set Material down,
+as a user runs them. See [commands/README.md](commands/README.md).
+
+```sh
+autotest/run_commands.sh fc-26.3
+```
+
 ## Export without the GUI (GDML export 2.3+)
 
 `run_headless.sh` exports every `FC_test_files/*.FCStd` with `freecadcmd`
