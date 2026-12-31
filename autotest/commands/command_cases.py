@@ -690,18 +690,24 @@ GMSH = ("GDMLGmshTessellated",)
 
 
 def gmsh(t, command, source, panel, before, **values):
-    """Open the panel for source, set its fields, press its button."""
+    """Open the panel for source (one object or a list), set its fields,
+    press its button."""
     needGmsh()
-    t.run(command, [source])
+    if not isinstance(source, list):
+        source = [source]
+    t.run(command, source)
     w = t.panel(panel)
     for k, v in values.items():
         if k == "meshType":
             w.meshType.setCurrentText(v)
+        elif k == "ownSize":
+            w.ownSize.setChecked(v)
         else:
+            t.check(getattr(w, k).isEnabled(), f"{k} can be set")
             getattr(w, k).value.setText(str(v))
     t.press(w.buttonMesh)
     t.closePanel()
-    return t.new(source.Document, before)
+    return t.new(source[0].Document, before)
 
 
 def facetSizes(o):
@@ -912,6 +918,159 @@ def _(t):
         t.check(source.keepQuads == (command == quad[0]),
                 f"{command}: keepQuads is {source.keepQuads}")
     exportTess(t, doc, b, 0.02)
+
+
+FULL = ("TessellateGmshCommand", "AddTessellateWidget")
+
+
+def severalParts(t):
+    """Three parts of very different size, as from a STEP file."""
+    doc, world = t.newDoc()
+    parts = [t.part(world, "Frame", bracket(), PLACED),
+             t.part(world, "Pin", Part.makeCylinder(3, 30),
+                    FreeCAD.Placement(Vector(-60, -50, 0),
+                                      FreeCAD.Rotation(Vector(1, 0, 0), 40))),
+             gd().makeBox(20, 30, 40, material="G4_Cu",
+                          position=(-60, 60, 0))]
+    return doc, world, parts
+
+
+def checkSeveral(t, doc, parts):
+    """Each has one tessellation next to it, with its name, place, volume
+    and material, and only those are exported."""
+    out = t.export(doc)
+    names = [s.get("name") for s in out.find("solids")
+             if s.tag == "tessellated"]
+    t.check(len(names) == len(parts), f"exported: {names}")
+    for p in parts:
+        o = getattr(p, "tessellated", None)
+        t.need(o is not None, f"{p.Label} is tessellated")
+        t.check(o.Label.startswith("GDMLTessellate_" + p.Label), o.Label)
+        t.check(o.InList and p.InList[0] in o.InList, f"{o.Label}: volume")
+        t.check(p.exportFlag is False, f"{p.Label} is not exported")
+        t.check(not p.ViewObject.Visibility and o.ViewObject.Visibility,
+                f"{o.Label} is shown in place of the original")
+        t.near(t.meshOf(o).Volume, p.Shape.Volume, f"{o.Label}: volume", 0.06)
+        box = FreeCAD.BoundBox()
+        for v in o.Proxy.vertex:
+            box.add(FreeCAD.Vector(v))
+        for a in ("XMin", "XMax", "YMin", "YMax", "ZMin", "ZMax"):
+            t.check(abs(getattr(box, a)
+                        - getattr(p.Shape.BoundBox, a)) < 1.0,
+                    f"{o.Label}: {a} is in the right place")
+    t.check(parts[-1].tessellated.material == "G4_Cu", "keeps its material")
+
+
+@case("TessellateGmshCommand", "several objects at once (issue 185)")
+def _(t):
+    doc, world, parts = severalParts(t)
+    before = t.names(doc)
+    made = t.ofType(gmsh(t, FULL[0], parts, FULL[1], before), *GMSH)
+    t.check(len(made) == 3, f"{len(made)} tessellations, not 3")
+    checkSeveral(t, doc, parts)
+    sizes = [p.tessellated.meshMaxLen.Value for p in parts]
+    t.check(len(set(sizes)) == 3, f"each its own max length: {sizes}")
+    t.check(set(FreeCADGui.Selection.getSelection()) == set(made),
+            "the tessellations are selected")
+    # again, by a mixture of originals and tessellations, with one size
+    first = [len(p.tessellated.Proxy.facets) for p in parts]
+    mixed = [parts[0], parts[0].tessellated, parts[1].tessellated, parts[2]]
+    gmsh(t, FULL[0], mixed, FULL[1], before, ownSize=False, maxLen=3,
+         curveLen=20, pointLen=3)
+    t.check(len(t.ofType(t.new(doc, before), *GMSH)) == 3, "still three")
+    checkSeveral(t, doc, parts)
+    for p, n in zip(parts, first):
+        o = p.tessellated
+        t.check(o.meshMaxLen.Value == 3 and len(o.Proxy.facets) > n,
+                f"{o.Label}: {n} facets, then {len(o.Proxy.facets)}")
+
+
+@case("TessellateGmshCommand", "a volume or a group is selected")
+def _(t):
+    """All the solids in it, but not the world box, nor the parts of a
+    boolean."""
+    doc, world, parts = severalParts(t)
+    cut = gd().makeSubtraction(gd().makeBox(20, 20, 20, material="G4_Al"),
+                       gd().makeBox(5, 5, 40, material="G4_Al"))
+    doc.recompute()
+    parts.insert(0, cut)
+    before = t.names(doc)
+    for _i in range(2):         # the second time there are tessellations
+        made = t.ofType(gmsh(t, FULL[0], [world], FULL[1], before), *GMSH)
+        t.check(len(made) == 4, f"{len(made)} tessellations, not 4")
+        checkSeveral(t, doc, parts)
+
+    doc, world, parts = severalParts(t)
+    group = doc.addObject("App::DocumentObjectGroup", "Some")
+    group.addObjects([doc.addObject("Part::Box", f"Box{i}")
+                      for i in range(2)])
+    doc.recompute()
+    before = t.names(doc)
+    made = t.ofType(gmsh(t, FULL[0], [group], FULL[1], before), *GMSH)
+    t.check(len(made) == 2, f"{len(made)} tessellations, not 2")
+
+
+@case("TessellateGmshCommand", "one of several fails")
+def _(t):
+    """The others are done, and it says which was not."""
+    needGmsh()
+    doc, world, parts = severalParts(t)
+    empty = t.part(world, "Hollow", Part.Shape())
+    bad = t.part(world, "Bad", Part.makeBox(5, 5, 5))
+    before = t.names(doc)
+    from freecad.gdml import GmshUtils
+    mesh = GmshUtils.meshObject
+
+    def refuse(obj, *args):
+        if obj == bad:
+            raise Exception("Gmsh says no")
+        return mesh(obj, *args)
+
+    said = []
+
+    def read():
+        d = modalDialog()
+        if d is not None:
+            said.append(d.text())
+            d.close()
+
+    t.run(FULL[0], [empty, parts[0], bad, parts[1], parts[2]], quiet=False)
+    w = t.panel(FULL[1])
+    timer = QtCore.QTimer()
+    timer.timeout.connect(read)
+    timer.start(50)
+    GmshUtils.meshObject = refuse
+    try:
+        t.press(w.buttonMesh, quiet=False)
+    finally:
+        GmshUtils.meshObject = mesh
+        timer.stop()
+    t.closePanel()
+    t.check(len(said) == 1 and "Bad: Gmsh says no" in said[0]
+            and "Frame" not in said[0], f"it says: {said}")
+    t.check(len(t.ofType(t.new(doc, before), *GMSH)) == 3, "three are made")
+    t.check(getattr(bad, "exportFlag", True), "Bad is still exported")
+
+
+@case("TessellateGmshCommand", "small round parts, with the default lengths")
+def _(t):
+    """In a document with no world volume, as from a STEP file."""
+    doc, world = t.newDoc()
+    doc = FreeCAD.newDocument("Step")
+    pins = []
+    for i, (r, h) in enumerate(((0.1, 0.5), (1.5, 8), (3, 30), (20, 300))):
+        volume = doc.addObject("App::Part", f"Vol{i}")
+        p = volume.newObject("Part::Feature", f"Pin{i}")
+        p.Shape = Part.makeCylinder(r, h)
+        pins.append(p)
+    doc.recompute()
+    made = gmsh(t, FULL[0], [p.InList[0] for p in pins], FULL[1],
+                t.names(doc))
+    t.need(len(t.ofType(made, *GMSH)) == 4, "all four are meshed")
+    for p in pins:
+        o = p.tessellated
+        t.near(t.meshOf(o).Volume, p.Shape.Volume, f"{p.Label}: volume", 0.05)
+        t.check(len(o.Proxy.facets) < 6000, f"{len(o.Proxy.facets)} facets")
 
 
 @case("TessellateGmshCommand", "Quadrangular")
