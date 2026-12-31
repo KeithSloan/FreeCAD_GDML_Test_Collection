@@ -1568,6 +1568,101 @@ def _(t):
                 "only the tetrahedra are shown")
 
 
+def severalTetra(t, doc, select, parts, **values):
+    """Mesh select; parts are the solids that have to be cut up."""
+    needGmsh()
+    t.run("TetrahedronCommand", select)
+    w = t.panel("AddTetrahedronWidget")
+    for k, v in values.items():
+        x = getattr(w, k)
+        t.check(x.isEnabled(), f"{k} can be set")
+        (x.setChecked if k == "ownSize" else x.setValue)(v)
+    t.press(w.buttonMesh)
+    text = w.info.text()
+    t.closePanel()
+    made = t.ofType(doc.Objects, "GDMLTetrahedron")
+    t.need(len(made) == len(parts), f"{len(made)} made, not {len(parts)}")
+    total = sum(o.tetra for o in made)
+    t.check(f"{total} tetrahedra in {len(parts)} objects" in text, text)
+    out = t.export(doc)
+    t.check(len([s for s in out.find("solids") if s.tag == "tet"]) == total,
+            "all are exported")
+    from freecad.gdml.GDMLMeshSize import tetraVolume
+    for p in parts:
+        o = p.tetrahedra
+        t.check(o.InList and p.InList[0] in o.InList, f"{o.Label}: volume")
+        t.near(tetraVolume(o.Proxy.Tetra), p.Shape.Volume,
+               f"{o.Label}: volume", 0.06)
+        t.check(p.exportFlag is False, f"{p.Label} is not exported")
+        t.check(not p.ViewObject.Visibility and o.ViewObject.Visibility,
+                f"{o.Label} is shown in place of the original")
+    return out
+
+
+@case("TetrahedronCommand", "several objects, a volume or a group")
+def _(t):
+    doc, world, parts = severalParts(t)
+    severalTetra(t, doc, parts, parts)
+    sizes = [p.tetrahedra.meshSize.Value for p in parts]
+    t.check(len(set(sizes)) == 3, f"each its own size: {sizes}")
+    t.check(parts[-1].tetrahedra.material == "G4_Cu", "keeps its material")
+    first = [p.tetrahedra.tetra for p in parts]
+    # again: the volume, then originals and tetrahedra with one size
+    severalTetra(t, doc, [world], parts)
+    t.check([p.tetrahedra.tetra for p in parts] == first, "the same again")
+    severalTetra(t, doc, [parts[0], parts[0].tetrahedra,
+                          parts[1].tetrahedra, parts[2]], parts,
+                 ownSize=False, size=6)
+    for p, n in zip(parts, first):
+        o = p.tetrahedra
+        t.check(o.meshSize.Value == 6 and o.tetra != n,
+                f"{o.Label}: {n} tetrahedra, then {o.tetra}")
+    # and all of them by Gmsh Tessellate
+    gmsh(t, FULL[0], [parts[0].tetrahedra, parts[1], parts[2]], FULL[1],
+         t.names(doc))
+    checkSeveral(t, doc, parts)
+    tags = {s.tag for s in t.export(doc).find("solids")}
+    t.check(tags == {"box", "tessellated"}, f"no tetrahedra left: {tags}")
+
+
+@case("TetrahedronCommand", "one of several fails")
+def _(t):
+    needGmsh()
+    doc, world, parts = severalParts(t)
+    bad = t.part(world, "Bad", Part.makeBox(5, 5, 5))
+    from freecad.gdml import GmshUtils
+    mesh = GmshUtils.meshTetrahedra
+
+    def refuse(obj, *args):
+        if obj == bad:
+            raise Exception("Gmsh says no")
+        return mesh(obj, *args)
+
+    said = []
+
+    def read():
+        d = modalDialog()
+        if d is not None:
+            said.append(d.text())
+            d.close()
+
+    t.run("TetrahedronCommand", [parts[0], bad, parts[1], parts[2]])
+    w = t.panel("AddTetrahedronWidget")
+    timer = QtCore.QTimer()
+    timer.timeout.connect(read)
+    timer.start(50)
+    GmshUtils.meshTetrahedra = refuse
+    try:
+        t.press(w.buttonMesh, quiet=False)
+    finally:
+        GmshUtils.meshTetrahedra = mesh
+        timer.stop()
+    t.closePanel()
+    t.check(len(said) == 1 and "Bad: Gmsh says no" in said[0], f"{said}")
+    t.check(len(t.ofType(doc.Objects, "GDMLTetrahedron")) == 3, "three made")
+    t.check(getattr(bad, "exportFlag", True), "Bad is still exported")
+
+
 @case("TetrahedronCommand", "what it cannot do")
 def _(t):
     doc, world = t.newDoc()
@@ -1575,10 +1670,9 @@ def _(t):
     p = t.part(world, "Face", Part.makePlane(10, 10))
     said = []
     hear = [lambda w: said.append(w.text())]
-    for source in (b.InList[0], p):
-        t.run("TetrahedronCommand", [source], hear, quiet=False)
-        t.check("is not a solid" in said[-1], f"it says: {said[-1]}")
-        t.check(not FreeCADGui.Control.activeDialog(), "no panel is open")
+    t.run("TetrahedronCommand", [p], hear, quiet=False)
+    t.check("Select a solid" in said[-1], f"it says: {said[-1]}")
+    t.check(not FreeCADGui.Control.activeDialog(), "no panel is open")
     o = tetrahedra(t, doc, b)
     doc.removeObject(o.Name)
     t.export(doc, warnings=True)
