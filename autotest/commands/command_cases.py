@@ -915,6 +915,27 @@ def _(t):
 FULL = ("TessellateGmshCommand", "AddTessellateWidget")
 
 
+@case("TessellateGmshCommand", "a coarser mesh leaves nothing of the finer")
+def _(t):
+    """In the 3D view, where facets of the mesh before used to stay."""
+    doc, world = t.newDoc()
+    b = gd().makeTube(0, 10, 20, material="G4_Cu")
+    count = []
+    for size in (2, 20):
+        gmsh(t, FULL[0], b, FULL[1], t.names(doc), maxLen=size, curveLen=12,
+             pointLen=size)
+        o = b.tessellated
+        shown = o.ViewObject.Proxy
+        t.check(shown._coords.point.getNum() == len(o.Proxy.vertex),
+                f"{shown._coords.point.getNum()} points are drawn, "
+                f"not {len(o.Proxy.vertex)}")
+        n = sum(len(f) + 1 for f in o.Proxy.facets)
+        t.check(shown._face_set.coordIndex.getNum() == n,
+                f"{shown._face_set.coordIndex.getNum()} indices, not {n}")
+        count.append(len(o.Proxy.facets))
+    t.check(count[1] < count[0], f"facets: {count}")
+
+
 def severalParts(t):
     """Three parts of very different size, as from a STEP file."""
     doc, world = t.newDoc()
