@@ -1,7 +1,7 @@
 # Gmsh Min: reference files
 
 Kept for reference; no test run uses this folder. Gmsh Min Tessellate and Gmsh
-Min Quad are disabled in the GDML workbench (shown greyed out), because quads
+Min Quad were dropped from the GDML workbench in 2.2.23, because quads
 turned out slower than triangles in Geant4, and wrong if they are not flat. The
 story is in `benchmark/BENCHMARK.md` of the workbench and on its
 [wiki](https://github.com/KeithSloan/GDML/wiki/Gmsh---Min-Tessellate).

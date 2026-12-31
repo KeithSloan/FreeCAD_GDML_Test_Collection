@@ -45,7 +45,7 @@ def case(command, what):
     return add
 
 
-# Greyed out in the menu; their code is still tested, as documents made with
+# No longer commands; their code is still tested, as documents made with
 # them have to open, mesh again and export.
 DISABLED = {"TessGmshMinCommand": "TessGmshMinFeature",
             "TessGmshMinQuadCommand": "TessGmshMinQuadFeature"}
@@ -234,7 +234,7 @@ class Test:
 
     @staticmethod
     def _runDisabled(command):
-        """FreeCAD does not run a command that is greyed out: call its code."""
+        """It is not registered any more: call its code."""
         from freecad.gdml import GDMLCommands
         try:
             getattr(GDMLCommands, DISABLED[command])().Activated()

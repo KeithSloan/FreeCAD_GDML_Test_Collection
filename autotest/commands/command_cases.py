@@ -65,25 +65,17 @@ def _(t):
                                "not exist")
 
 
-@case("Menu", "Gmsh Min is greyed out")
+@case("Menu", "Gmsh Min is gone")
 def _(t):
-    """Shown, but it cannot be used: see benchmark/BENCHMARK.md in the
-    workbench."""
-    doc, world = t.newDoc()
-    b = gd().makeBox(10, 10, 10, material="G4_Al")
+    """Dropped: see benchmark/BENCHMARK.md in the workbench."""
+    import freecad.gdml
+    path = os.path.join(os.path.dirname(freecad.gdml.__file__), "init_gui.py")
+    with open(path, encoding="utf-8") as f:
+        source = f.read()
     for name in DISABLED:
-        t.check(name in menuCommands(), f"{name} is in the menu")
-        command = FreeCADGui.Command.get(name)
-        t.check(not command.isActive(), f"{name} is greyed out")
-        t.check("Disabled" in command.getInfo()["toolTip"],
-                f"{name}: the tooltip says why")
-        FreeCADGui.Selection.clearSelection()
-        FreeCADGui.Selection.addSelection(b)
-        FreeCADGui.runCommand(name, 0)
-        pump(20)
-        t.check(not FreeCADGui.Control.activeDialog(), f"{name} does nothing")
-    t.check(FreeCADGui.Command.get("TessellateGmshCommand").isActive(),
-            "Gmsh Tessellate is not greyed out")
+        t.check(name not in source, f"{name} is not in the menu or toolbar")
+        t.check(name not in FreeCADGui.listCommands(),
+                f"{name} is not registered")
 
 
 @case("Menu", "every command has a test")
