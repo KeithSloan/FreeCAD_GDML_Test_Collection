@@ -4,6 +4,7 @@ import ast
 import math
 import re
 import os
+import tempfile
 
 import FreeCAD
 import FreeCADGui
@@ -1063,6 +1064,126 @@ def _(t):
             and "Frame" not in said[0], f"it says: {said}")
     t.check(len(t.ofType(t.new(doc, before), *GMSH)) == 3, "three are made")
     t.check(getattr(bad, "exportFlag", True), "Bad is still exported")
+
+
+def stepModel(t):
+    """A STEP file with an assembly in an assembly, each holding several
+    solids, imported in a volume of the world.  Returns the solids."""
+    import Import
+    doc = FreeCAD.newDocument("Made")
+    model = doc.addObject("App::Part", "Model")
+    sub = model.newObject("App::Part", "Sub")
+    turned = FreeCAD.Rotation(Vector(1, 2, 3), 40)
+    sub.Placement = FreeCAD.Placement(Vector(0, 0, 60), turned)
+    for holder, name, shape, x in (
+            (model, "Plate", Part.makeBox(60, 40, 5), 0),
+            (model, "Pin", Part.makeCylinder(3, 30), 80),
+            (sub, "Cap", Part.makeCylinder(8, 6), 0),
+            (sub, "Cube", Part.makeBox(9, 9, 9), 30)):
+        o = holder.newObject("Part::Feature", name)
+        o.Shape = shape
+        o.Placement = FreeCAD.Placement(Vector(x, 2, 3), turned)
+    doc.recompute()
+    fd, path = tempfile.mkstemp(suffix=".step")
+    os.close(fd)
+    Import.export([model], path)
+    FreeCAD.closeDocument(doc.Name)
+
+    doc, world = t.newDoc()
+    holder = world.newObject("App::Part", "Holder")
+    before = t.names(doc)
+    Import.insert(path, doc.Name)
+    os.remove(path)
+    made = t.new(doc, before)
+    for o in made:
+        if not o.InList and o.TypeId == "App::Part":
+            holder.addObject(o)
+    doc.recompute()
+    solids = [o for o in made if o.TypeId == "Part::Feature"]
+    t.need(len(solids) == 4, f"{len(solids)} solids imported, not 4")
+    return doc, world, solids
+
+
+def checkVolumes(t, doc, solids):
+    """Each tessellation is in a volume of its own, next to the original,
+    where the original is, and that volume can be a sensitive detector."""
+    for p in solids:
+        o = p.tessellated
+        vol = [x for x in o.InList if x.TypeId == "App::Part"]
+        t.need(len(vol) == 1, f"{o.Label} is in one volume: {vol}")
+        vol = vol[0]
+        t.check(vol.Group == [o], f"{vol.Label} holds only {o.Label}")
+        t.check(vol.Label.replace("_", "-") == "LV-" + p.Label, vol.Label)
+        t.check(vol in p.InList[0].Group, f"{vol.Label}: next to the original")
+        box, want = FreeCAD.BoundBox(), t.globalShape(p).BoundBox
+        for v in o.Proxy.vertex:
+            box.add(vol.getGlobalPlacement().multVec(FreeCAD.Vector(v)))
+        for a in ("XMin", "XMax", "YMin", "YMax", "ZMin", "ZMax"):
+            t.check(abs(getattr(box, a) - getattr(want, a)) < 0.3,
+                    f"{o.Label}: {a} {getattr(box, a)}, {getattr(want, a)}")
+        if not hasattr(vol, "SensDet"):
+            def fill(d):
+                d.auxvalue.setText("Det" + p.Label)
+                d.buttonSet.click()
+            t.run("SetSensDetCommand", [vol], [fill])
+    root = t.export(doc)
+    out = root.find("structure")
+    tags = {x.get("name"): x.tag for x in root.find("solids")}
+    for p in solids:
+        vol = holder(p.tessellated)
+        v = [x for x in out.findall("volume") if x.get("name") == vol.Label]
+        t.need(len(v) == 1, f"{vol.Label} is exported once")
+        t.check([a.get("auxvalue") for a in v[0].findall("auxiliary")
+                 if a.get("auxtype") == "SensDet"]
+                == ["Det" + p.Label], f"{vol.Label}: sensitive detector")
+        t.check(tags[v[0].find("solidref").get("ref")] == "tessellated",
+                f"{vol.Label}: its solid is the tessellation")
+    t.check(len(out.findall("volume")) == len(solids) + 1,
+            "and no other volume but the world")
+
+
+def holder(obj):
+    return next(x for x in obj.InList if x.TypeId == "App::Part")
+
+
+@case("TessellateGmshCommand", "a STEP file: a volume for each (issue 185)")
+def _(t):
+    doc, world, solids = stepModel(t)
+    gmsh(t, FULL[0], solids, FULL[1], t.names(doc))
+    checkVolumes(t, doc, solids)
+    # again, one of them and all: nothing is added
+    before = t.names(doc)
+    gmsh(t, FULL[0], [solids[0]], FULL[1], before, maxLen=4, curveLen=20,
+         pointLen=4)
+    gmsh(t, FULL[0], [world], FULL[1], before)
+    t.check(not t.new(doc, before), "meshed again, nothing is added")
+    checkVolumes(t, doc, solids)
+
+
+@case("TessellateGmshCommand", "a STEP file tessellated by 2.2.23")
+def _(t):
+    """It had the tessellations next to the originals, without a volume."""
+    doc, world, solids = stepModel(t)
+    gmsh(t, FULL[0], solids, FULL[1], t.names(doc))
+    for p in solids:
+        o, vol = p.tessellated, holder(p.tessellated)
+        p.InList[0].addObject(o)
+        doc.removeObject(vol.Name)
+    gmsh(t, FULL[0], solids, FULL[1], t.names(doc))
+    checkVolumes(t, doc, solids)
+
+
+@case("TessellateGmshCommand", "a solid that is in no volume")
+def _(t):
+    doc = FreeCAD.newDocument("Loose")
+    o = doc.addObject("Part::Box", "Loose")
+    o.Placement = PLACED
+    doc.recompute()
+    gmsh(t, FULL[0], o, FULL[1], t.names(doc))
+    vol = holder(o.tessellated)
+    t.check(vol.Label.replace("_", "-") == "LV-Loose" and not vol.InList,
+            vol.Label)
+    t.check(vol.Placement.isSame(PLACED, 1e-9), f"{vol.Placement}")
 
 
 @case("TessellateGmshCommand", "small round parts, with the default lengths")
