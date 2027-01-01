@@ -1,7 +1,7 @@
 # Test checklists
 
-Four checklists for when something changes: a new workbench release, a change
-to the exporter, a new FreeCAD, a new Geant4. Each one names the runs to do
+Checklists for when something changes: a new workbench release, a change
+to the exporter, a new FreeCAD, a new Geant4, new test files. Each one names the runs to do
 and what a pass looks like. Commands are run from the test collection:
 
 ```sh
@@ -20,8 +20,28 @@ The three ways of running the exporter, used by several checklists:
 | **B. All files in one pass** (GUI, one session) | a second export in the same session gives the same file | `AT_RUN_ID=<id>-shared AT_SHARED_SESSION=1 AT_STAGES=open,export,export2,import autotest/run_versions.sh <fc>` |
 | **C. Command line, no GUI** (`freecadcmd`) | the export does not depend on the GUI | `autotest/run_headless.sh <fc> autotest_results/<id>-clean` |
 
-Run A first: B and C are compared with it. Quit every FreeCAD before A or B.
-C and the Geant4 stage can run with FreeCAD open.
+## Rule: the export check
+
+Do all three, A, B and C, **before merging or pushing**
+
+- a change to the export: `exportGDML.py`, `GDMLObjects.py`, `GDMLShared.py`
+  or anything else the export calls. If in doubt, it counts;
+- new test files, or changes to the existing ones (`FC_test_files/`,
+  `test_gdml_files/`).
+
+One command does them, compares the files, and ends with `PASS` or `FAIL`:
+
+```sh
+AT_GEANT4=1 autotest/run_export_check.sh <fc> <id>
+```
+
+Only `PASS` will do, on the code and the files that are going to be pushed: a
+change made afterwards needs the check again. Put the result in the commit
+message or in `TESTING.md`. Leave out `AT_GEANT4=1` only if Geant4 is not
+installed, and say so. The summary is `autotest_results/<id>-clean/export_check.md`.
+
+To run them one by one, start with A: B and C are compared with it. Quit every
+FreeCAD before A or B. C and the Geant4 stage can run with FreeCAD open.
 
 ---
 
@@ -65,7 +85,10 @@ C and the Geant4 stage can run with FreeCAD open.
 
 ## 2. Exporter (any change to exportGDML.py or what it calls)
 
-Do all three runs on each FreeCAD in `versions.conf`.
+- [ ] `AT_GEANT4=1 autotest/run_export_check.sh <fc> <id>` ends with `PASS`, for
+      each FreeCAD in `versions.conf` (the rule above).
+
+It does the three runs. What to look at in each:
 
 **A. Fresh FreeCAD per file**
 - [ ] `report.md`: no `FAIL_*`, `CRASH` or `TIMEOUT`; every
@@ -85,7 +108,7 @@ Do all three runs on each FreeCAD in `versions.conf`.
       (extrudedParabola-2 may differ in the last digits of a few vertices.)
 
 **C. Command line, no GUI**
-- [ ] `autotest_results/headless-<timestamp>/report.md`: 2nd export = 1st for
+- [ ] `autotest_results/<id>-headless/report.md`: 2nd export = 1st for
       every file.
 - [ ] No undefined `solidref` / `volumeref` / boolean operand.
 - [ ] Same as run A for every file, except the known ones below (`colours
@@ -192,3 +215,17 @@ the old files and every change can be audited or undone)
   - [ ] polarArray-of-Part*: daughters inside rotated mothers.
 - [ ] When the new version is adopted: make `build-conda` (or `PATH`) point
       to it, and note the version in `TESTING.md`.
+
+---
+
+## 5. New or changed test files
+
+- [ ] FreeCAD files go in `FC_test_files/`, saved with the FreeCAD of this
+      branch; GDML files go in `test_gdml_files/`.
+- [ ] `AT_GEANT4=1 autotest/run_export_check.sh <fc> <id>` ends with `PASS`
+      (the rule at the top). It tests all files, not only the new ones.
+- [ ] The Geant4 centre of mass of the new files is a `MATCH`, or the
+      difference is explained in the known differences.
+- [ ] The new files have baselines in `FC_exported_gdml/` and `FC_COGs/`, made
+      by that run: the check lists those without. How: the top-level
+      [README](../README.md#refreshing-the-baselines).

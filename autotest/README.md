@@ -6,6 +6,15 @@ listed in `versions.conf`, unattended, and writes a comparison report.
 What to run for a new workbench release, an exporter change, a new FreeCAD or
 a new Geant4: [CHECKLISTS.md](CHECKLISTS.md).
 
+**Before pushing a change to the export, or new or changed test files**, run the
+export check. It exports every file in three ways (a fresh FreeCAD for each
+file, all in one FreeCAD, without the GUI), compares them and ends with `PASS`
+or `FAIL`:
+
+```sh
+AT_GEANT4=1 autotest/run_export_check.sh fc-26.3 <id>
+```
+
 Per FreeCAD file: **open → recompute → export GDML → centre-of-mass / inertia**
 (the shapes as saved in the file; the files are re-saved with each new FreeCAD
 on its own `test_FC_<ver>` branch - `AT_STAGES=open,resave`)

@@ -45,6 +45,10 @@ AT_RUN_ID=gdml-2.2.18 AT_GEANT4=1 autotest/run_versions.sh fc-26.3   # GUI, fres
 autotest/run_headless.sh fc-26.3 autotest_results/gdml-2.2.18        # freecadcmd, compared with the GUI run
 ```
 
+Rule: a change to the export, or a new or changed test file, is pushed only
+after `AT_GEANT4=1 autotest/run_export_check.sh fc-26.3 <id>` ends with `PASS`
+([CHECKLISTS](autotest/CHECKLISTS.md#rule-the-export-check)).
+
 Results go to `autotest_results/<run id>/`: `report.md` (status per file,
 differences from the baselines and between versions) and `geant4_cog.md`
 (FreeCAD against Geant4). Use a new `AT_RUN_ID` for each run - an existing
