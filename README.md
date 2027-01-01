@@ -17,6 +17,7 @@ and between FreeCAD versions.
 | `test_gdml_files/` | GDML test files (import, then round trip) |
 | `FC_exported_gdml/` | baseline GDML export of each FreeCAD file: `<file>-<world volume>.gdml` |
 | `FC_COGs/` | baseline volume, centre of mass and inertia of each FreeCAD file: `<file>.txt` |
+| `FC_test_files/Screws*.FCStd` | six screws in one volume, each moved and turned, as from a STEP file (GDML issue [185](https://github.com/KeithSloan/GDML/issues/185)): plain shapes, and after Gmsh Tessellate. Made with the Fasteners workbench |
 | `autotest/` | the harness: [README](autotest/README.md) (every option) and [CHECKLISTS](autotest/CHECKLISTS.md) (what to run when something changes) |
 | `calcCenterOfMass.py` | the FreeCAD centre-of-mass script the harness uses; the same file as `Macros/calcCenterOfMass.py` and `Utils/calcCenterOfMass.py` in the GDML repo - keep them identical |
 | `MH_G4_Example/MH_G01/` | source of Munther Hindi's Geant4 checker `load_gdml_color` |

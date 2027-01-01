@@ -1,0 +1,3 @@
+ScrewSet             Volume:   675.59 mm^3 --> center of "mass": (  -7.89,  -7.21,  23.47) mm, moments of inetria: ( 6.009,  5.423,  2.790) cm^5
+
+Total                Volume:   675.59 mm^3 --> center of "mass": (  -7.89,  -7.21,  23.47) mm, moments of inetria: ( 6.009,  5.423,  2.790) cm^5

@@ -1282,6 +1282,35 @@ def _(t):
         checkDrawn(t, o.tessellated, t.globalShape(o).BoundBox, "moved")
 
 
+@case("TessellateGmshCommand", "Screws.FCStd: each moved and turned (issue 185)")
+def _(t):
+    """Six screws in one volume, as from a STEP file."""
+    path = os.path.join(os.environ["AT_TC"], "FC_test_files",
+                        "Screws.FCStd")
+    doc = FreeCAD.openDocument(path)
+    pump()
+    screws = [o for o in doc.Objects if o.TypeId == "Part::Feature"]
+    t.need(len(screws) == 6, f"{len(screws)} screws")
+    # BoundBox is up to 0.3 mm too large for these shapes
+    want = [t.globalShape(o).optimalBoundingBox() for o in screws]
+    gmsh(t, FULL[0], screws, FULL[1], t.names(doc), accuracy=0.1)
+    pump()
+    for o, box in zip(screws, want):
+        vol = holder(o.tessellated)
+        t.check(vol.Label.replace("_", "-") == "LV-" + o.Label, vol.Label)
+        checkDrawn(t, o.tessellated, box, "tessellated")
+        place = holder(vol).getGlobalPlacement() * vol.Placement
+        points = [place.multVec(v) for v in o.tessellated.Proxy.vertex]
+        off = max(abs(v - w) for v, w in (
+            (min(p.x for p in points), box.XMin),
+            (max(p.x for p in points), box.XMax),
+            (min(p.y for p in points), box.YMin),
+            (max(p.y for p in points), box.YMax),
+            (min(p.z for p in points), box.ZMin),
+            (max(p.z for p in points), box.ZMax)))
+        t.check(off < 0.2, f"{o.Label} is {off:.1f} mm from its place")
+
+
 @case("TessellateGmshCommand", "a STEP file tessellated by 2.2.23")
 def _(t):
     """It had the tessellations next to the originals, without a volume."""
