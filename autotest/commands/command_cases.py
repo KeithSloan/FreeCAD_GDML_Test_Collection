@@ -251,6 +251,38 @@ def _(t):
     t.check(("SensDet", "Tracker") in aux, f"exported auxiliaries: {aux}")
 
 
+@case("SetSensDetCommand", "several volumes, one of them by a link")
+def _(t):
+    """One dialog for all.  It used to open once for each, and set only the
+    first."""
+    doc, world = t.newDoc()
+    boxes = [gd().makeBox(10, 10, 10, material="G4_Si",
+                          position=(20 * i, 0, 0)) for i in range(4)]
+    vols = [b.InList[0] for b in boxes]
+    link = world.newObject("App::Link", "Link")
+    link.LinkedObject = vols[2]
+    link.Placement = FreeCAD.Placement(Vector(0, 50, 0), FreeCAD.Rotation())
+    doc.recompute()
+    shown = []
+
+    def fill(d):
+        shown.append((d.volumes.text(), d.auxvalue.text()))
+        d.auxvalue.setText("Tracker")
+        d.buttonSet.click()
+    t.run("SetSensDetCommand", [vols[0], vols[1], link, boxes[3]], [fill],
+          quiet=False)
+    t.check("3 volumes" in shown[0][0], f"the dialog shows {shown}")
+    got = [getattr(v, "SensDet", None) for v in vols]
+    t.check(got == ["Tracker"] * 3 + [None], f"SensDet: {got}")
+    out = t.export(doc).find("structure")
+    got = [v.get("name") for v in out.findall("volume")
+           for a in v.findall("auxiliary") if a.get("auxtype") == "SensDet"]
+    t.check(sorted(got) == sorted(v.Label for v in vols[:3]),
+            f"exported for {got}")
+    t.run("SetSensDetCommand", vols[:2], [fill])
+    t.check(shown[1][1] == "Tracker", "the dialog starts with what it is")
+
+
 def surfaceDoc(t, surfaceFirst=True):
     """Two touching blocks and an optical surface."""
     doc, world = t.newDoc()
@@ -1066,9 +1098,10 @@ def _(t):
     t.check(getattr(bad, "exportFlag", True), "Bad is still exported")
 
 
-def stepModel(t):
+def stepModel(t, opened=False):
     """A STEP file with an assembly in an assembly, each holding several
-    solids, imported in a volume of the world.  Returns the solids."""
+    solids, imported in a volume of the world, or opened as a document of its
+    own.  Returns the document, its outer volume and the solids."""
     import Import
     doc = FreeCAD.newDocument("Made")
     model = doc.addObject("App::Part", "Model")
@@ -1089,15 +1122,23 @@ def stepModel(t):
     Import.export([model], path)
     FreeCAD.closeDocument(doc.Name)
 
-    doc, world = t.newDoc()
-    holder = world.newObject("App::Part", "Holder")
-    before = t.names(doc)
+    if opened:
+        doc = FreeCAD.newDocument("Opened")
+        holder = world = None
+        before = set()
+    else:
+        doc, world = t.newDoc()
+        holder = world.newObject("App::Part", "Holder")
+        before = t.names(doc)
     Import.insert(path, doc.Name)
     os.remove(path)
     made = t.new(doc, before)
     for o in made:
         if not o.InList and o.TypeId == "App::Part":
-            holder.addObject(o)
+            if opened:
+                world = o
+            else:
+                holder.addObject(o)
     doc.recompute()
     solids = [o for o in made if o.TypeId == "Part::Feature"]
     t.need(len(solids) == 4, f"{len(solids)} solids imported, not 4")
@@ -1817,6 +1858,122 @@ def _(t):
     doc.removeObject(b.Name)
     t.run("TetrahedronCommand", [o], hear, quiet=False)
     t.check("cannot be meshed again" in said[-1], f"it says: {said[-1]}")
+
+
+# -------------------------------------------------------------- reset world
+def worldSize(t, world):
+    box = world.Group[0]
+    t.need(getattr(box.Proxy, "Type", "") == "GDMLBox",
+           f"the first thing in {world.Label} is {box.Label}, not its box")
+    return [box.x, box.y, box.z]
+
+
+def checkSize3(t, got, want, what, rel=1e-3):
+    for name, g, w in zip("xyz", got, want):
+        t.check(abs(g - w) < rel * w, f"{what}: {name} is {g}, not {w}")
+
+
+@case("ResetWorldCommand", "larger and smaller")
+def _(t):
+    """1.3 times what is needed for a box round the origin, each time."""
+    doc, world = t.newDoc()
+    a = gd().makeBox(20, 40, 60, material="G4_Al", position=(100, 0, 0))
+    vol = a.InList[0]
+    want = [1.3 * x for x in (220, 40, 60)]
+    for _i in range(2):
+        t.run("ResetWorldCommand")
+        checkSize3(t, worldSize(t, world), want, "a box")
+    vol.Placement = FreeCAD.Placement(
+        Vector(0, 0, 50), FreeCAD.Rotation(Vector(0, 0, 1), 90))
+    doc.recompute()
+    t.run("ResetWorldCommand")
+    checkSize3(t, worldSize(t, world), [1.3 * x for x in (40, 20, 160)],
+               "turned")
+    world.Group[0].lunit = "cm"
+    link = world.newObject("App::Link", "Again")
+    link.LinkedObject = vol
+    link.Placement = FreeCAD.Placement(Vector(0, 300, 0), FreeCAD.Rotation())
+    doc.recompute()
+    t.run("ResetWorldCommand")
+    checkSize3(t, worldSize(t, world), [0.13 * x for x in (40, 640, 160)],
+               "in cm, with a link")
+
+
+@case("ResetWorldCommand", "a tessellation, opened again")
+def _(t):
+    """The Shape of one by Gmsh is empty then."""
+    doc, world = t.newDoc()
+    b = gd().makeBox(20, 40, 60, material="G4_Al", position=(100, 0, 0))
+    gmsh(t, FULL[0], b, FULL[1], t.names(doc))
+    t.export(doc)
+    path = os.path.splitext(t.gdml)[0] + ".FCStd"
+    doc.saveAs(path)
+    FreeCAD.closeDocument(doc.Name)
+    doc = FreeCAD.openDocument(path)
+    t.run("ResetWorldCommand")
+    world = [o for o in doc.RootObjects if o.TypeId == "App::Part"][0]
+    checkSize3(t, worldSize(t, world), [1.3 * x for x in (220, 40, 60)],
+               "opened again")
+
+
+@case("ResetWorldCommand", "a STEP file, opened and tessellated")
+def _(t):
+    """The outer volume is the world, not the one made first, and gets the
+    box.  All solids are tessellated, the first too."""
+    for command in ("TessellateGmshCommand", "TessellateCommand"):
+        doc, world, solids = stepModel(t, opened=True)
+        if command == "TessellateCommand":
+            t.run(command, solids)
+        else:
+            gmsh(t, command, [world], FULL[1], t.names(doc))
+            checkVolumes(t, doc, solids)
+        size = worldSize(t, world)
+        boxes = [o for o in doc.Objects if "WorldBox" in o.Name]
+        t.check(len(boxes) == 1, f"{len(boxes)} world boxes")
+        t.check([o for o in doc.RootObjects if o.TypeId == "App::Part"]
+                == [world], "one volume is the outer one")
+        for p in solids:
+            t.check(p.exportFlag is False, f"{p.Label} is tessellated")
+        t.run("ResetWorldCommand")
+        checkSize3(t, worldSize(t, world), size,
+                   "about the same as it was given", 0.02)
+        total = FreeCAD.BoundBox()
+        for p in solids:
+            total.add(t.globalShape(p).BoundBox)
+        for a, low, high in (("x", total.XMin, total.XMax),
+                             ("y", total.YMin, total.YMax),
+                             ("z", total.ZMin, total.ZMax)):
+            half = getattr(world.Group[0], a) / 2
+            t.check(-half < low and high < half, f"{a}: all is inside")
+
+
+@case("ResetWorldCommand", "a STEP file tessellated before 2.2.25")
+def _(t):
+    """The world box had gone into an inner volume."""
+    doc, world, solids = stepModel(t, opened=True)
+    gmsh(t, FULL[0], [world], FULL[1], t.names(doc))
+    size = worldSize(t, world)
+    box = world.Group[0]
+    inner = next(p.InList[0] for p in solids if p.InList[0] != world)
+    world.removeObject(box)
+    inner.addObject(box)
+    box.x = box.y = box.z = 100
+    t.run("ResetWorldCommand")
+    t.check(box in world.Group and box not in inner.Group, "moved back")
+    checkSize3(t, worldSize(t, world), size, "the right size", 0.02)
+    checkVolumes(t, doc, solids)
+
+
+@case("ResetWorldCommand", "what it cannot do")
+def _(t):
+    said = []
+    hear = [lambda w: said.append(w.text())]
+    FreeCAD.newDocument("Empty")
+    t.run("ResetWorldCommand", (), hear, quiet=False)
+    t.check("no volume" in said[-1], said[-1])
+    doc, world = t.newDoc()
+    t.run("ResetWorldCommand", (), hear, quiet=False)
+    t.check("nothing in the world" in said[-1], said[-1])
 
 
 # ---------------------------------------------------------------- mesh size
