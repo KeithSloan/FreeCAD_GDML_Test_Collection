@@ -1247,6 +1247,32 @@ def _(t):
         t.check(len(o.Proxy.facets) < 15000, f"{len(o.Proxy.facets)} facets")
 
 
+@case("TessellateGmshCommand", "meshed together, each keeps its material")
+def _(t):
+    """The option is off at first.  With it, parts that touch are still
+    separate volumes, each with its own material."""
+    import Import
+    doc, world = t.newDoc()
+    before = t.names(doc)
+    Import.insert(os.path.join(STEP_FILES, "rods_in_block.step"), doc.Name)
+    doc.recompute()
+    solids = [o for o in t.new(doc, before) if o.TypeId == "Part::Feature"]
+    t.run(FULL[0], solids)
+    w = t.panel(FULL[1])
+    t.check(not w.together.isChecked(), "the option is off")
+    t.press(w.buttonMesh)
+    t.closePanel()
+    want = {}
+    for p, m in zip(solids, ("G4_Cu", "G4_Pb", "G4_Fe", "G4_Si", "G4_Al")):
+        p.tessellated.material = m
+        want[holder(p.tessellated).Label] = m
+    gmsh(t, FULL[0], solids, FULL[1], before, together=True)
+    got = {v.get("name"): v.find("materialref").get("ref")
+           for v in t.export(doc).find("structure").findall("volume")
+           if v.get("name") in want}
+    t.check(got == want, f"exported: {got}, should be {want}")
+
+
 @case("TessellateGmshCommand", "parts that touch, meshed together or not")
 def _(t):
     """Rods that fit their holes: the facets where they touch are the same,
@@ -2122,7 +2148,7 @@ def _(t):
         Import.insert(os.path.join(STEP_FILES, name + ".step"), doc.Name)
         doc.recompute()
         solids = [o for o in t.new(doc, before) if o.TypeId == "Part::Feature"]
-        gmsh(t, FULL[0], solids, FULL[1], before)
+        gmsh(t, FULL[0], solids, FULL[1], before, together=True)
         t.run("ResetWorldCommand")
         rows = overlaps(t)
         t.check(len(rows) == number, f"{name}: {rows}")

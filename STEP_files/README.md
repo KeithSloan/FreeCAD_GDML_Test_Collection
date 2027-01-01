@@ -20,5 +20,5 @@ default settings, January 2027:
 |---|---|---|---|
 | `calorimeter` | none | none | none |
 | `shielded_detector` | none | up to 0.59 mm | none |
-| `rods_in_block` | none | up to 0.20 mm | none |
+| `rods_in_block` | none | up to 0.20 mm | up to 0.044 mm; none with *Mesh touching objects together* |
 | `overlaps` | all 4 parts | all 4 parts | all 4 parts |
