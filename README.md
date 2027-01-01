@@ -94,3 +94,11 @@ Before `autotest/`, tests were run with FreeCAD macros, which still work:
   folder) on every FreeCAD file in a folder.
 - `geant4COG.sh`: runs `load_gdml_color -printCM -m=batch.mac` on every file
   in `FC_exported_gdml/` (needs `gawk`). Its outputs are not committed.
+
+## Credits
+
+From 25 November 2026 changes were made by Keith Sloan together with Claude,
+Anthropic's AI assistant. On the branch `test_FC_26.3` Git names only Claude as
+the author of 38 commits, from `4c11b7d` (25 November 2026) to `5e4b3e7`
+(1 January 2027): they are joint work. Later ones name both. To list them:
+`git log --author="Claude <" 5e4b3e7`.
