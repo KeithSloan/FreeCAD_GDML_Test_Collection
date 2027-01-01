@@ -1222,8 +1222,10 @@ def _(t):
     doc.recompute()
     gmsh(t, FULL[0], o, FULL[1], t.names(doc))
     vol = holder(o.tessellated)
-    t.check(vol.Label.replace("_", "-") == "LV-Loose" and not vol.InList,
-            vol.Label)
+    t.check(vol.Label.replace("_", "-") == "LV-Loose", vol.Label)
+    world = [x for x in doc.RootObjects if x.TypeId == "App::Part"]
+    t.check(len(world) == 1 and vol in world[0].Group,
+            "it is in the world, which the document did not have")
     t.check(vol.Placement.isSame(PLACED, 1e-9), f"{vol.Placement}")
 
 
@@ -1974,6 +1976,68 @@ def _(t):
     doc, world = t.newDoc()
     t.run("ResetWorldCommand", (), hear, quiet=False)
     t.check("nothing in the world" in said[-1], said[-1])
+
+
+STEP_FILES = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
+    os.path.abspath(__file__)))), "STEP_files")
+
+
+@case("ResetWorldCommand", "STEP files imported next to the world")
+def _(t):
+    """As File, Import does: what is made of them has to go in the world, or
+    it is not exported, and Reset World found nothing."""
+    import Import
+    for name, number, volume in (
+            ("calorimeter", 10, 750000), ("shielded_detector", 4, 1248358),
+            ("rods_in_block", 5, 144000), ("overlaps", 4, 18000)):
+        for command in ("TessellateGmshCommand", "TessellateCommand"):
+            doc, world = t.newDoc()
+            before = t.names(doc)
+            Import.insert(os.path.join(STEP_FILES, name + ".step"), doc.Name)
+            doc.recompute()
+            solids = [o for o in t.new(doc, before)
+                      if o.TypeId == "Part::Feature"]
+            t.need(len(solids) == number, f"{name}: {len(solids)} solids")
+            if command == "TessellateCommand":
+                t.run(command, solids)
+            else:
+                gmsh(t, command, solids, FULL[1], before)
+            what = f"{name}, {command}"
+            t.check([o for o in doc.RootObjects if o.TypeId == "App::Part"]
+                    == [world], f"{what}: all volumes are in the world")
+            t.run("ResetWorldCommand")
+            half = world.Group[0].x / 2
+            high = max(t.globalShape(p).BoundBox.XMax for p in solids)
+            t.check(high < half < 1.5 * high, f"{what}: world {2 * half}")
+            root = t.export(doc)
+            n = len(root.findall("solids/tessellated"))
+            t.check(n == number, f"{what}: {n} exported, not {number}")
+            from freecad.gdml.GDMLMeshSize import meshObjects, meshSize
+            total = sum(meshSize(m)["volume"]
+                        for m in meshObjects(doc.Objects))
+            t.near(total, volume, f"{what}: volume", 0.015)
+
+
+@case("ResetWorldCommand", "volumes and a part that are not in the world")
+def _(t):
+    """As made by 2.2.24 from a STEP file with one part."""
+    doc, world = t.newDoc()
+    part = doc.addObject("Part::Feature", "Alone")
+    part.Shape = Part.makeBox(30, 40, 50)
+    doc.recompute()
+    said = []
+    t.run("ResetWorldCommand", (), [lambda w: said.append(w.text())],
+          quiet=False)
+    t.check("Alone" in said[0], f"it says what to put in: {said}")
+    gmsh(t, FULL[0], part, FULL[1], t.names(doc))
+    vol = holder(part.tessellated)
+    world.removeObject(vol)
+    vol.Placement = FreeCAD.Placement(Vector(100, 0, 0), FreeCAD.Rotation())
+    doc.recompute()
+    t.run("ResetWorldCommand")
+    t.check(vol in world.Group, "the volume is put in the world")
+    checkSize3(t, worldSize(t, world), [1.3 * x for x in (260, 80, 100)],
+               "and the world contains it")
 
 
 # ---------------------------------------------------------------- mesh size
