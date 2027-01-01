@@ -99,7 +99,7 @@ def _(t):
     skip = {"AddMaterialCommand", "Draft_ArrayTools",
             "Mesh2TessGroupCommand", "Mesh2TessCommand",
             "SetBorderSurfaceCommand", "Mesh_FromPartShape",
-            "Mesh_Evaluation", "MeshSizeCommand"}
+            "Mesh_Evaluation", "MeshSizeCommand", "CheckOverlapsCommand"}
     solids = {"BoxCommand", "ConeCommand", "ElTubeCommand", "SphereCommand",
               "EllipsoidCommand", "TorusCommand", "TrapCommand", "TubeCommand",
               "CutTubeCommand"}
@@ -725,8 +725,8 @@ def gmsh(t, command, source, panel, before, **values):
     for k, v in values.items():
         if k == "meshType":
             w.meshType.setCurrentText(v)
-        elif k == "ownSize":
-            w.ownSize.setChecked(v)
+        elif k in ("ownSize", "together"):
+            getattr(w, k).setChecked(v)
         else:
             t.check(getattr(w, k).isEnabled(), f"{k} can be set")
             getattr(w, k).value.setText(str(v))
@@ -763,7 +763,7 @@ def gmshCases(command, panel, values, quads, rel=0.02):
         first = len(o[0].Proxy.facets)
         finer = dict(values)
         if "maxLen" in finer:
-            finer.update(maxLen=2, curveLen=2, pointLen=2)
+            finer.update(maxLen=3, accuracy=0.1)
         else:
             finer.update(surfaceDeviation=0.01, angularDeviation=5)
         made = gmsh(t, command, o[0] if fromTess else b, panel, before,
@@ -801,8 +801,8 @@ def gmshCases(command, panel, values, quads, rel=0.02):
         before = t.names(doc)
         mine = dict(values)
         if "maxLen" in mine:
-            mine.update(meshType="Quadrangular", maxLen=4, curveLen=6,
-                        pointLen=7)
+            mine.update(meshType="Quadrangular", maxLen=4, accuracy=0.25,
+                        segments=15)
         else:
             mine.update(surfaceDeviation=0.2, angularDeviation=20)
         o = t.ofType(gmsh(t, command, b, panel, before, **mine), *GMSH)
@@ -858,8 +858,7 @@ def _closeBox(said):
 
 
 gmshCases("TessellateGmshCommand", "AddTessellateWidget",
-          {"meshType": "Triangular", "maxLen": 5, "curveLen": 5,
-           "pointLen": 5}, False)
+          {"meshType": "Triangular", "maxLen": 5, "accuracy": 0.5}, False)
 gmshCases("TessGmshMinCommand", "AddMinTessellateWidget",
           {"surfaceDeviation": 0.1, "angularDeviation": 15}, True)
 gmshCases("TessGmshMinQuadCommand", "AddMinTessellateWidget",
@@ -930,7 +929,7 @@ def _(t):
     b = gd().makeTube(0, 10, 20, material="G4_Cu")
     before = t.names(doc)
     full = ("TessellateGmshCommand", "AddTessellateWidget",
-            {"maxLen": 5, "curveLen": 5, "pointLen": 5})
+            {"maxLen": 5, "accuracy": 0.3})
     small = ("TessGmshMinCommand", "AddMinTessellateWidget",
              {"surfaceDeviation": 0.1, "angularDeviation": 15})
     quad = ("TessGmshMinQuadCommand",) + small[1:]
@@ -955,8 +954,7 @@ def _(t):
     b = gd().makeTube(0, 10, 20, material="G4_Cu")
     count = []
     for size in (2, 20):
-        gmsh(t, FULL[0], b, FULL[1], t.names(doc), maxLen=size, curveLen=12,
-             pointLen=size)
+        gmsh(t, FULL[0], b, FULL[1], t.names(doc), maxLen=size, accuracy=0.1)
         o = b.tessellated
         shown = o.ViewObject.Proxy
         t.check(shown._coords.point.getNum() == len(o.Proxy.vertex),
@@ -1022,7 +1020,7 @@ def _(t):
     first = [len(p.tessellated.Proxy.facets) for p in parts]
     mixed = [parts[0], parts[0].tessellated, parts[1].tessellated, parts[2]]
     gmsh(t, FULL[0], mixed, FULL[1], before, ownSize=False, maxLen=3,
-         curveLen=20, pointLen=3)
+         accuracy=0.05)
     t.check(len(t.ofType(t.new(doc, before), *GMSH)) == 3, "still three")
     checkSeveral(t, doc, parts)
     for p, n in zip(parts, first):
@@ -1065,12 +1063,12 @@ def _(t):
     bad = t.part(world, "Bad", Part.makeBox(5, 5, 5))
     before = t.names(doc)
     from freecad.gdml import GmshUtils
-    mesh = GmshUtils.meshObject
+    mesh = GmshUtils._meshCluster
 
-    def refuse(obj, *args):
-        if obj == bad:
+    def refuse(shapes, *args):
+        if any(abs(s.Volume - bad.Shape.Volume) < 1e-6 for s in shapes):
             raise Exception("Gmsh says no")
-        return mesh(obj, *args)
+        return mesh(shapes, *args)
 
     said = []
 
@@ -1085,11 +1083,11 @@ def _(t):
     timer = QtCore.QTimer()
     timer.timeout.connect(read)
     timer.start(50)
-    GmshUtils.meshObject = refuse
+    GmshUtils._meshCluster = refuse
     try:
         t.press(w.buttonMesh, quiet=False)
     finally:
-        GmshUtils.meshObject = mesh
+        GmshUtils._meshCluster = mesh
         timer.stop()
     t.closePanel()
     t.check(len(said) == 1 and "Bad: Gmsh says no" in said[0]
@@ -1194,8 +1192,7 @@ def _(t):
     checkVolumes(t, doc, solids)
     # again, one of them and all: nothing is added
     before = t.names(doc)
-    gmsh(t, FULL[0], [solids[0]], FULL[1], before, maxLen=4, curveLen=20,
-         pointLen=4)
+    gmsh(t, FULL[0], [solids[0]], FULL[1], before, accuracy=0.02)
     gmsh(t, FULL[0], [world], FULL[1], before)
     t.check(not t.new(doc, before), "meshed again, nothing is added")
     checkVolumes(t, doc, solids)
@@ -1247,7 +1244,46 @@ def _(t):
     for p in pins:
         o = p.tessellated
         t.near(t.meshOf(o).Volume, p.Shape.Volume, f"{p.Label}: volume", 0.05)
-        t.check(len(o.Proxy.facets) < 6000, f"{len(o.Proxy.facets)} facets")
+        t.check(len(o.Proxy.facets) < 15000, f"{len(o.Proxy.facets)} facets")
+
+
+@case("TessellateGmshCommand", "parts that touch, meshed together or not")
+def _(t):
+    """Rods that fit their holes: the facets where they touch are the same,
+    the other way round, unless the option is off."""
+    import Import
+    for together in (True, False):
+        doc, world = t.newDoc()
+        before = t.names(doc)
+        Import.insert(os.path.join(STEP_FILES, "rods_in_block.step"), doc.Name)
+        doc.recompute()
+        solids = [o for o in t.new(doc, before) if o.TypeId == "Part::Feature"]
+        gmsh(t, FULL[0], solids, FULL[1], before, together=together)
+
+        def facets(p):
+            o = p.tessellated
+            place = holder(o).getGlobalPlacement()
+            at = [tuple(round(x, 5) + 0.0 for x in
+                        place.multVec(FreeCAD.Vector(v)))
+                  for v in o.Proxy.vertex]
+            return {frozenset(at[i] for i in f) for f in o.Proxy.facets}
+
+        shared = []
+        block = facets(next(p for p in solids if p.Label == "Block"))
+        for p in solids:
+            m = t.meshOf(p.tessellated)
+            t.check(m.isSolid() and not m.hasNonUniformOrientedFacets(),
+                    f"{p.Label}: closed, all facets look outward")
+            if p.Label == "Block":
+                continue
+            # of a rod, the round face touches: all but the two ends
+            mine = facets(p)
+            side = {f for f in mine if len({z for _x, _y, z in f}) > 1}
+            same = len(side & block)
+            shared.append(same == len(side))
+        # by itself a rod can get the same mesh by chance, not all of them
+        t.check(all(shared) == together,
+                f"together={together}, all facets are the same: {shared}")
 
 
 @case("TessellateGmshCommand", "Quadrangular")
@@ -1255,8 +1291,8 @@ def _(t):
     doc, world = t.newDoc()
     p = t.part(world, "Arm_150", bracket())
     made = gmsh(t, "TessellateGmshCommand", p, "AddTessellateWidget",
-                t.names(doc), meshType="Quadrangular", maxLen=5, curveLen=5,
-                pointLen=5)
+                t.names(doc), meshType="Quadrangular", maxLen=5,
+                accuracy=0.5)
     o = checkTess(t, doc, p, made, 0.02, GMSH)
     n = [len(f) for f in o.Proxy.facets]
     t.check(n.count(4) > len(n) / 2,
@@ -1335,7 +1371,7 @@ def _(t):
     doc, world = t.newDoc()
     p = t.part(world, "Ball", Part.makeSphere(20))
     o = t.ofType(gmsh(t, "TessellateGmshCommand", p, "AddTessellateWidget",
-                      t.names(doc), maxLen=3, curveLen=20, pointLen=3),
+                      t.names(doc), maxLen=3),
                  *GMSH)[0]
     first = len(o.Proxy.facets)
     t.run("DecimateCommand", [o])
@@ -1531,7 +1567,7 @@ def _(t):
     p = t.part(world, "Arm_150", bracket(), PLACED)
     o = t.ofType(gmsh(t, "TessellateGmshCommand", p, "AddTessellateWidget",
                       t.names(doc), meshType="Quadrangular", maxLen=5,
-                      curveLen=5, pointLen=5), *GMSH)
+                      accuracy=0.5), *GMSH)
     before = t.names(doc)
     t.run("Tess2MeshCommand", o)
     m = [x for x in t.new(doc, before) if x.TypeId == "Mesh::Feature"]
@@ -2040,6 +2076,122 @@ def _(t):
                "and the world contains it")
 
 
+# ---------------------------------------------------------- check overlaps
+def overlaps(t, select=()):
+    """The rows of the Check Overlaps table: [{heading: text}]."""
+    rows = []
+
+    def read(d):
+        x = d.table
+        heads = [x.horizontalHeaderItem(c).text()
+                 for c in range(x.columnCount())]
+        rows.extend(dict(zip(heads, (x.item(r, c).text()
+                                     for c in range(x.columnCount()))))
+                    for r in range(x.rowCount()))
+        if rows:
+            x.selectRow(0)
+            t.check(len(FreeCADGui.Selection.getSelection()) == 2,
+                    "a row that is clicked selects its two volumes")
+    t.run("CheckOverlapsCommand", select, [read], quiet=False)
+    return rows
+
+
+def checkOverlap(t, rows, what, *want):
+    """want: (the two volumes, problem, depth in mm, start of the cause)"""
+    t.check(len(rows) == len(want), f"{what}: {len(rows)} found, not "
+                                    f"{len(want)}: {rows}")
+    for names, kind, depth, cause in want:
+        r = [r for r in rows if {r["Volume"], r["With"]} == set(names)]
+        if not t.check(len(r) == 1, f"{what}: {names} is found once"):
+            continue
+        r = r[0]
+        t.check(r["Problem"] == kind, f"{what}: {names} {r['Problem']}")
+        t.near(float(r["Depth (mm)"]), depth, f"{what}: {names} depth", 0.05)
+        t.check(r["Cause"].startswith(cause), f"{what}: {r['Cause']}")
+
+
+@case("CheckOverlapsCommand", "STEP files for Geant4, tessellated")
+def _(t):
+    """Geant4 finds the same, see STEP_files/README.md."""
+    import Import
+    wrong = [(("LV_Left", "LV_Right"), "overlap", 1, "in the model")]
+    for name, number in (("calorimeter", 0), ("shielded_detector", 0),
+                         ("rods_in_block", 0), ("overlaps", 2)):
+        doc, world = t.newDoc()
+        before = t.names(doc)
+        Import.insert(os.path.join(STEP_FILES, name + ".step"), doc.Name)
+        doc.recompute()
+        solids = [o for o in t.new(doc, before) if o.TypeId == "Part::Feature"]
+        gmsh(t, FULL[0], solids, FULL[1], before)
+        t.run("ResetWorldCommand")
+        rows = overlaps(t)
+        t.check(len(rows) == number, f"{name}: {rows}")
+        if name == "overlaps":
+            twice = [r for r in rows if r["Cause"] == "the same part twice"]
+            t.check(len(twice) == 1 and "Twice" in twice[0]["Volume"],
+                    f"{name}: {twice}")
+            checkOverlap(t, [r for r in rows if r not in twice], name, *wrong)
+        if name == "rods_in_block":     # coarse, each by itself: they cut
+            gmsh(t, FULL[0], solids, FULL[1], before, together=False,
+                 accuracy=1)
+            rows = overlaps(t)
+            t.check(rows and all(r["Cause"] == "made by the facets"
+                                 and "LV_Block" in (r["Volume"], r["With"])
+                                 for r in rows), f"meshed alone: {rows}")
+            gmsh(t, FULL[0], solids, FULL[1], before, together=True,
+                 accuracy=1)
+            t.check(not overlaps(t), "none when meshed together")
+
+
+@case("CheckOverlapsCommand", "GDML solids, volumes in volumes, links")
+def _(t):
+    doc, world = t.newDoc()
+    box = gd().makeBox
+    outer = box(50, 50, 50, material="G4_Al").InList[0]
+    inner = box(10, 10, 10, material="G4_Cu", parent=outer,
+                position=(20, 0, 0)).InList[0]       # touches it from inside
+    near = box(10, 50, 50, material="G4_Cu", position=(30, 0, 0)).InList[0]
+    doc.recompute()
+    t.check(not overlaps(t), "volumes that touch do not overlap")
+    inner.Placement.Base.x = 22
+    doc.recompute()
+    checkOverlap(t, overlaps(t), "moved out",
+                 ((inner.Label, outer.Label), "sticks out of", 2, ""))
+    inner.Placement.Base.x = 0
+    near.Placement = FreeCAD.Placement(
+        Vector(29, 0, 0), FreeCAD.Rotation(Vector(1, 0, 0), 90))
+    link = world.newObject("App::Link", "Again")
+    link.LinkedObject = near
+    link.Placement = FreeCAD.Placement(Vector(-28, 0, 0), FreeCAD.Rotation())
+    doc.recompute()
+    both = [((near.Label, outer.Label), "overlap", 1, "in the model"),
+            ((f"{near.Label} (Again)", outer.Label), "overlap", 2,
+             "in the model")]
+    checkOverlap(t, overlaps(t), "moved in, and a link", *both)
+    checkOverlap(t, overlaps(t, [outer, near]), "two selected", both[0])
+    world.Group[0].x = 62
+    doc.recompute()
+    checkOverlap(t, [r for r in overlaps(t) if r["Problem"] != "overlap"],
+                 "a small world",
+                 ((near.Label, world.Label), "sticks out of", 3, ""),
+                 ((f"{near.Label} (Again)", world.Label), "sticks out of", 2,
+                  ""))
+
+
+@case("CheckOverlapsCommand", "a boolean, and nothing to check")
+def _(t):
+    """The parts of a boolean are in the same place, which is right."""
+    doc, world = t.newDoc()
+    said = []
+    t.run("CheckOverlapsCommand", (), [lambda w: said.append(w.text())])
+    t.check("no volumes" in said[0], f"it says: {said}")
+    gd().makeSubtraction(gd().makeBox(20, 20, 20, material="G4_Al"),
+                         gd().makeBox(5, 5, 40, material="G4_Al"))
+    gd().makeBox(5, 5, 5, material="G4_Cu")      # in the hole
+    doc.recompute()
+    t.check(not overlaps(t), "no overlaps")
+
+
 # ---------------------------------------------------------------- mesh size
 def meshSizes(t, select=()):
     """The rows of the Mesh Size table, {object: {heading: text}}."""
@@ -2088,7 +2240,7 @@ def _(t):
               Short="10", Volume="12000")
 
     made = t.ofType(gmsh(t, "TessellateGmshCommand", b, "AddTessellateWidget",
-                         t.names(doc), maxLen=100, curveLen=12, pointLen=100),
+                         t.names(doc), maxLen=100),
                     *GMSH)[0]
     checkSize(t, meshSizes(t, [made])[made.Label], "Gmsh", Kind="Facets",
               Elements=str(made.numFacets), Points=str(made.numVertex),
@@ -2116,7 +2268,7 @@ def _(t):
     t.need(len(first) == 2, f"rows: {list(first)}")
     for name, row in first.items():
         change = float(row["Volume change"].split()[0])
-        t.check(-15 < change < -0.5, f"{name}: volume change {change} %")
+        t.check(-15 < change < -0.1, f"{name}: volume change {change} %")
     t.export(doc)
     path = os.path.splitext(t.gdml)[0] + ".FCStd"
     doc.saveAs(path)

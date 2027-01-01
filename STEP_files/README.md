@@ -14,11 +14,11 @@ Only `overlaps.step` has overlaps. Any that Geant4 finds in the others come from
 the tessellation: round faces become flat facets.
 
 Overlaps found by Geant4 11.5 (`CheckOverlaps`, 100 000 points per volume),
-GDML 2.2.25, default settings, January 2027:
+default settings, January 2027:
 
-| file | Tessellate | Gmsh Tessellate |
-|---|---|---|
-| `calorimeter` | none | none |
-| `shielded_detector` | none | up to 0.59 mm; none with Curve Length 24 |
-| `rods_in_block` | none | up to 0.20 mm; 0.035 mm with Curve Length 24 |
-| `overlaps` | all 4 parts | all 4 parts |
+| file | Tessellate | Gmsh Tessellate, GDML 2.2.25 | Gmsh Tessellate, GDML 2.2.26 |
+|---|---|---|---|
+| `calorimeter` | none | none | none |
+| `shielded_detector` | none | up to 0.59 mm | none |
+| `rods_in_block` | none | up to 0.20 mm | none |
+| `overlaps` | all 4 parts | all 4 parts | all 4 parts |
