@@ -1275,16 +1275,30 @@ def _(t):
 
 @case("TessellateGmshCommand", "parts that touch, meshed together or not")
 def _(t):
-    """Rods that fit their holes: the facets where they touch are the same,
-    the other way round, unless the option is off."""
+    """Rods that fit their holes: with the option, Gmsh gets them all at once
+    and the facets where they touch are the same.  Without it, one by one;
+    the facets can then still be the same, by chance."""
     import Import
+    from freecad.gdml import GmshUtils
+    mesh, given = GmshUtils._meshCluster, []
+
+    def count(shapes, *args):
+        given.append(len(shapes))
+        return mesh(shapes, *args)
     for together in (True, False):
         doc, world = t.newDoc()
         before = t.names(doc)
         Import.insert(os.path.join(STEP_FILES, "rods_in_block.step"), doc.Name)
         doc.recompute()
         solids = [o for o in t.new(doc, before) if o.TypeId == "Part::Feature"]
-        gmsh(t, FULL[0], solids, FULL[1], before, together=together)
+        del given[:]
+        GmshUtils._meshCluster = count
+        try:
+            gmsh(t, FULL[0], solids, FULL[1], before, together=together)
+        finally:
+            GmshUtils._meshCluster = mesh
+        t.check(given == ([5] if together else [1] * 5),
+                f"together={together}: Gmsh was given {given} at a time")
 
         def facets(p):
             o = p.tessellated
@@ -1307,9 +1321,8 @@ def _(t):
             side = {f for f in mine if len({z for _x, _y, z in f}) > 1}
             same = len(side & block)
             shared.append(same == len(side))
-        # by itself a rod can get the same mesh by chance, not all of them
-        t.check(all(shared) == together,
-                f"together={together}, all facets are the same: {shared}")
+        t.check(all(shared) or not together,
+                f"meshed together, all facets are the same: {shared}")
 
 
 @case("TessellateGmshCommand", "Quadrangular")
