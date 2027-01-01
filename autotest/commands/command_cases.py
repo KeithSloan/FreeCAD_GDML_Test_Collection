@@ -1198,6 +1198,90 @@ def _(t):
     checkVolumes(t, doc, solids)
 
 
+def drawn(tess):
+    """Where a Gmsh tessellation is drawn in the 3D view: a box for each time
+    it is, none if it is not shown."""
+    from pivy import coin
+    shown = tess.ViewObject.Proxy
+    search = coin.SoSearchAction()
+    search.setNode(shown._face_set)
+    search.setInterest(coin.SoSearchAction.ALL)
+    search.setSearchingAll(False)       # only what is switched on
+    search.apply(FreeCADGui.getDocument(tess.Document.Name).ActiveView
+                 .getSceneGraph())
+    boxes = []
+    for path in search.getPaths():
+        where = coin.SoGetMatrixAction(coin.SbViewportRegion(800, 600))
+        where.apply(path)
+        box = FreeCAD.BoundBox()
+        for i in range(shown._coords.point.getNum()):
+            box.add(Vector(*where.getMatrix().multVecMatrix(
+                shown._coords.point[i]).getValue()))
+        boxes.append(box)
+    return boxes
+
+
+def checkDrawn(t, tess, want, what):
+    boxes = drawn(tess)
+    t.check(boxes, f"{what}: {tess.Label} is drawn")
+    for box in boxes:
+        off = max(abs(getattr(box, k) - getattr(want, k)) for k in
+                  ("XMin", "XMax", "YMin", "YMax", "ZMin", "ZMax"))
+        t.check(off < 0.2, f"{what}: {tess.Label} is drawn {off:.1f} mm from "
+                           "where the original is")
+
+
+@case("TessellateGmshCommand", "drawn where the original is (issue 185)")
+def _(t):
+    """In the 3D view, where each was drawn as if it were at the origin."""
+    doc, world = t.newDoc()
+    parts = world.newObject("App::Part", "Fasteners")
+    screws = []
+    for i, place in enumerate((
+            Placement(Vector(0, -19, 41.3), Rotation(Vector(0, 1, 0), -90)),
+            Placement(Vector(-9.5, 20, 21.1), Rotation(Vector(0, 0, 1), -90)),
+            PLACED)):
+        o = parts.newObject("Part::Feature", f"Screw{i}")
+        o.Shape = Part.makeCylinder(3, 12)
+        o.Placement = place
+        screws.append(o)
+    doc.recompute()
+    want = [t.globalShape(o).BoundBox for o in screws]
+    gmsh(t, FULL[0], screws, FULL[1], t.names(doc), accuracy=0.05)
+    pump()
+    for o, box in zip(screws, want):
+        checkDrawn(t, o.tessellated, box, "tessellated")
+
+    first, second, third = (o.tessellated for o in screws)
+    for mode in ("Shaded", "Wireframe", "Points", "Flat Lines"):
+        first.ViewObject.DisplayMode = mode
+        pump()
+        t.check(bool(drawn(first)) == (mode != "Points"), f"{mode}: facets")
+    first.ViewObject.Visibility = False
+    holder(second).ViewObject.Visibility = False
+    pump()
+    t.check(not drawn(first), "a hidden tessellation is not drawn")
+    t.check(not drawn(second), "one in a hidden volume is not drawn")
+    first.ViewObject.Visibility = True
+    holder(second).ViewObject.Visibility = True
+
+    path = os.path.join(tempfile.mkdtemp(), "drawn.FCStd")
+    doc.saveAs(path)
+    names = [o.tessellated.Name for o in screws]
+    FreeCAD.closeDocument(doc.Name)
+    doc = FreeCAD.openDocument(path)
+    pump()
+    for name, box in zip(names, want):
+        checkDrawn(t, doc.getObject(name), box, "opened again")
+
+    move = Placement(Vector(50, 10, 0), Rotation(Vector(1, 0, 0), 30))
+    doc.getObject("Fasteners").Placement = move
+    doc.recompute()
+    pump()
+    for o in (x for x in doc.Objects if x.Name.startswith("Screw")):
+        checkDrawn(t, o.tessellated, t.globalShape(o).BoundBox, "moved")
+
+
 @case("TessellateGmshCommand", "a STEP file tessellated by 2.2.23")
 def _(t):
     """It had the tessellations next to the originals, without a volume."""
