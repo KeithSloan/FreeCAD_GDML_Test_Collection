@@ -1955,7 +1955,9 @@ def severalTetra(t, doc, select, parts, **values):
     from freecad.gdml.GDMLMeshSize import tetraVolume
     for p in parts:
         o = p.tetrahedra
-        t.check(o.InList and p.InList[0] in o.InList, f"{o.Label}: volume")
+        vol = holder(o)
+        t.check(vol == p.InList[0] or vol in p.InList[0].Group,
+                f"{o.Label}: in the volume of {p.Label} or next to it")
         t.near(tetraVolume(o.Proxy.Tetra), p.Shape.Volume,
                f"{o.Label}: volume", 0.06)
         t.check(p.exportFlag is False, f"{p.Label} is not exported")
@@ -1988,6 +1990,144 @@ def _(t):
     checkSeveral(t, doc, parts)
     tags = {s.tag for s in t.export(doc).find("solids")}
     t.check(tags == {"box", "tessellated"}, f"no tetrahedra left: {tags}")
+
+
+def checkPoints(t, root, what):
+    """No point is written twice, and there is none that is not used."""
+    at = {p.get("name"): tuple(p.get(c) for c in "xyz")
+          for p in root.find("define").iter("position")}
+    used = {}
+    for solid in root.find("solids"):
+        if solid.tag == "tet":      # those of one object share their points
+            key = solid.get("name").rpartition("_")[0]
+        elif solid.tag == "tessellated":
+            key = solid.get("name")
+        else:
+            continue
+        for x in solid.iter():
+            used.setdefault(key, set()).update(
+                x.get(f"vertex{n}") for n in range(1, 5)
+                if x.get(f"vertex{n}"))
+    t.need(used, f"{what}: has meshes")
+    for key, names in used.items():
+        t.check(len({at[n] for n in names}) == len(names),
+                f"{what}: {key} has {len(names)} points, of which "
+                f"{len({at[n] for n in names})} are different")
+    total = sum(len(names) for names in used.values())
+    meshed = [n for n in at if any(n.startswith(k) for k in used)]
+    t.check(len(meshed) == total, f"{what}: {len(meshed)} points written, "
+                                  f"{total} used")
+
+
+@case("TetrahedronCommand", "a STEP file: a volume for each")
+def _(t):
+    """As with Gmsh Tessellate: next to the original, where that is, and it
+    can be a sensitive detector."""
+    doc, world, solids = stepModel(t)
+    severalTetra(t, doc, solids, solids)
+    before = t.names(doc)
+    severalTetra(t, doc, [world], solids)
+    t.check(not t.new(doc, before), "meshed again, nothing is added")
+    from freecad.gdml.GDMLMeshSize import tetraVolume as total
+    for p in solids:
+        o = p.tetrahedra
+        vol = holder(o)
+        t.check(vol.Group == [o], f"{vol.Label} holds only {o.Label}")
+        t.check(vol.Label.replace("_", "-") == "LV-" + p.Label, vol.Label)
+        t.check(vol in p.InList[0].Group, f"{vol.Label}: next to the original")
+        box = FreeCAD.BoundBox()
+        for corners in o.Proxy.Tetra:
+            for v in corners:
+                box.add(vol.getGlobalPlacement().multVec(v))
+        want = t.globalShape(p).optimalBoundingBox()
+        for a in ("XMin", "XMax", "YMin", "YMax", "ZMin", "ZMax"):
+            t.check(abs(getattr(box, a) - getattr(want, a)) < 0.3,
+                    f"{o.Label}: {a} {getattr(box, a)}, {getattr(want, a)}")
+        t.near(total(o.Proxy.Tetra), p.Shape.Volume, o.Label, 0.06)
+
+        def fill(d):
+            d.auxvalue.setText("Det" + p.Label)
+            d.buttonSet.click()
+        t.run("SetSensDetCommand", [vol], [fill])
+    root = t.export(doc)
+    checkPoints(t, root, "tetrahedra")
+    names = [a.get("auxvalue") for a in root.iter("auxiliary")
+             if a.get("auxtype") == "SensDet"]
+    for p in solids:
+        t.check(names.count("Det" + p.Label) == p.tetrahedra.tetra,
+                f"{p.Label}: each tetrahedron is a sensitive detector")
+    assemblies = {x.get("name") for x in root.iter("assembly")}
+    t.check({holder(p.tetrahedra).Label for p in solids} <= assemblies,
+            f"each volume is exported: {assemblies}")
+
+
+@case("TetrahedronCommand", "a STEP file: with Gmsh Tessellate, one volume")
+def _(t):
+    """Both meshes of a solid are in the same volume, whichever is first."""
+    doc, world, solids = stepModel(t)
+    first, second = solids[:2], solids[2:]
+    gmsh(t, FULL[0], first, FULL[1], t.names(doc))
+    severalTetra(t, doc, second, second)
+    vols = [holder(p.tessellated) for p in first] + [
+        holder(p.tetrahedra) for p in second]
+    before = t.names(doc)
+    gmsh(t, FULL[0], second, FULL[1], before)
+    t.run("TetrahedronCommand", first)
+    t.press(t.panel("AddTetrahedronWidget").buttonMesh)
+    t.closePanel()
+    new = [o.Label for o in t.new(doc, before) if o.TypeId == "App::Part"]
+    t.check(not new, f"no more volumes are made: {new}")
+    for p, vol in zip(first + second, vols):
+        t.check(holder(p.tessellated) == vol == holder(p.tetrahedra),
+                f"{p.Label}: both are in {vol.Label}")
+    root = t.export(doc)
+    checkPoints(t, root, "both")
+    tags = [s.tag for s in root.find("solids")]
+    t.check(tags.count("tessellated") == len(second)
+            and tags.count("tet") == sum(p.tetrahedra.tetra for p in first),
+            "only what was made last is exported")
+
+
+@case("TetrahedronCommand", "a STEP file cut up by 2.2.27")
+def _(t):
+    """Those had no volume of their own.  Meshing again gives them one."""
+    doc, world, solids = stepModel(t)
+    severalTetra(t, doc, solids, solids)
+    for p in solids:
+        o = p.tetrahedra
+        vol = holder(o)
+        o.Proxy.setTetra(o, [[vol.Placement.multVec(v) for v in corners]
+                             for corners in o.Proxy.Tetra])
+        p.InList[0].addObject(o)
+        doc.removeObject(vol.Name)
+    doc.recompute()
+    severalTetra(t, doc, solids, solids)
+    for p in solids:
+        vol = holder(p.tetrahedra)
+        t.check(vol != p.InList[0] and vol.Group == [p.tetrahedra],
+                f"{p.Label}: in {vol.Label}")
+        box = FreeCAD.BoundBox()
+        for corners in p.tetrahedra.Proxy.Tetra:
+            for v in corners:
+                box.add(vol.getGlobalPlacement().multVec(v))
+        want = t.globalShape(p).optimalBoundingBox()
+        t.check((box.Center - want.Center).Length < 0.3,
+                f"{p.Label}: {box.Center}, not {want.Center}")
+
+
+@case("TessellateGmshCommand", "each point is exported once")
+def _(t):
+    """It was written again for every facet."""
+    doc, world = t.newDoc()
+    p = t.part(world, "Frame", bracket(), PLACED)
+    tube = gd().makeTube(5, 10, 20, material="G4_Cu")
+    gmsh(t, FULL[0], [p, tube], FULL[1], t.names(doc))
+    root = t.export(doc)
+    checkPoints(t, root, "Gmsh")
+    facets = len(list(root.iter("triangular")))
+    points = len(list(root.find("define").iter("position")))
+    # a closed surface of triangles: about half as many points as facets
+    t.check(points < 0.6 * facets, f"{points} points for {facets} facets")
 
 
 @case("TetrahedronCommand", "one of several fails")
